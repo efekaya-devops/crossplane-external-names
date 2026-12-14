@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/efekaya-devops/altai/main/schema/record.schema.json",
+  "title": "altai identity record",
+  "description": "One Crossplane identity rule, derived from the upstream upjet provider source. Each file in data/ is a JSON array of these records, sorted by terraformType.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "provider",
+      "providerVersion",
+      "terraformType",
+      "upstreamFunc",
+      "upstreamArgs",
+      "identity",
+      "externalNameIs",
+      "idTemplate",
+      "pinnable",
+      "wedgeRisk",
+      "wedgeReason",
+      "tested",
+      "cloudResourceType"
+    ],
+    "properties": {
+      "provider": {
+        "description": "Upstream provider repository, e.g. provider-upjet-azure.",
+        "type": "string",
+        "pattern": "^provider-upjet-(azure|aws|gcp)$"
+      },
+      "providerVersion": {
+        "description": "Tag of the upstream provider tree the record was generated from.",
+        "type": "string"
+      },
+      "terraformType": {
+        "description": "Terraform resource type, the map key in the upstream config files.",
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*_[a-z0-9_]+$"
+      },
+      "upstreamFunc": {
+        "description": "The upstream function or constructor the external-name config comes from.",
+        "type": "string"
+      },
+      "upstreamArgs": {
+        "description": "Arguments of upstreamFunc: string-literal arguments as strings, non-literal arguments as source text.",
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "identity": {
+        "description": "Identity class: how the resource's external name relates to its cloud ID.",
+        "type": "string",
+        "enum": ["name", "templated", "parameter", "provider-generated", "computed", "custom"]
+      },
+      "externalNameIs": {
+        "description": "What the external name is: the identity field, the parameter, or a description for provider-generated IDs.",
+        "type": "string"
+      },
+      "idTemplate": {
+        "description": "The upstream ID template rewritten with {placeholder} tokens, empty unless identity is templated.",
+        "type": "string"
+      },
+      "pinnable": {
+        "description": "True when the external name alone can locate the resource, so the record can be pinned to it.",
+        "type": "boolean"
+      },
+      "wedgeRisk": {
+        "description": "Risk that losing the external name wedges the resource.",
+        "type": "string",
+        "enum": ["low", "medium", "high"]
+      },
+      "wedgeReason": {
+        "description": "Why the wedge risk is what it is; empty when the risk is low.",
+        "type": "string"
+      },
+      "tested": {
+        "description": "False when the entry only appears in the provider's externalnamenottested.go.",
+        "type": "boolean"
+      },
+      "cloudResourceType": {
+        "description": "Azure ARM resource type parsed from idTemplate; empty for aws and gcp.",
+        "type": "string"
+      },
+      "cluster": {
+        "description": "The cluster-scoped Crossplane kind for this Terraform type, omitted when the provider has none.",
+        "$ref": "#/$defs/kindRef"
+      },
+      "namespaced": {
+        "description": "The namespaced-scoped Crossplane kind for this Terraform type, omitted when the provider has none.",
+        "$ref": "#/$defs/kindRef"
+      }
+    }
+  },
+  "$defs": {
+    "kindRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["group", "kind", "versions"],
+      "properties": {
+        "group": {
+          "description": "API group of the generated kind.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Name of the generated kind.",
+          "type": "string"
+        },
+        "versions": {
+          "description": "API versions of the kind, sorted.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

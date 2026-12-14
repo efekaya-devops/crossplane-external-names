@@ -1,0 +1,4 @@
+.upstream/
+.scratch-*
+/bin/
+.night/

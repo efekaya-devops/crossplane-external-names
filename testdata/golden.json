@@ -1,0 +1,270 @@
+[
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_key_vault",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "name",
+      "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.KeyVault/vaults/{{ .external_name }}"
+    ],
+    "identity": "templated",
+    "externalNameIs": "name",
+    "idTemplate": "/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.KeyVault/vaults/{name}",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "tested": true,
+    "cloudResourceType": "Microsoft.KeyVault/vaults",
+    "cluster": {
+      "group": "keyvault.azure.upbound.io",
+      "kind": "Vault",
+      "versions": ["v1beta2", "v1beta3"]
+    },
+    "namespaced": {
+      "group": "keyvault.azure.m.upbound.io",
+      "kind": "Vault",
+      "versions": ["v1beta1", "v1beta2"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_linux_web_app",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "name",
+      "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Web/sites/{{ .external_name }}"
+    ],
+    "identity": "templated",
+    "externalNameIs": "name",
+    "idTemplate": "/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Web/sites/{name}",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "tested": true,
+    "cloudResourceType": "Microsoft.Web/sites",
+    "cluster": {
+      "group": "web.azure.upbound.io",
+      "kind": "LinuxWebApp",
+      "versions": ["v1beta2", "v1beta3"]
+    },
+    "namespaced": {
+      "group": "web.azure.m.upbound.io",
+      "kind": "LinuxWebApp",
+      "versions": ["v1beta1", "v1beta2"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_resource_group",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "name",
+      "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .external_name }}"
+    ],
+    "identity": "templated",
+    "externalNameIs": "name",
+    "idTemplate": "/subscriptions/{subscriptionId}/resourceGroups/{name}",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "tested": true,
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "azure.upbound.io",
+      "kind": "ResourceGroup",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "azure.m.upbound.io",
+      "kind": "ResourceGroup",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_storage_account",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "name",
+      "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.Storage/storageAccounts/{{ .external_name }}"
+    ],
+    "identity": "templated",
+    "externalNameIs": "name",
+    "idTemplate": "/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Storage/storageAccounts/{name}",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "tested": true,
+    "cloudResourceType": "Microsoft.Storage/storageAccounts",
+    "cluster": {
+      "group": "storage.azure.upbound.io",
+      "kind": "Account",
+      "versions": ["v1beta2", "v1beta3"]
+    },
+    "namespaced": {
+      "group": "storage.azure.m.upbound.io",
+      "kind": "Account",
+      "versions": ["v1beta1", "v1beta2"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_iam_role",
+    "upstreamFunc": "NameAsIdentifier",
+    "upstreamArgs": [],
+    "identity": "name",
+    "externalNameIs": "name",
+    "idTemplate": "",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "tested": true,
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "iam.aws.upbound.io",
+      "kind": "Role",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "iam.aws.m.upbound.io",
+      "kind": "Role",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_instance",
+    "upstreamFunc": "IdentifierFromProvider",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "tested": true,
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "ec2.aws.upbound.io",
+      "kind": "Instance",
+      "versions": ["v1beta1", "v1beta2"]
+    },
+    "namespaced": {
+      "group": "ec2.aws.m.upbound.io",
+      "kind": "Instance",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_s3_bucket",
+    "upstreamFunc": "ParameterAsIdentifier",
+    "upstreamArgs": ["bucket"],
+    "identity": "parameter",
+    "externalNameIs": "bucket",
+    "idTemplate": "",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "tested": true,
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "s3.aws.upbound.io",
+      "kind": "Bucket",
+      "versions": ["v1beta1", "v1beta2"]
+    },
+    "namespaced": {
+      "group": "s3.aws.m.upbound.io",
+      "kind": "Bucket",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-gcp",
+    "providerVersion": "v3.2.0",
+    "terraformType": "google_compute_network",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "name",
+      "projects/{{ .setup.configuration.project }}/global/networks/{{ .external_name }}"
+    ],
+    "identity": "templated",
+    "externalNameIs": "name",
+    "idTemplate": "projects/{project}/global/networks/{name}",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "tested": true,
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "compute.gcp.upbound.io",
+      "kind": "Network",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "compute.gcp.m.upbound.io",
+      "kind": "Network",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-gcp",
+    "providerVersion": "v3.2.0",
+    "terraformType": "google_project_iam_member",
+    "upstreamFunc": "IdentifierFromProvider",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "tested": true,
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "cloudplatform.gcp.upbound.io",
+      "kind": "ProjectIAMMember",
+      "versions": ["v1beta2"]
+    },
+    "namespaced": {
+      "group": "cloudplatform.gcp.m.upbound.io",
+      "kind": "ProjectIAMMember",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-gcp",
+    "providerVersion": "v3.2.0",
+    "terraformType": "google_storage_bucket",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "name",
+      "{{ .setup.configuration.project }}/{{ .external_name }}"
+    ],
+    "identity": "templated",
+    "externalNameIs": "name",
+    "idTemplate": "{project}/{name}",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "tested": true,
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "storage.gcp.upbound.io",
+      "kind": "Bucket",
+      "versions": ["v1beta2", "v1beta3"]
+    },
+    "namespaced": {
+      "group": "storage.gcp.m.upbound.io",
+      "kind": "Bucket",
+      "versions": ["v1beta1", "v1beta2"]
+    }
+  }
+]
