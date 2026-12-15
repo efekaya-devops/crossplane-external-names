@@ -19,7 +19,6 @@
       "pinnable",
       "wedgeRisk",
       "wedgeReason",
-      "tested",
       "cloudResourceType"
     ],
     "properties": {
@@ -51,6 +50,11 @@
         "type": "string",
         "enum": ["name", "templated", "parameter", "provider-generated", "computed", "custom"]
       },
+      "baseClass": {
+        "description": "For custom identities whose base was resolved statically: the underlying identity class the provider wraps.",
+        "type": "string",
+        "enum": ["name", "templated", "parameter", "provider-generated", "computed"]
+      },
       "externalNameIs": {
         "description": "What the external name is: the identity field, the parameter, or a description for provider-generated IDs.",
         "type": "string"
@@ -72,9 +76,14 @@
         "description": "Why the wedge risk is what it is; empty when the risk is low.",
         "type": "string"
       },
-      "tested": {
-        "description": "False when the entry only appears in the provider's externalnamenottested.go.",
-        "type": "boolean"
+      "overrides": {
+        "description": "ExternalName fields assigned in a config/cluster/ configurator, sorted and deduplicated.",
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "overriddenIn": {
+        "description": "Provider-relative location (path:line of the AddResourceConfigurator call) of the configurator that assigned the fields in overrides.",
+        "type": "string"
       },
       "cloudResourceType": {
         "description": "Azure ARM resource type parsed from idTemplate; empty for aws and gcp.",

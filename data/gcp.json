@@ -11,7 +11,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "accesscontextmanager.gcp.upbound.io",
@@ -40,7 +39,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "accesscontextmanager.gcp.upbound.io",
@@ -69,7 +67,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "accesscontextmanager.gcp.upbound.io",
@@ -89,21 +86,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_access_context_manager_access_policy_iam_binding",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_access_context_manager_access_policy_iam_member",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -113,7 +95,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "accesscontextmanager.gcp.upbound.io",
@@ -133,39 +114,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_access_context_manager_access_policy_iam_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "accessPolicies/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "accessPolicies/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_access_context_manager_gcp_user_access_binding",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_access_context_manager_service_perimeter",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -175,7 +123,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "accesscontextmanager.gcp.upbound.io",
@@ -204,7 +151,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "accesscontextmanager.gcp.upbound.io",
@@ -233,7 +179,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "activedirectory.gcp.upbound.io",
@@ -253,24 +198,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_active_directory_domain_trust",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "target_domain_name",
-      "projects/{{ .setup.configuration.project }}/locations/global/domains/{{ .parameters.domain }}/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "target_domain_name",
-    "idTemplate": "projects/{project}/locations/global/domains/{domain}/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_alloydb_backup",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -283,7 +210,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "alloydb.gcp.upbound.io",
@@ -315,7 +241,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "alloydb.gcp.upbound.io",
@@ -347,7 +272,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "alloydb.gcp.upbound.io",
@@ -379,7 +303,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "alloydb.gcp.upbound.io",
@@ -408,7 +331,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -440,7 +362,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -472,7 +393,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -504,7 +424,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -536,7 +455,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -565,7 +483,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -597,7 +514,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -613,21 +529,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_apigee_environment_iam_binding",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -641,7 +542,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -657,21 +557,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_apigee_environment_iam_policy",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -688,7 +573,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -717,7 +601,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -746,7 +629,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -778,7 +660,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -807,7 +688,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -836,10 +716,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "organizations/{name}/syncAuthorization",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -871,7 +750,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -891,24 +769,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_apikeys_key",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/locations/global/keys/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/locations/global/keys/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_app_engine_application",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -918,7 +778,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "appengine.gcp.upbound.io",
@@ -947,10 +806,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "{project}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "appengine.gcp.upbound.io",
@@ -966,24 +824,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_app_engine_domain_mapping",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "domain_name",
-      "apps/{{ .setup.configuration.project }}/domainMappings/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "domain_name",
-    "idTemplate": "apps/{project}/domainMappings/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -997,7 +837,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "appengine.gcp.upbound.io",
@@ -1017,24 +856,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_app_engine_flexible_app_version",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "version_id",
-      "apps/{{ .setup.configuration.project }}/services{{ .parameters.service }}/versions/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "version_id",
-    "idTemplate": "apps/{project}/services{service}/versions/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_app_engine_service_network_settings",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -1044,7 +865,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "appengine.gcp.upbound.io",
@@ -1064,24 +884,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_app_engine_service_split_traffic",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "service",
-      "apps/{{ .setup.configuration.project }}/services/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "service",
-    "idTemplate": "apps/{project}/services/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_app_engine_standard_app_version",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -1094,7 +896,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "appengine.gcp.upbound.io",
@@ -1126,7 +927,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "artifact.gcp.upbound.io",
@@ -1155,7 +955,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "artifact.gcp.upbound.io",
@@ -1175,21 +974,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_assured_workloads_workload",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_backup_dr_backup_plan",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -1198,11 +982,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "backup_plan_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/backupPlans/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/backupPlans/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "backupdr.gcp.upbound.io",
@@ -1230,11 +1013,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "backup_plan_association_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/backupPlanAssociations/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/backupPlanAssociations/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "backupdr.gcp.upbound.io",
@@ -1262,11 +1044,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "backup_vault_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/backupVaults/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/backupVaults/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "backupdr.gcp.upbound.io",
@@ -1295,7 +1076,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "beyondcorp.gcp.upbound.io",
@@ -1327,7 +1107,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "beyondcorp.gcp.upbound.io",
@@ -1359,7 +1138,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "beyondcorp.gcp.upbound.io",
@@ -1388,7 +1166,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1417,7 +1194,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1449,7 +1225,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1469,24 +1244,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_bigquery_analytics_hub_listing_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "listing_id",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/dataExchanges/{{ .parameters.data_exchange_id }}/listings/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "listing_id",
-    "idTemplate": "projects/{project}/locations/{location}/dataExchanges/{data_exchange_id}/listings/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_bigquery_analytics_hub_listing_subscription",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -1496,7 +1253,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1525,7 +1281,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1545,24 +1300,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_bigquery_connection_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "connection_id",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/connections/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "connection_id",
-    "idTemplate": "projects/{project}/locations/{location}/connections/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_bigquery_data_transfer_config",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -1572,7 +1309,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1604,7 +1340,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1633,7 +1368,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1662,10 +1396,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "{dataset_id} {role}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1694,10 +1427,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "{dataset_id} {role} {member}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1726,10 +1458,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "{dataset_id}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1758,7 +1489,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1790,7 +1520,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1822,7 +1551,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1854,7 +1582,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1886,7 +1613,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1915,7 +1641,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1944,10 +1669,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/datasets/{dataset_id}/tables/{table_id} {member}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -1976,7 +1700,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigquery.gcp.upbound.io",
@@ -2008,7 +1731,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2037,7 +1759,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2069,7 +1790,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2098,10 +1818,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/instances/{instance} {role}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2130,10 +1849,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/instances/{instance} {role} {member}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2162,10 +1880,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/instances/{instance}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2197,7 +1914,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2226,10 +1942,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/tables/{table} {role}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2260,10 +1975,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/tables/{table} {role} {member}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2294,10 +2008,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/instances/{table}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "bigtable.gcp.upbound.io",
@@ -2319,90 +2032,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_billing_account_iam_binding",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "{{ .parameters.billing_account_id }} {{ .parameters.role }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "{billing_account_id} {role}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_billing_account_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "{{ .parameters.billing_account_id }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "{billing_account_id} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_billing_account_iam_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "{{ .parameters.billing_account_id }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "{billing_account_id}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_billing_budget",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_billing_subaccount",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_binary_authorization_attestor",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -2415,7 +2044,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "binaryauthorization.gcp.upbound.io",
@@ -2435,60 +2063,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_binary_authorization_attestor_iam_binding",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "projects/{{ .setup.configuration.project }}/attestors/{{ .parameters.attestor }} {{ .parameters.role }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "projects/{project}/attestors/{attestor} {role}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_binary_authorization_attestor_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "projects/{{ .setup.configuration.project }}/attestors/{{ .parameters.attestor }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "projects/{project}/attestors/{attestor} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_binary_authorization_attestor_iam_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "projects/{{ .setup.configuration.project }}/attestors/{{ .parameters.attestor }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "projects/{project}/attestors/{attestor}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_binary_authorization_policy",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -2498,10 +2072,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "binaryauthorization.gcp.upbound.io",
@@ -2529,11 +2102,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/certificates/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/certificates/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "certificatemanager.gcp.upbound.io",
@@ -2565,7 +2137,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "certificatemanager.gcp.upbound.io",
@@ -2597,7 +2168,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "certificatemanager.gcp.upbound.io",
@@ -2629,7 +2199,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "certificatemanager.gcp.upbound.io",
@@ -2661,7 +2230,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "certificatemanager.gcp.upbound.io",
@@ -2681,51 +2249,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_cloud_asset_folder_feed",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_cloud_asset_organization_feed",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_cloud_asset_project_feed",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_cloud_identity_group",
     "upstreamFunc": "identifierFromProviderWithComputedName",
     "upstreamArgs": [],
@@ -2735,7 +2258,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudidentity.gcp.upbound.io",
@@ -2764,7 +2286,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudidentity.gcp.upbound.io",
@@ -2793,7 +2314,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloud.gcp.upbound.io",
@@ -2825,7 +2345,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudquotas.gcp.upbound.io",
@@ -2854,7 +2373,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudrun.gcp.upbound.io",
@@ -2886,7 +2404,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudrun.gcp.upbound.io",
@@ -2915,7 +2432,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudrun.gcp.upbound.io",
@@ -2947,7 +2463,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudrun.gcp.upbound.io",
@@ -2976,7 +2491,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudrun.gcp.upbound.io",
@@ -3005,7 +2519,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudrun.gcp.upbound.io",
@@ -3034,7 +2547,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudrun.gcp.upbound.io",
@@ -3066,7 +2578,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudrun.gcp.upbound.io",
@@ -3098,7 +2609,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudscheduler.gcp.upbound.io",
@@ -3130,7 +2640,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudtasks.gcp.upbound.io",
@@ -3159,7 +2668,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudtasks.gcp.upbound.io",
@@ -3188,7 +2696,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudbuild.gcp.upbound.io",
@@ -3220,7 +2727,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudbuild.gcp.upbound.io",
@@ -3240,42 +2746,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_clouddeploy_delivery_pipeline",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/deliveryPipelines/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/locations/{location}/deliveryPipelines/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_clouddeploy_target",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/targets/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/locations/{location}/targets/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_cloudfunctions2_function",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -3288,7 +2758,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudfunctions2.gcp.upbound.io",
@@ -3308,24 +2777,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_cloudfunctions2_function_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "cloud_function",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/functions/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "cloud_function",
-    "idTemplate": "projects/{project}/locations/{location}/functions/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_cloudfunctions_function",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -3338,7 +2789,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudfunctions.gcp.upbound.io",
@@ -3367,7 +2817,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudfunctions.gcp.upbound.io",
@@ -3399,7 +2848,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "composer.gcp.upbound.io",
@@ -3431,7 +2879,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3460,7 +2907,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3492,7 +2938,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3524,7 +2969,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3553,7 +2997,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3585,7 +3028,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3614,7 +3056,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3646,7 +3087,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3675,7 +3115,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3704,7 +3143,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3736,7 +3174,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3768,7 +3205,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3797,7 +3233,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3826,7 +3261,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3855,7 +3289,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3887,7 +3320,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3919,7 +3351,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3951,7 +3382,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -3980,7 +3410,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4012,7 +3441,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4044,7 +3472,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4076,7 +3503,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4108,7 +3534,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4140,7 +3565,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4172,7 +3596,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4201,7 +3624,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4233,7 +3655,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4262,7 +3683,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4294,7 +3714,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4322,11 +3741,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/zones/{zone}/instanceGroupManagers/{name}",
+    "idTemplate": "projects/{project}/zones/{zone}/instanceGroupManagers/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4355,7 +3773,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4384,7 +3801,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4413,7 +3829,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4445,7 +3860,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4477,7 +3891,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4509,7 +3922,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4538,7 +3950,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4570,7 +3981,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4602,7 +4012,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4634,7 +4043,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4663,10 +4071,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/global/firewallPolicies/{firewall_policy}/rules/{priority}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4698,7 +4105,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4727,7 +4133,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4759,7 +4164,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4791,7 +4195,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4823,7 +4226,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4852,7 +4254,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4881,7 +4282,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4910,7 +4310,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4939,7 +4338,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -4968,7 +4366,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5000,7 +4397,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5032,7 +4428,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5064,7 +4459,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5093,7 +4487,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5122,7 +4515,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5154,7 +4546,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5183,7 +4574,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5212,7 +4602,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5244,7 +4633,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5276,7 +4664,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5308,7 +4695,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5328,24 +4714,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_compute_region_network_firewall_policy_rule",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "priority",
-      "projects/{{ .setup.configuration.project }}/regions/{{ .parameters.region }}/firewallPolicies/{{ .parameters.firewall_policy }}/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "priority",
-    "idTemplate": "projects/{project}/regions/{region}/firewallPolicies/{firewall_policy}/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_compute_region_per_instance_config",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -5355,7 +4723,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5383,11 +4750,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/regions/{region}/securityPolicies/{name}",
+    "idTemplate": "projects/{project}/regions/{region}/securityPolicies/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5419,7 +4785,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5447,11 +4812,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/regions/{region}/sslPolicies/{name}",
+    "idTemplate": "projects/{project}/regions/{region}/sslPolicies/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5483,7 +4847,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5515,7 +4878,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5547,7 +4909,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5579,7 +4940,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5611,7 +4971,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5643,7 +5002,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5675,7 +5033,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5707,7 +5064,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5736,7 +5092,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5768,7 +5123,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5800,7 +5154,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5832,7 +5185,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5864,7 +5216,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5893,7 +5244,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5922,7 +5272,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5954,7 +5303,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -5983,7 +5331,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6015,7 +5362,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6047,7 +5393,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6079,7 +5424,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6108,7 +5452,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6140,7 +5483,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6172,7 +5514,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6204,7 +5545,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6236,7 +5576,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6268,7 +5607,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6300,7 +5638,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6332,7 +5669,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6364,7 +5700,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6396,7 +5731,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6428,7 +5762,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -6460,7 +5793,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "containeranalysis.gcp.upbound.io",
@@ -6492,7 +5824,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "containerattached.gcp.upbound.io",
@@ -6524,7 +5855,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "containeraws.gcp.upbound.io",
@@ -6556,7 +5886,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "containeraws.gcp.upbound.io",
@@ -6588,7 +5917,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "containerazure.gcp.upbound.io",
@@ -6620,7 +5948,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "containerazure.gcp.upbound.io",
@@ -6652,7 +5979,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "containerazure.gcp.upbound.io",
@@ -6684,7 +6010,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "container.gcp.upbound.io",
@@ -6716,7 +6041,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "container.gcp.upbound.io",
@@ -6745,7 +6069,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "container.gcp.upbound.io",
@@ -6774,7 +6097,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datacatalog.gcp.upbound.io",
@@ -6803,7 +6125,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datacatalog.gcp.upbound.io",
@@ -6819,51 +6140,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_entry_group_iam_binding",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_entry_group_iam_member",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_entry_group_iam_policy",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -6877,7 +6153,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datacatalog.gcp.upbound.io",
@@ -6897,51 +6172,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_policy_tag_iam_binding",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_policy_tag_iam_member",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_policy_tag_iam_policy",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_data_catalog_tag",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -6951,7 +6181,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datacatalog.gcp.upbound.io",
@@ -6983,7 +6212,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datacatalog.gcp.upbound.io",
@@ -7003,51 +6231,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_tag_template_iam_binding",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_tag_template_iam_member",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_tag_template_iam_policy",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_data_catalog_taxonomy",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -7057,7 +6240,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datacatalog.gcp.upbound.io",
@@ -7077,51 +6259,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_taxonomy_iam_binding",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_taxonomy_iam_member",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_data_catalog_taxonomy_iam_policy",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_data_fusion_instance",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -7134,7 +6271,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datafusion.gcp.upbound.io",
@@ -7154,24 +6290,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_data_fusion_instance_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/instances/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/locations/{location}/instances/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_data_loss_prevention_deidentify_template",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -7181,7 +6299,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datalossprevention.gcp.upbound.io",
@@ -7210,7 +6327,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datalossprevention.gcp.upbound.io",
@@ -7239,7 +6355,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datalossprevention.gcp.upbound.io",
@@ -7268,7 +6383,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datalossprevention.gcp.upbound.io",
@@ -7297,7 +6411,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataflow.gcp.upbound.io",
@@ -7329,7 +6442,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataplex.gcp.upbound.io",
@@ -7349,60 +6461,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_dataplex_aspect_type_iam_binding",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/aspectTypes/{{ .external_name }} {{ .parameters.role }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/locations/{location}/aspectTypes/{name} {role}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dataplex_aspect_type_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/aspectTypes/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/locations/{location}/aspectTypes/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dataplex_aspect_type_iam_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/aspectTypes/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/locations/{location}/aspectTypes/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_dataplex_asset",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -7415,7 +6473,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataplex.gcp.upbound.io",
@@ -7447,7 +6504,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataplex.gcp.upbound.io",
@@ -7476,10 +6532,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/locations/{location}/lakes/{lake}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "dataplex.gcp.upbound.io",
@@ -7511,7 +6566,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataplex.gcp.upbound.io",
@@ -7543,7 +6597,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataproc.gcp.upbound.io",
@@ -7559,24 +6612,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dataproc_autoscaling_policy_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "policy_id",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/autoscalingPolicies/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "policy_id",
-    "idTemplate": "projects/{project}/locations/{location}/autoscalingPolicies/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -7590,7 +6625,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataproc.gcp.upbound.io",
@@ -7606,60 +6640,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dataproc_cluster_iam_binding",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "cluster",
-      "projects/{ .setup.configuration.project }/regions/{{ .parameters.region }}/clusters/{{ .external_name }} {{ .parameters.role }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "cluster",
-    "idTemplate": "projects/{ .setup.configuration.project }/regions/{region}/clusters/{name} {role}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dataproc_cluster_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "cluster",
-      "projects/{ .setup.configuration.project }/regions/{{ .parameters.region }}/clusters/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "cluster",
-    "idTemplate": "projects/{ .setup.configuration.project }/regions/{region}/clusters/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dataproc_cluster_iam_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "cluster",
-      "projects/{ .setup.configuration.project }/regions/{{ .parameters.region }}/clusters/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "cluster",
-    "idTemplate": "projects/{ .setup.configuration.project }/regions/{region}/clusters/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -7673,7 +6653,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataproc.gcp.upbound.io",
@@ -7689,60 +6668,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dataproc_job_iam_binding",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "job_id",
-      "projects/{ .setup.configuration.project }/regions/{{ .parameters.region }}/jobs/{{ .external_name }} {{ .parameters.role }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "job_id",
-    "idTemplate": "projects/{ .setup.configuration.project }/regions/{region}/jobs/{name} {role}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dataproc_job_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "job_id",
-      "projects/{ .setup.configuration.project }/regions/{{ .parameters.region }}/jobs/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "job_id",
-    "idTemplate": "projects/{ .setup.configuration.project }/regions/{region}/jobs/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dataproc_job_iam_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "job_id",
-      "projects/{ .setup.configuration.project }/regions/{{ .parameters.region }}/jobs/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "job_id",
-    "idTemplate": "projects/{ .setup.configuration.project }/regions/{region}/jobs/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -7759,7 +6684,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataproc.gcp.upbound.io",
@@ -7779,21 +6703,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_dataproc_metastore_service_iam_member",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_dataproc_workflow_template",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -7806,7 +6715,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dataproc.gcp.upbound.io",
@@ -7838,7 +6746,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datastream.gcp.upbound.io",
@@ -7870,7 +6777,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datastream.gcp.upbound.io",
@@ -7902,7 +6808,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "datastream.gcp.upbound.io",
@@ -7922,24 +6827,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_deployment_manager_deployment",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/deployments/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/deployments/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_developer_connect_account_connector",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -7952,7 +6839,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "developerconnect.gcp.upbound.io",
@@ -7984,7 +6870,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "developerconnect.gcp.upbound.io",
@@ -8016,7 +6901,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "developerconnect.gcp.upbound.io",
@@ -8036,23 +6920,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_dialogflow_agent",
-    "upstreamFunc": "ParameterAsIdentifier",
-    "upstreamArgs": [
-      "project"
-    ],
-    "identity": "parameter",
-    "externalNameIs": "project",
-    "idTemplate": "",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_dialogflow_cx_agent",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -8062,7 +6929,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dialogflowcx.gcp.upbound.io",
@@ -8091,7 +6957,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dialogflowcx.gcp.upbound.io",
@@ -8120,7 +6985,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dialogflowcx.gcp.upbound.io",
@@ -8149,7 +7013,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dialogflowcx.gcp.upbound.io",
@@ -8178,7 +7041,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dialogflowcx.gcp.upbound.io",
@@ -8207,7 +7069,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dialogflowcx.gcp.upbound.io",
@@ -8236,7 +7097,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dialogflowcx.gcp.upbound.io",
@@ -8265,7 +7125,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dialogflowcx.gcp.upbound.io",
@@ -8285,51 +7144,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_dialogflow_entity_type",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dialogflow_fulfillment",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_dialogflow_intent",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_dns_managed_zone",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -8342,7 +7156,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dns.gcp.upbound.io",
@@ -8371,7 +7184,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dns.gcp.upbound.io",
@@ -8403,7 +7215,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dns.gcp.upbound.io",
@@ -8432,7 +7243,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dns.gcp.upbound.io",
@@ -8464,7 +7274,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dns.gcp.upbound.io",
@@ -8496,7 +7305,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "dns.gcp.upbound.io",
@@ -8525,7 +7333,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "documentai.gcp.upbound.io",
@@ -8545,23 +7352,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_document_ai_processor_default_version",
-    "upstreamFunc": "ParameterAsIdentifier",
-    "upstreamArgs": [
-      "processor"
-    ],
-    "identity": "parameter",
-    "externalNameIs": "processor",
-    "idTemplate": "",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_essential_contacts_contact",
     "upstreamFunc": "identifierFromProviderWithComputedName",
     "upstreamArgs": [],
@@ -8571,7 +7361,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "essentialcontacts.gcp.upbound.io",
@@ -8603,7 +7392,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "eventarc.gcp.upbound.io",
@@ -8632,10 +7420,9 @@
     "identity": "templated",
     "externalNameIs": "name",
     "idTemplate": "projects/{project}/locations/{location}/googleChannelConfig",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "eventarc.gcp.upbound.io",
@@ -8667,7 +7454,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "eventarc.gcp.upbound.io",
@@ -8699,7 +7485,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "filestore.gcp.upbound.io",
@@ -8731,7 +7516,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "filestore.gcp.upbound.io",
@@ -8763,7 +7547,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "filestore.gcp.upbound.io",
@@ -8795,7 +7578,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "firebaserules.gcp.upbound.io",
@@ -8824,7 +7606,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "firebaserules.gcp.upbound.io",
@@ -8856,7 +7637,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "firestore.gcp.upbound.io",
@@ -8888,7 +7668,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "firestore.gcp.upbound.io",
@@ -8917,7 +7696,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "firestore.gcp.upbound.io",
@@ -8946,7 +7724,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -8966,24 +7743,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_folder_access_approval_settings",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "folders/{{ .parameters.folder_id }}/accessApprovalSettings"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "folders/{folder_id}/accessApprovalSettings",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_folder_iam_member",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -8993,7 +7752,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -9013,24 +7771,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_folder_organization_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "constraint",
-      "folders/{{ .parameters.folder }}/constraints/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "constraint",
-    "idTemplate": "folders/{folder}/constraints/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_gemini_code_repository_index",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -9039,11 +7779,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "code_repository_index_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/codeRepositoryIndexes/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/codeRepositoryIndexes/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gemini.gcp.upbound.io",
@@ -9071,11 +7810,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "code_tools_setting_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/codeToolsSettings/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/codeToolsSettings/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gemini.gcp.upbound.io",
@@ -9103,11 +7841,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "data_sharing_with_google_setting_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/dataSharingWithGoogleSettings/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/dataSharingWithGoogleSettings/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gemini.gcp.upbound.io",
@@ -9135,11 +7872,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "gemini_gcp_enablement_setting_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/geminiGcpEnablementSettings/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/geminiGcpEnablementSettings/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gemini.gcp.upbound.io",
@@ -9167,11 +7903,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "logging_setting_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/loggingSettings/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/loggingSettings/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gemini.gcp.upbound.io",
@@ -9199,11 +7934,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "release_channel_setting_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/releaseChannelSettings/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/releaseChannelSettings/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gemini.gcp.upbound.io",
@@ -9231,11 +7965,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "repository_group_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/codeRepositoryIndexes/{code_repository_index}/repositoryGroups/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/codeRepositoryIndexes/{code_repository_index}/repositoryGroups/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gemini.gcp.upbound.io",
@@ -9267,7 +8000,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gke.gcp.upbound.io",
@@ -9299,7 +8031,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gkehub.gcp.upbound.io",
@@ -9328,7 +8059,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "gkehub.gcp.upbound.io",
@@ -9357,7 +8087,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "healthcare.gcp.upbound.io",
@@ -9377,24 +8106,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_healthcare_consent_store_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "consent_store_id",
-      "{{ .parameters.dataset }}/consentStores/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "consent_store_id",
-    "idTemplate": "{dataset}/consentStores/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_healthcare_dataset",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -9404,7 +8115,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "healthcare.gcp.upbound.io",
@@ -9433,7 +8143,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "healthcare.gcp.upbound.io",
@@ -9453,114 +8162,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_healthcare_dicom_store",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "{{ .parameters.dataset }}/dicomStores/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "{dataset}/dicomStores/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_healthcare_dicom_store_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "{{ .parameters.dicom_store_id }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "{dicom_store_id} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_healthcare_fhir_store",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "{{ .parameters.dataset }}/fhirStores/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "{dataset}/fhirStores/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_healthcare_fhir_store_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "{{ .parameters.fhir_store_id }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "{fhir_store_id} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_healthcare_hl7_v2_store",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "{{ .parameters.dataset }}/hl7V2Stores/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "{dataset}/hl7V2Stores/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_healthcare_hl7_v2_store_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "{{ .parameters.hl7_v2_store_id }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "{hl7_v2_store_id} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_iam_deny_policy",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -9573,7 +8174,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.gcp.upbound.io",
@@ -9605,7 +8205,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.gcp.upbound.io",
@@ -9633,11 +8232,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "oauth_client_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/oauthClients/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/oauthClients/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.gcp.upbound.io",
@@ -9665,11 +8263,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "oauth_client_credential_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/oauthClients/{oauthclient}/credentials/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/oauthClients/{oauthclient}/credentials/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.gcp.upbound.io",
@@ -9701,7 +8298,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.gcp.upbound.io",
@@ -9733,7 +8329,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.gcp.upbound.io",
@@ -9761,11 +8356,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "policy_binding_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/policyBindings/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/policyBindings/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.gcp.upbound.io",
@@ -9785,42 +8379,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_iam_workforce_pool",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "workforce_pool_id",
-      "locations/{{ .parameters.location }}/workforcePools/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "workforce_pool_id",
-    "idTemplate": "locations/{location}/workforcePools/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_iam_workforce_pool_provider",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "provider_id",
-      "locations/{{ .parameters.location }}/workforcePools/{{ .parameters.workforce_pool_id }}/providers/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "provider_id",
-    "idTemplate": "locations/{location}/workforcePools/{workforce_pool_id}/providers/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_iam_workload_identity_pool",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -9833,7 +8391,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.gcp.upbound.io",
@@ -9865,7 +8422,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.gcp.upbound.io",
@@ -9894,7 +8450,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iap.gcp.upbound.io",
@@ -9923,7 +8478,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iap.gcp.upbound.io",
@@ -9939,36 +8493,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_iap_brand",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_iap_client",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -9982,10 +8506,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "/projects/{project}/iap_web {role} {member}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "iap.gcp.upbound.io",
@@ -10005,21 +8528,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_iap_tunnel_instance_iam_member",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_iap_web_backend_service_iam_member",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -10029,7 +8537,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iap.gcp.upbound.io",
@@ -10058,7 +8565,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iap.gcp.upbound.io",
@@ -10087,7 +8593,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iap.gcp.upbound.io",
@@ -10116,7 +8621,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iap.gcp.upbound.io",
@@ -10145,10 +8649,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/config",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "identityplatform.gcp.upbound.io",
@@ -10177,7 +8680,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "identityplatform.gcp.upbound.io",
@@ -10206,7 +8708,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "identityplatform.gcp.upbound.io",
@@ -10235,7 +8736,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "identityplatform.gcp.upbound.io",
@@ -10264,7 +8764,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "identityplatform.gcp.upbound.io",
@@ -10293,7 +8792,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "identityplatform.gcp.upbound.io",
@@ -10322,7 +8820,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "identityplatform.gcp.upbound.io",
@@ -10351,7 +8848,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "identityplatform.gcp.upbound.io",
@@ -10383,7 +8879,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "kms.gcp.upbound.io",
@@ -10412,7 +8907,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "kms.gcp.upbound.io",
@@ -10441,7 +8935,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "kms.gcp.upbound.io",
@@ -10473,7 +8966,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "kms.gcp.upbound.io",
@@ -10502,7 +8994,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "kms.gcp.upbound.io",
@@ -10534,7 +9025,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "kms.gcp.upbound.io",
@@ -10563,7 +9053,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "kms.gcp.upbound.io",
@@ -10583,57 +9072,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_logging_billing_account_bucket_config",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "bucket_id",
-      "billingAccounts/{{ .parameters.billingAccount }}/locations/{{ .parameters.location }}/buckets/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "bucket_id",
-    "idTemplate": "billingAccounts/{billingAccount}/locations/{location}/buckets/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_logging_billing_account_exclusion",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "billingAccounts/{{ .parameters.billing_account }}/exclusions/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "billingAccounts/{billing_account}/exclusions/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_logging_billing_account_sink",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_logging_folder_bucket_config",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -10643,10 +9081,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "folders/{folder}/locations/{location}/buckets/{bucket_id}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "logging.gcp.upbound.io",
@@ -10678,7 +9115,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "logging.gcp.upbound.io",
@@ -10710,7 +9146,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "logging.gcp.upbound.io",
@@ -10742,7 +9177,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "logging.gcp.upbound.io",
@@ -10771,7 +9205,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "logging.gcp.upbound.io",
@@ -10791,57 +9224,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_logging_organization_bucket_config",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "organizations/{{ .parameters.organization }}/locations/{{ .parameters.location }}/buckets/{{ .parameters.bucket_id }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "organizations/{organization}/locations/{location}/buckets/{bucket_id}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_logging_organization_exclusion",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "organizations/{{ .parameters.org_id }}/exclusions/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "organizations/{org_id}/exclusions/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_logging_organization_sink",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_logging_project_bucket_config",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -10851,10 +9233,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project}/locations/{location}/buckets/{bucket_id}",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "logging.gcp.upbound.io",
@@ -10886,7 +9267,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "logging.gcp.upbound.io",
@@ -10914,11 +9294,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/sinks/{name}",
+    "idTemplate": "projects/{project}/sinks/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "logging.gcp.upbound.io",
@@ -10947,7 +9326,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "managedkafka.gcp.upbound.io",
@@ -10975,11 +9353,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "cluster_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/clusters/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/clusters/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "managedkafka.gcp.upbound.io",
@@ -11007,11 +9384,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "connect_cluster_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/connectClusters/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/connectClusters/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "managedkafka.gcp.upbound.io",
@@ -11039,11 +9415,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "connector_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/connectClusters/{connect_cluster}/connectors/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/connectClusters/{connect_cluster}/connectors/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "managedkafka.gcp.upbound.io",
@@ -11071,11 +9446,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "topic_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/clusters/{cluster}/topics/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/clusters/{cluster}/topics/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "managedkafka.gcp.upbound.io",
@@ -11104,7 +9478,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "memcache.gcp.upbound.io",
@@ -11132,11 +9505,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "instance_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/instances/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/instances/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "memorystore.gcp.upbound.io",
@@ -11164,11 +9536,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{region}/instances/{name}",
+    "idTemplate": "projects/{project}/locations/{region}/instances/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "memorystore.gcp.upbound.io",
@@ -11197,7 +9568,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "mlengine.gcp.upbound.io",
@@ -11226,10 +9596,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "{parent}/locations/{location}/floorSetting",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "modelarmor.gcp.upbound.io",
@@ -11257,11 +9626,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "template_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/templates/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/templates/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "modelarmor.gcp.upbound.io",
@@ -11290,7 +9658,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11319,7 +9686,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11348,7 +9714,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11377,7 +9742,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11406,7 +9770,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11438,7 +9801,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11467,7 +9829,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11499,7 +9860,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11528,7 +9888,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11557,7 +9916,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "monitoring.gcp.upbound.io",
@@ -11585,11 +9943,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/global/hubs/{hub}/groups/{name}",
+    "idTemplate": "projects/{project}/locations/global/hubs/{hub}/groups/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkconnectivity.gcp.upbound.io",
@@ -11618,7 +9975,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkconnectivity.gcp.upbound.io",
@@ -11650,7 +10006,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkconnectivity.gcp.upbound.io",
@@ -11678,11 +10033,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/regionalEndpoints/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/regionalEndpoints/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkconnectivity.gcp.upbound.io",
@@ -11714,7 +10068,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkconnectivity.gcp.upbound.io",
@@ -11743,7 +10096,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkconnectivity.gcp.upbound.io",
@@ -11772,7 +10124,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkmanagement.gcp.upbound.io",
@@ -11804,7 +10155,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networksecurity.gcp.upbound.io",
@@ -11832,11 +10182,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/backendAuthenticationConfigs/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/backendAuthenticationConfigs/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networksecurity.gcp.upbound.io",
@@ -11864,11 +10213,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/clientTlsPolicies/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/clientTlsPolicies/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networksecurity.gcp.upbound.io",
@@ -11896,11 +10244,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/dnsThreatDetectors/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/dnsThreatDetectors/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networksecurity.gcp.upbound.io",
@@ -11928,11 +10275,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/gatewaySecurityPolicies/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/gatewaySecurityPolicies/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networksecurity.gcp.upbound.io",
@@ -11960,11 +10306,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/gatewaySecurityPolicies/{gateway_security_policy}/rules/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/gatewaySecurityPolicies/{gateway_security_policy}/rules/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networksecurity.gcp.upbound.io",
@@ -11992,11 +10337,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/serverTlsPolicies/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/serverTlsPolicies/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networksecurity.gcp.upbound.io",
@@ -12024,11 +10368,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/tlsInspectionPolicies/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/tlsInspectionPolicies/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networksecurity.gcp.upbound.io",
@@ -12056,11 +10399,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/urlLists/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/urlLists/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networksecurity.gcp.upbound.io",
@@ -12080,51 +10422,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_network_services_edge_cache_keyset",
-    "upstreamFunc": "NameAsIdentifier",
-    "upstreamArgs": [],
-    "identity": "name",
-    "externalNameIs": "name",
-    "idTemplate": "",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_network_services_edge_cache_origin",
-    "upstreamFunc": "NameAsIdentifier",
-    "upstreamArgs": [],
-    "identity": "name",
-    "externalNameIs": "name",
-    "idTemplate": "",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_network_services_edge_cache_service",
-    "upstreamFunc": "NameAsIdentifier",
-    "upstreamArgs": [],
-    "identity": "name",
-    "externalNameIs": "name",
-    "idTemplate": "",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_network_services_gateway",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -12133,11 +10430,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/gateways/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/gateways/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkservices.gcp.upbound.io",
@@ -12165,11 +10461,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/lbTrafficExtensions/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/lbTrafficExtensions/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkservices.gcp.upbound.io",
@@ -12197,11 +10492,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/wasmPlugins/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/wasmPlugins/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "networkservices.gcp.upbound.io",
@@ -12233,7 +10527,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "notebooks.gcp.upbound.io",
@@ -12265,7 +10558,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "notebooks.gcp.upbound.io",
@@ -12281,24 +10573,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_notebooks_instance_iam_binding",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "instance_name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/instances/{{ .external_name }} {{ .parameters.role }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "instance_name",
-    "idTemplate": "projects/{project}/locations/{location}/instances/{name} {role}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -12312,7 +10586,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "notebooks.gcp.upbound.io",
@@ -12328,39 +10601,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_notebooks_instance_iam_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "instance_name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/instances/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "instance_name",
-    "idTemplate": "projects/{project}/locations/{location}/instances/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_notebooks_location",
-    "upstreamFunc": "NameAsIdentifier",
-    "upstreamArgs": [],
-    "identity": "name",
-    "externalNameIs": "name",
-    "idTemplate": "",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -12377,7 +10617,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "notebooks.gcp.upbound.io",
@@ -12393,24 +10632,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_notebooks_runtime_iam_binding",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "runtime_name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/runtimes/{{ .external_name }} {{ .parameters.role }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "runtime_name",
-    "idTemplate": "projects/{project}/locations/{location}/runtimes/{name} {role}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -12424,7 +10645,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "notebooks.gcp.upbound.io",
@@ -12440,24 +10660,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_notebooks_runtime_iam_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "runtime_name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/runtimes/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "runtime_name",
-    "idTemplate": "projects/{project}/locations/{location}/runtimes/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -12474,7 +10676,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "orgpolicy.gcp.upbound.io",
@@ -12506,7 +10707,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "orgpolicy.gcp.upbound.io",
@@ -12526,24 +10726,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_organization_access_approval_settings",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "",
-      "organizations/{{ .parameters.organization_id }}/accessApprovalSettings"
-    ],
-    "identity": "templated",
-    "externalNameIs": "",
-    "idTemplate": "organizations/{organization_id}/accessApprovalSettings",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_organization_iam_audit_config",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -12553,7 +10735,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -12582,7 +10763,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -12611,7 +10791,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -12631,24 +10810,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_organization_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "constraint",
-      "{{ .parameters.org_id }}/constraints/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "constraint",
-    "idTemplate": "{org_id}/constraints/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_os_config_os_policy_assignment",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -12661,7 +10822,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "osconfig.gcp.upbound.io",
@@ -12693,7 +10853,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "osconfig.gcp.upbound.io",
@@ -12722,7 +10881,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "oslogin.gcp.upbound.io",
@@ -12754,7 +10912,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "privateca.gcp.upbound.io",
@@ -12783,7 +10940,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "privateca.gcp.upbound.io",
@@ -12815,7 +10971,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "privateca.gcp.upbound.io",
@@ -12847,7 +11002,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "privateca.gcp.upbound.io",
@@ -12879,7 +11033,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "privateca.gcp.upbound.io",
@@ -12908,7 +11061,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "privateca.gcp.upbound.io",
@@ -12937,7 +11089,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -12966,10 +11117,9 @@
     "identity": "templated",
     "externalNameIs": "",
     "idTemplate": "projects/{project_id}/accessApprovalSettings",
-    "pinnable": true,
+    "pinnable": false,
     "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": true,
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
     "cloudResourceType": "",
     "cluster": {
       "group": "accessapproval.gcp.upbound.io",
@@ -13000,7 +11150,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13029,7 +11178,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13061,7 +11209,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13090,7 +11237,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13110,24 +11256,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_project_organization_policy",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "constraint",
-      "projects/{{ .parameters.project }}:constraints/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "constraint",
-    "idTemplate": "projects/{project}:constraints/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_project_service",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -13137,7 +11265,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13166,7 +11293,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13198,7 +11324,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "pubsub.gcp.upbound.io",
@@ -13230,7 +11355,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "pubsub.gcp.upbound.io",
@@ -13262,7 +11386,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "pubsub.gcp.upbound.io",
@@ -13294,7 +11417,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "pubsub.gcp.upbound.io",
@@ -13326,7 +11448,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "pubsub.gcp.upbound.io",
@@ -13355,7 +11476,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "pubsub.gcp.upbound.io",
@@ -13387,7 +11507,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "pubsub.gcp.upbound.io",
@@ -13416,7 +11535,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "pubsub.gcp.upbound.io",
@@ -13448,7 +11566,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "redis.gcp.upbound.io",
@@ -13476,11 +11593,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "name",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{region}/clusters/{name}",
+    "idTemplate": "projects/{project}/locations/{region}/clusters/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "redis.gcp.upbound.io",
@@ -13512,7 +11628,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "redis.gcp.upbound.io",
@@ -13532,21 +11647,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_scc_source_iam_member",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_secret_manager_secret",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -13559,7 +11659,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "secretmanager.gcp.upbound.io",
@@ -13588,7 +11687,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "secretmanager.gcp.upbound.io",
@@ -13617,7 +11715,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "secretmanager.gcp.upbound.io",
@@ -13646,7 +11743,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13675,7 +11771,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13704,7 +11799,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13733,7 +11827,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "servicenetworking.gcp.upbound.io",
@@ -13765,7 +11858,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -13797,7 +11889,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "sourcerepo.gcp.upbound.io",
@@ -13826,7 +11917,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "sourcerepo.gcp.upbound.io",
@@ -13858,7 +11948,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "spanner.gcp.upbound.io",
@@ -13890,7 +11979,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "spanner.gcp.upbound.io",
@@ -13919,7 +12007,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "spanner.gcp.upbound.io",
@@ -13951,7 +12038,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "spanner.gcp.upbound.io",
@@ -13980,7 +12066,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "spanner.gcp.upbound.io",
@@ -14012,7 +12097,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "sql.gcp.upbound.io",
@@ -14044,7 +12128,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "sql.gcp.upbound.io",
@@ -14076,7 +12159,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "sql.gcp.upbound.io",
@@ -14105,7 +12187,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "sql.gcp.upbound.io",
@@ -14126,18 +12207,21 @@
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
     "terraformType": "google_sql_user",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "{{ .setup.configuration.project }}/{{ .parameters.instance }}/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "{project}/{instance}/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
+    "upstreamFunc": "NameAsIdentifier",
+    "upstreamArgs": [],
+    "identity": "custom",
+    "baseClass": "name",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
+    "overrides": [
+      "ExternalName",
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
+    "overriddenIn": "config/cluster/sql/config.go:102",
     "cloudResourceType": "",
     "cluster": {
       "group": "sql.gcp.upbound.io",
@@ -14169,7 +12253,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14200,7 +12283,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14229,7 +12311,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14258,7 +12339,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14287,7 +12367,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14316,7 +12395,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14345,7 +12423,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14374,7 +12451,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14403,7 +12479,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14432,7 +12507,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14461,7 +12535,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14490,7 +12563,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14519,7 +12591,6 @@
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14548,7 +12619,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14577,7 +12647,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -14609,7 +12678,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storagetransfer.gcp.upbound.io",
@@ -14638,7 +12706,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storagetransfer.gcp.upbound.io",
@@ -14667,7 +12734,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "tags.gcp.upbound.io",
@@ -14696,7 +12762,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "tags.gcp.upbound.io",
@@ -14725,7 +12790,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "tags.gcp.upbound.io",
@@ -14741,24 +12805,6 @@
         "v1beta1"
       ]
     }
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_tags_tag_key_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "tag_key",
-      "tagKeys/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "tag_key",
-    "idTemplate": "tagKeys/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
   },
   {
     "provider": "provider-upjet-gcp",
@@ -14772,7 +12818,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "tags.gcp.upbound.io",
@@ -14792,24 +12837,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_tags_tag_value_iam_member",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "tag_value",
-      "tagValues/{{ .external_name }} {{ .parameters.role }} {{ .parameters.member }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "tag_value",
-    "idTemplate": "tagValues/{name} {role} {member}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_vector_search_collection",
     "upstreamFunc": "TemplatedStringAsIdentifier",
     "upstreamArgs": [
@@ -14818,11 +12845,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "collection_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/collections/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/collections/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vectorsearch.gcp.upbound.io",
@@ -14850,11 +12876,10 @@
     ],
     "identity": "templated",
     "externalNameIs": "index_id",
-    "idTemplate": "projects/{{ if .parameters.project }}{project}{{ else }}{project}{{ end }}/locations/{location}/collections/{collection_id}/indexes/{name}",
+    "idTemplate": "projects/{project}/locations/{location}/collections/{collection_id}/indexes/{name}",
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vectorsearch.gcp.upbound.io",
@@ -14883,7 +12908,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vertexai.gcp.upbound.io",
@@ -14903,24 +12927,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_vertex_ai_endpoint",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/locations/{{ .parameters.location }}/endpoints/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/locations/{location}/endpoints/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_vertex_ai_featurestore",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -14930,7 +12936,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vertexai.gcp.upbound.io",
@@ -14959,7 +12964,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vertexai.gcp.upbound.io",
@@ -14979,39 +12983,6 @@
   {
     "provider": "provider-upjet-gcp",
     "providerVersion": "v3.2.0",
-    "terraformType": "google_vertex_ai_featurestore_entitytype_feature",
-    "upstreamFunc": "IdentifierFromProvider",
-    "upstreamArgs": [],
-    "identity": "provider-generated",
-    "externalNameIs": "cloud-generated ID",
-    "idTemplate": "",
-    "pinnable": false,
-    "wedgeRisk": "high",
-    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
-    "terraformType": "google_vertex_ai_index",
-    "upstreamFunc": "TemplatedStringAsIdentifier",
-    "upstreamArgs": [
-      "name",
-      "projects/{{ .setup.configuration.project }}/locations/{{.parameters.region }}/indexes/{{ .external_name }}"
-    ],
-    "identity": "templated",
-    "externalNameIs": "name",
-    "idTemplate": "projects/{project}/locations/{region}/indexes/{name}",
-    "pinnable": true,
-    "wedgeRisk": "low",
-    "wedgeReason": "",
-    "tested": false,
-    "cloudResourceType": ""
-  },
-  {
-    "provider": "provider-upjet-gcp",
-    "providerVersion": "v3.2.0",
     "terraformType": "google_vertex_ai_reasoning_engine",
     "upstreamFunc": "IdentifierFromProvider",
     "upstreamArgs": [],
@@ -15021,7 +12992,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vertexai.gcp.upbound.io",
@@ -15050,7 +13020,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vertexai.gcp.upbound.io",
@@ -15079,7 +13048,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vertexai.gcp.upbound.io",
@@ -15108,7 +13076,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vertexai.gcp.upbound.io",
@@ -15140,7 +13107,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vertexai.gcp.upbound.io",
@@ -15172,7 +13138,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "vpcaccess.gcp.upbound.io",
@@ -15201,7 +13166,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "workflows.gcp.upbound.io",

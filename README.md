@@ -65,8 +65,6 @@ Every record has an `identity` — one of six classes, in plain words:
 Other fields worth knowing:
 
 - `pinnable` — true when the external name alone can locate the resource.
-- `tested` — false when the entry only appears in the provider's
-  `externalnamenottested.go` (upstream has no reconciliation test for it).
 - `cluster` / `namespaced` — the generated Crossplane kind for the Terraform
   type, with API group and versions; omitted when the provider has no kind
   for that scope (or no kind at all).

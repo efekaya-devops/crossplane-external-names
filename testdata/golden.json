@@ -14,7 +14,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "Microsoft.KeyVault/vaults",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -42,7 +41,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "Microsoft.Web/sites",
     "cluster": {
       "group": "web.azure.upbound.io",
@@ -70,7 +68,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "azure.upbound.io",
@@ -98,7 +95,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "Microsoft.Storage/storageAccounts",
     "cluster": {
       "group": "storage.azure.upbound.io",
@@ -123,7 +119,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.aws.upbound.io",
@@ -148,7 +143,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -173,7 +167,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "s3.aws.upbound.io",
@@ -201,7 +194,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -226,7 +218,6 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -254,7 +245,6 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
-    "tested": true,
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",

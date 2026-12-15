@@ -16,6 +16,7 @@ import (
 	"go/token"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -36,12 +37,14 @@ type Record struct {
 	UpstreamFunc      string   `json:"upstreamFunc"`
 	UpstreamArgs      []string `json:"upstreamArgs"`
 	Identity          string   `json:"identity"`
+	BaseClass         string   `json:"baseClass,omitempty"`
 	ExternalNameIs    string   `json:"externalNameIs"`
 	IDTemplate        string   `json:"idTemplate"`
 	Pinnable          bool     `json:"pinnable"`
 	WedgeRisk         string   `json:"wedgeRisk"`
 	WedgeReason       string   `json:"wedgeReason"`
-	Tested            bool     `json:"tested"`
+	Overrides         []string `json:"overrides,omitempty"`
+	OverriddenIn      string   `json:"overriddenIn,omitempty"`
 	CloudResourceType string   `json:"cloudResourceType"`
 	Cluster           *krRef   `json:"cluster,omitempty"`
 	Namespaced        *krRef   `json:"namespaced,omitempty"`
@@ -85,8 +88,6 @@ func parseVersions(s string) (map[string]string, error) {
 type extEntry struct {
 	tfType string
 	value  ast.Expr
-	// inNotTested records whether the key also appears in externalnamenottested.go.
-	inNotTested bool
 }
 
 // providerParse holds everything discovered from one provider tree.
@@ -100,6 +101,9 @@ type providerParse struct {
 
 // scanProvider walks <upstream>/<dir> and finds every package-level
 // map[string]config.ExternalName composite literal in the config directory.
+// Maps whose variable name contains "NotTested" (case-insensitive) are not
+// wired into any provider and are skipped. One entry per key: a key in two
+// wired maps is an error.
 func scanProvider(upstreamRoot, dir string) (*providerParse, error) {
 	cfgDir := filepath.Join(upstreamRoot, dir, "config")
 	if _, err := os.Stat(cfgDir); err != nil {
@@ -110,25 +114,21 @@ func scanProvider(upstreamRoot, dir string) (*providerParse, error) {
 		helperFns: map[string]*ast.FuncDecl{},
 	}
 
-	seen := map[string]bool{} // keys already seen from the main file(s)
-	notTestedOnly := []extEntry{}
-	notTested := map[string]bool{}
-
 	files, err := filepath.Glob(filepath.Join(cfgDir, "*.go"))
 	if err != nil {
 		return nil, err
 	}
 	sort.Strings(files)
 
+	seen := map[string]bool{}
 	for _, file := range files {
 		if strings.HasSuffix(file, "_test.go") {
 			continue
 		}
-		f, err := parser.ParseFile(pp.fset, file, nil, 0)
+		f, err := parser.ParseFile(pp.fset, file, nil, parser.SkipObjectResolution)
 		if err != nil {
 			return nil, fmt.Errorf("parse %s: %w", file, err)
 		}
-		isNotTested := strings.Contains(filepath.Base(file), "nottested")
 
 		// Collect local helper functions in this file.
 		for _, decl := range f.Decls {
@@ -139,30 +139,12 @@ func scanProvider(upstreamRoot, dir string) (*providerParse, error) {
 		}
 
 		for _, entry := range mapEntries(pp.fset, f) {
-			if isNotTested {
-				if seen[entry.tfType] {
-					// Duplicate: the main file wins; mark tested=false.
-					notTested[entry.tfType] = true
-					continue
-				}
-				notTestedOnly = append(notTestedOnly, entry)
-				seen[entry.tfType] = true
-				continue
-			}
-			// Main file: mark any existing nottested-only entry as seen.
-			for i := range notTestedOnly {
-				if notTestedOnly[i].tfType == entry.tfType {
-					notTestedOnly[i].inNotTested = true
-				}
+			if seen[entry.tfType] {
+				return nil, fmt.Errorf("external-name key %q in more than one wired map (%s)", entry.tfType, filepath.Base(file))
 			}
 			seen[entry.tfType] = true
 			pp.entries = append(pp.entries, entry)
 		}
-	}
-
-	for _, e := range notTestedOnly {
-		e.inNotTested = true
-		pp.entries = append(pp.entries, e)
 	}
 	return pp, nil
 }
@@ -196,6 +178,17 @@ func mapEntries(fset *token.FileSet, f *ast.File) []extEntry {
 		for _, spec := range gd.Specs {
 			vs, ok := spec.(*ast.ValueSpec)
 			if !ok {
+				continue
+			}
+			// Skip maps that are not wired into any provider.
+			skip := false
+			for _, n := range vs.Names {
+				if strings.Contains(strings.ToLower(n.Name), "nottested") {
+					skip = true
+					break
+				}
+			}
+			if skip {
 				continue
 			}
 			for _, value := range vs.Values {
@@ -340,6 +333,13 @@ func (pp *providerParse) classifyCall(call *ast.CallExpr, callArgs []ast.Expr) c
 		}
 		name := fn.Sel.Name
 		args := argTexts(pp.fset, call.Args)
+		if name == "TemplatedStringAsIdentifier" && len(call.Args) >= 2 {
+			// The template argument may be a call to an ARN helper; evaluate
+			// it as upstream would while upstreamArgs keeps the source text.
+			if tmpl, ok := templateArg(call.Args[1]); ok {
+				return pp.classifyConstructorTmpl(name, args, tmpl)
+			}
+		}
 		return pp.classifyConstructor(name, args)
 
 	case *ast.Ident:
@@ -431,6 +431,14 @@ func knownConstructor(name string) bool {
 // classifyConstructor builds a class from a known constructor name and its
 // (string-literal) arguments.
 func (pp *providerParse) classifyConstructor(name string, args []string) class {
+	return pp.classifyConstructorTmpl(name, args, "")
+}
+
+// classifyConstructorTmpl is classifyConstructor with tmplEval: the evaluated
+// raw Go template for TemplatedStringAsIdentifier when the source passes an
+// ARN-helper call instead of a literal. upstreamArgs still records the
+// original source text; only idTemplate changes.
+func (pp *providerParse) classifyConstructorTmpl(name string, args []string, tmplEval string) class {
 	switch name {
 	case "NameAsIdentifier":
 		return nameClass()
@@ -453,15 +461,21 @@ func (pp *providerParse) classifyConstructor(name string, args []string) class {
 		if len(args) > 1 {
 			tmpl = args[1]
 		}
-		externalNameIs := field
-		if field == "name" {
-			externalNameIs = "name"
+		if tmplEval != "" {
+			tmpl = tmplEval
+		}
+		// A template that never mentions the external name cannot be pinned:
+		// the annotation does not change the ID.
+		pinnable := externalNameTokenRe.MatchString(tmpl)
+		wedgeReason := ""
+		if !pinnable {
+			wedgeReason = "the ID template does not use the external name; the annotation does not change the ID"
 		}
 		return class{
 			upstreamFunc: name, upstreamArgs: args,
-			identity: "templated", externalNameIs: externalNameIs,
-			idTemplate: rewriteTemplate(tmpl), pinnable: true,
-			wedgeRisk: "low", wedgeReason: "",
+			identity: "templated", externalNameIs: field,
+			idTemplate: rewriteTemplate(tmpl), pinnable: pinnable,
+			wedgeRisk: "low", wedgeReason: wedgeReason,
 		}
 	case "IdentifierFromProvider":
 		return providerClass()
@@ -511,15 +525,93 @@ func (pp *providerParse) customClass(fn string, args []string) class {
 // template rewriting
 // ---------------------------------------------------------------------------
 
+// externalNameTokenRe matches the canonical external-name template token.
+var externalNameTokenRe = regexp.MustCompile(`\{\{-?\s*\.external_name\s*-?\}\}`)
+
+// projectFallbackRe matches the GCP "use the parameter project, else the
+// configuration project" block; upstream always ends up with the configured
+// project when the parameter is set.
+var projectFallbackRe = regexp.MustCompile(`(?s)\{\{ if \.parameters\.project \}\}.*?\{\{ end \}\}`)
+
+// indexExprRe matches "(index .parameters.X N)" with an optional trailing
+// field, as used in connect/ssoadmin templates.
+var indexExprRe = regexp.MustCompile(`^\(index\s+\.parameters\.(\w+)\s+(\d+)\)(\.\w+)?$`)
+
+// templateArg returns the raw Go template text for an external-name template
+// argument: a string literal as-is, or an ARN-helper call evaluated the way
+// upstream evaluates it. It reports false for anything else.
+func templateArg(e ast.Expr) (string, bool) {
+	if s, ok := literalString(e); ok {
+		return s, true
+	}
+	if call, ok := e.(*ast.CallExpr); ok {
+		return arnTemplate(call)
+	}
+	return "", false
+}
+
+// arnTemplate evaluates a call to fullARNTemplate, regionlessARNTemplate or
+// genericARNTemplate with literal arguments into the raw Go template text the
+// upstream helper builds with fmt.Sprintf.
+func arnTemplate(call *ast.CallExpr) (string, bool) {
+	var fname string
+	switch fn := call.Fun.(type) {
+	case *ast.SelectorExpr:
+		fname = fn.Sel.Name
+	case *ast.Ident:
+		fname = fn.Name
+	default:
+		return "", false
+	}
+	var elide bool
+	switch fname {
+	case "fullARNTemplate", "regionlessARNTemplate":
+		if len(call.Args) != 2 {
+			return "", false
+		}
+		elide = fname == "regionlessARNTemplate"
+	case "genericARNTemplate":
+		if len(call.Args) != 3 {
+			return "", false
+		}
+		bl, ok := call.Args[2].(*ast.BasicLit)
+		if !ok || (bl.Value != "true" && bl.Value != "false") {
+			return "", false
+		}
+		elide = bl.Value == "true"
+	default:
+		return "", false
+	}
+	service, ok := literalString(call.Args[0])
+	if !ok {
+		return "", false
+	}
+	resource, ok := literalString(call.Args[1])
+	if !ok {
+		return "", false
+	}
+	region := "{{ .setup.configuration.region }}"
+	if elide {
+		region = ""
+	}
+	return fmt.Sprintf("arn:{{ .setup.client_metadata.partition }}:%s:%s:{{ .setup.client_metadata.account_id }}:%s", service, region, resource), true
+}
+
 // rewriteTemplate rewrites an upjet Go template into a placeholder form:
 //
 //	{{ .external_name }}                          -> {name}
 //	{{ .setup.configuration.subscription_id }}     -> {subscriptionId}
 //	{{ .setup.configuration.project }}             -> {project}
+//	{{ .setup.configuration.region }}              -> {region}
+//	{{ .setup.client_metadata.partition }}        -> {partition}
+//	{{ .setup.client_metadata.account_id }}       -> {accountId}
 //	{{ .parameters.X }}                            -> {X}
+//	{{ (index .parameters.X N).field }}            -> {X[N].field}
 //	{{ .a.b }}                                     -> {b}
-//	{{ if ... }}, {{ else }}, {{ end }} are kept as-is.
+//	{{ if ... }}, {{ else }}, {{ end }} are kept as-is, except the GCP
+//	project-fallback block, which collapses to {{ .setup.configuration.project }}.
 func rewriteTemplate(tmpl string) string {
+	tmpl = projectFallbackRe.ReplaceAllString(tmpl, "{{ .setup.configuration.project }}")
 	var b strings.Builder
 	i := 0
 	for i < len(tmpl) {
@@ -549,17 +641,30 @@ func rewriteToken(tok string) string {
 	if inner == ".external_name" {
 		return "{name}"
 	}
+	if m := indexExprRe.FindStringSubmatch(inner); m != nil {
+		out := "{" + m[1] + "[" + m[2] + "]"
+		if m[3] != "" {
+			out += m[3]
+		}
+		return out + "}"
+	}
 	if !strings.HasPrefix(inner, ".") {
 		// if/else/end and anything else: keep verbatim.
 		return tok
 	}
 	parts := strings.Split(strings.TrimPrefix(inner, "."), ".")
-	if len(parts) == 3 && parts[0] == "setup" && parts[1] == "configuration" {
-		switch parts[2] {
-		case "subscription_id":
+	if len(parts) == 3 && parts[0] == "setup" {
+		switch parts[1] + "." + parts[2] {
+		case "configuration.subscription_id":
 			return "{subscriptionId}"
-		case "project":
+		case "configuration.project":
 			return "{project}"
+		case "configuration.region":
+			return "{region}"
+		case "client_metadata.partition":
+			return "{partition}"
+		case "client_metadata.account_id":
+			return "{accountId}"
 		}
 	}
 	if parts[0] == "parameters" && len(parts) == 2 {
@@ -645,11 +750,18 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 					if !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") {
 						continue
 					}
-					f, err := parser.ParseFile(fset, filepath.Join(vDir, name), nil, 0)
+					// Decide by file name before parsing: only these two
+					// kinds can carry the group const or a kind hit.
+					isGV := strings.HasSuffix(name, "_groupversion_info.go")
+					isTZ := strings.Contains(name, "_terraformed.go")
+					if !isGV && !isTZ {
+						continue
+					}
+					f, err := parser.ParseFile(fset, filepath.Join(vDir, name), nil, parser.SkipObjectResolution)
 					if err != nil {
 						continue
 					}
-					if strings.HasSuffix(name, "_groupversion_info.go") {
+					if isGV {
 						group = findGroupConst(fset, f)
 						if v := findConst(f, "CRDVersion"); v != "" {
 							version = v
@@ -659,9 +771,7 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 						}
 						continue
 					}
-					if strings.Contains(name, "_terraformed.go") {
-						hits = append(hits, terraformedKinds(f)...)
-					}
+					hits = append(hits, terraformedKinds(f)...)
 				}
 				if group == "" || version == "" {
 					continue
@@ -800,6 +910,10 @@ func generate(upstreamRoot, dir, provider, version string) ([]Record, error) {
 	if err != nil {
 		return nil, err
 	}
+	sites, err := scanConfigurators(upstreamRoot, dir)
+	if err != nil {
+		return nil, err
+	}
 
 	sort.Slice(pp.entries, func(i, j int) bool {
 		return pp.entries[i].tfType < pp.entries[j].tfType
@@ -820,13 +934,15 @@ func generate(upstreamRoot, dir, provider, version string) ([]Record, error) {
 			Pinnable:        c.pinnable,
 			WedgeRisk:       c.wedgeRisk,
 			WedgeReason:     c.wedgeReason,
-			Tested:          !e.inNotTested,
 		}
 		if rec.UpstreamArgs == nil {
 			rec.UpstreamArgs = []string{}
 		}
+		if site, ok := sites[e.tfType]; ok {
+			pp.applyConfigurator(&rec, site)
+		}
 		if dir == "provider-upjet-azure" {
-			rec.CloudResourceType = azureCloudResourceType(c.idTemplate)
+			rec.CloudResourceType = azureCloudResourceType(rec.IDTemplate)
 		}
 		if ref, ok := idx.cluster[e.tfType]; ok {
 			r := ref

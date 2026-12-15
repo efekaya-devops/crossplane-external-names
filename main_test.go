@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"testing"
 )
 
@@ -24,6 +25,32 @@ func requireUpstream(t *testing.T) {
 			t.Skipf("no %s in .upstream", p.dir)
 		}
 	}
+}
+
+// generated returns the records for one provider, calling generate once per
+// provider per test process (the full walk takes seconds; every test would
+// otherwise pay it).
+var (
+	genOnce sync.Once
+	genRecs map[string][]Record
+	genErr  map[string]error
+)
+
+func generated(t *testing.T, short string) []Record {
+	t.Helper()
+	genOnce.Do(func() {
+		genRecs = map[string][]Record{}
+		genErr = map[string]error{}
+		for _, p := range providers {
+			recs, err := generate(upstreamDir, p.dir, p.dir, goldenVersion(p.short))
+			genRecs[p.short] = recs
+			genErr[p.short] = err
+		}
+	})
+	if err := genErr[short]; err != nil {
+		t.Fatalf("generate %s: %v", short, err)
+	}
+	return genRecs[short]
 }
 
 // TestGolden compares generated records against hand-checked golden values.
@@ -44,22 +71,18 @@ func TestGolden(t *testing.T) {
 		t.Fatal("golden file is empty")
 	}
 
-	// Generate once per provider.
-	generated := map[string][]Record{}
-	for _, p := range providers {
-		recs, err := generate(upstreamDir, p.dir, p.dir, goldenVersion(p.short))
-		if err != nil {
-			t.Fatalf("generate %s: %v", p.short, err)
-		}
-		generated[p.dir] = recs
-	}
-
 	for _, want := range golden {
-		recs, ok := generated[want.Provider]
-		if !ok {
+		short := ""
+		for _, p := range providers {
+			if p.dir == want.Provider {
+				short = p.short
+			}
+		}
+		if short == "" {
 			t.Errorf("golden record for unknown provider %q", want.Provider)
 			continue
 		}
+		recs := generated(t, short)
 		var got *Record
 		for i := range recs {
 			if recs[i].TerraformType == want.TerraformType {
@@ -106,9 +129,6 @@ func compareGolden(t *testing.T, want, got Record) {
 	if got.Pinnable != want.Pinnable {
 		fail("pinnable")
 	}
-	if got.Tested != want.Tested {
-		fail("tested")
-	}
 	if got.CloudResourceType != want.CloudResourceType {
 		fail("cloudResourceType")
 	}
@@ -132,8 +152,6 @@ func fieldOf(r Record, field string) string {
 		return r.IDTemplate
 	case "pinnable":
 		return fmt.Sprintf("%t", r.Pinnable)
-	case "tested":
-		return fmt.Sprintf("%t", r.Tested)
 	case "cloudResourceType":
 		return r.CloudResourceType
 	}
@@ -147,9 +165,9 @@ func kindOf(r *krRef) string {
 	return r.Group + "/" + r.Kind
 }
 
-// TestCounts verifies that every Terraform key in the upstream config maps
-// appears exactly once in the generated output. Keys are extracted from the
-// externalname*.go files independently of the generator's AST walk.
+// TestCounts verifies that every Terraform key in the upstream config map
+// appears exactly once in the generated output. Keys are extracted from
+// config/externalname.go independently of the generator's AST walk.
 func TestCounts(t *testing.T) {
 	requireUpstream(t)
 
@@ -158,10 +176,7 @@ func TestCounts(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", p.short, err)
 		}
-		recs, err := generate(upstreamDir, p.dir, p.dir, goldenVersion(p.short))
-		if err != nil {
-			t.Fatalf("%s: generate: %v", p.short, err)
-		}
+		recs := generated(t, p.short)
 
 		seen := map[string]int{}
 		for _, r := range recs {
@@ -186,105 +201,46 @@ func TestCounts(t *testing.T) {
 	}
 }
 
-// configKeyRe matches a map key line in an externalname file.
+// configKeyRe matches a map key line in externalname.go.
 var configKeyRe = regexp.MustCompile(`^\s*"([a-z][a-z0-9_]*)"\s*:`)
 
 // configMapKeys extracts terraform keys (keys with the provider's terraform
-// prefix) from package-level map literals in externalname*.go files, by line
-// scanning, independently of the AST generator.
+// prefix) from the package-level map literals in config/externalname.go, by
+// line scanning, independently of the AST generator.
 func configMapKeys(cfgDir, prefix string) (map[string]bool, error) {
 	keys := map[string]bool{}
-	files, err := filepath.Glob(filepath.Join(cfgDir, "externalname*.go"))
+	file := filepath.Join(cfgDir, "externalname.go")
+	data, err := os.ReadFile(file)
 	if err != nil {
 		return nil, err
 	}
-	if len(files) == 0 {
-		return nil, fmt.Errorf("no externalname*.go files in %s", cfgDir)
-	}
-	for _, file := range files {
-		data, err := os.ReadFile(file)
-		if err != nil {
-			return nil, err
-		}
-		for _, line := range strings.Split(string(data), "\n") {
-			if m := configKeyRe.FindStringSubmatch(line); m != nil && strings.HasPrefix(m[1], prefix+"_") {
-				keys[m[1]] = true
-			}
+	for _, line := range strings.Split(string(data), "\n") {
+		if m := configKeyRe.FindStringSubmatch(line); m != nil && strings.HasPrefix(m[1], prefix+"_") {
+			keys[m[1]] = true
 		}
 	}
 	return keys, nil
 }
 
-// TestRecordsHaveKinds logs records that lack both a cluster and a namespaced
-// kind. A record only lacks kinds when its Terraform type has no
-// zz_*_terraformed.go file; when a zz file does exist the record is an
-// error.
+// TestRecordsHaveKinds fails when a record has neither a cluster nor a
+// namespaced kind: every wired Terraform type has a generated Crossplane kind.
 func TestRecordsHaveKinds(t *testing.T) {
 	requireUpstream(t)
 
 	for _, p := range providers {
-		recs, err := generate(upstreamDir, p.dir, p.dir, goldenVersion(p.short))
-		if err != nil {
-			t.Fatalf("%s: %v", p.short, err)
-		}
-		for _, r := range recs {
-			if r.Cluster != nil || r.Namespaced != nil {
-				continue
-			}
-			has, err := hasZZFile(p.dir, r.TerraformType)
-			if err != nil {
-				t.Fatalf("%s: %v", p.short, err)
-			}
-			if has {
-				t.Errorf("%s: %s has no cluster or namespaced kind but a zz file exists", p.short, r.TerraformType)
-			} else {
-				t.Logf("%s: %s has no zz file; no kind expected", p.short, r.TerraformType)
+		for _, r := range generated(t, p.short) {
+			if r.Cluster == nil && r.Namespaced == nil {
+				t.Errorf("%s: %s has no cluster or namespaced kind", p.short, r.TerraformType)
 			}
 		}
 	}
-}
-
-// hasZZFile reports whether any zz_*_terraformed.go under the provider's
-// apis tree returns the given Terraform type.
-func hasZZFile(dir, tf string) (bool, error) {
-	root := filepath.Join(upstreamDir, dir, "apis")
-	needle := `return "` + tf + `"`
-	found := false
-	err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
-		if err != nil {
-			if os.IsNotExist(err) {
-				// apis tree missing entirely: no zz files.
-				return filepath.SkipAll
-			}
-			return err
-		}
-		if d.IsDir() || !strings.HasSuffix(path, "_terraformed.go") {
-			return nil
-		}
-		data, err := os.ReadFile(path)
-		if err != nil {
-			return err
-		}
-		if strings.Contains(string(data), needle) {
-			found = true
-			return filepath.SkipAll
-		}
-		return nil
-	})
-	if err != nil {
-		return false, err
-	}
-	return found, nil
 }
 
 // TestOutputSorted verifies records come out sorted by terraformType.
 func TestOutputSorted(t *testing.T) {
 	requireUpstream(t)
 	for _, p := range providers {
-		recs, err := generate(upstreamDir, p.dir, p.dir, goldenVersion(p.short))
-		if err != nil {
-			t.Fatalf("%s: %v", p.short, err)
-		}
+		recs := generated(t, p.short)
 		names := make([]string, len(recs))
 		for i, r := range recs {
 			names[i] = r.TerraformType
