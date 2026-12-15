@@ -1,128 +1,128 @@
 # network (Azure)
 
-API groups: `network.azure.m.upbound.io` (cluster-scoped), `network.azure.upbound.io` (cluster-scoped). Source: provider-upjet-azure v3.0.0.
+API groups: `network.azure.upbound.io` (cluster-scoped), `network.azure.m.upbound.io` (namespaced). Source: provider-upjet-azure v3.0.0.
 
-| Terraform type | Crossplane kind | Identity | External-name is | Pinnable | Wedge risk | Known issues |
-|---|---|---|---|---|---|---|
-| `azurerm_application_gateway` | `ApplicationGateway` | templated | `name` | yes | low | none |
-| `azurerm_application_security_group` | `ApplicationSecurityGroup` | templated | `name` | yes | low | none |
-| `azurerm_bastion_host` | `BastionHost` | templated | `name` | yes | low | none |
-| `azurerm_dns_a_record` | `DNSARecord` | templated | `name` | yes | low | none |
-| `azurerm_dns_aaaa_record` | `DNSAAAARecord` | templated | `name` | yes | low | none |
-| `azurerm_dns_caa_record` | `DNSCAARecord` | templated | `name` | yes | low | none |
-| `azurerm_dns_cname_record` | `DNSCNAMERecord` | templated | `name` | yes | low | none |
-| `azurerm_dns_mx_record` | `DNSMXRecord` | templated | `name` | yes | low | none |
-| `azurerm_dns_ns_record` | `DNSNSRecord` | templated | `name` | yes | low | none |
-| `azurerm_dns_ptr_record` | `DNSPTRRecord` | templated | `name` | yes | low | none |
-| `azurerm_dns_srv_record` | `DNSSRVRecord` | templated | `name` | yes | low | none |
-| `azurerm_dns_txt_record` | `DNSTXTRecord` | templated | `name` | yes | low | none |
-| `azurerm_dns_zone` | `DNSZone` | templated | `name` | yes | low | none |
-| `azurerm_express_route_circuit` | `ExpressRouteCircuit` | templated | `name` | yes | low | none |
-| `azurerm_express_route_circuit_authorization` | `ExpressRouteCircuitAuthorization` | templated | `name` | yes | low | none |
-| `azurerm_express_route_circuit_connection` | `ExpressRouteCircuitConnection` | templated | `name` | yes | low | none |
-| `azurerm_express_route_circuit_peering` | `ExpressRouteCircuitPeering` | templated | `peering_type` | yes | low | none |
-| `azurerm_express_route_connection` | `ExpressRouteConnection` | templated | `name` | yes | low | none |
-| `azurerm_express_route_gateway` | `ExpressRouteGateway` | templated | `name` | yes | low | none |
-| `azurerm_express_route_port` | `ExpressRoutePort` | templated | `name` | yes | low | none |
-| `azurerm_firewall` | `Firewall` | templated | `name` | yes | low | none |
-| `azurerm_firewall_application_rule_collection` | `FirewallApplicationRuleCollection` | templated | `name` | yes | low | none |
-| `azurerm_firewall_nat_rule_collection` | `FirewallNATRuleCollection` | templated | `name` | yes | low | none |
-| `azurerm_firewall_network_rule_collection` | `FirewallNetworkRuleCollection` | templated | `name` | yes | low | none |
-| `azurerm_firewall_policy` | `FirewallPolicy` | templated | `name` | yes | low | none |
-| `azurerm_firewall_policy_rule_collection_group` | `FirewallPolicyRuleCollectionGroup` | templated | `name` | yes | low | none |
-| `azurerm_frontdoor` | `FrontDoor` | templated | `name` | yes | low | none |
-| `azurerm_frontdoor_custom_https_configuration` | `FrontdoorCustomHTTPSConfiguration` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_frontdoor_firewall_policy` | `FrontdoorFirewallPolicy` | templated | `name` | yes | low | none |
-| `azurerm_frontdoor_rules_engine` | `FrontdoorRulesEngine` | templated | `name` | yes | low | none |
-| `azurerm_ip_group` | `IPGroup` | templated | `name` | yes | low | none |
-| `azurerm_lb` | `LoadBalancer` | templated | `name` | yes | low | none |
-| `azurerm_lb_backend_address_pool` | `LoadBalancerBackendAddressPool` | templated | `name` | yes | low | none |
-| `azurerm_lb_backend_address_pool_address` | `LoadBalancerBackendAddressPoolAddress` | templated | `name` | yes | low | none |
-| `azurerm_lb_nat_pool` | `LoadBalancerNatPool` | templated | `name` | yes | low | none |
-| `azurerm_lb_nat_rule` | `LoadBalancerNatRule` | templated | `name` | yes | low | none |
-| `azurerm_lb_outbound_rule` | `LoadBalancerOutboundRule` | templated | `name` | yes | low | none |
-| `azurerm_lb_probe` | `LoadBalancerProbe` | templated | `name` | yes | low | none |
-| `azurerm_lb_rule` | `LoadBalancerRule` | templated | `name` | yes | low | none |
-| `azurerm_local_network_gateway` | `LocalNetworkGateway` | templated | `name` | yes | low | none |
-| `azurerm_nat_gateway` | `NATGateway` | templated | `name` | yes | low | none |
-| `azurerm_nat_gateway_public_ip_association` | `NATGatewayPublicIPAssociation` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_nat_gateway_public_ip_prefix_association` | `NATGatewayPublicIPPrefixAssociation` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_network_connection_monitor` | `ConnectionMonitor` | templated | `name` | yes | low | none |
-| `azurerm_network_ddos_protection_plan` | `DDoSProtectionPlan` | templated | `name` | yes | low | none |
-| `azurerm_network_interface` | `NetworkInterface` | templated | `name` | yes | low | none |
-| `azurerm_network_interface_application_security_group_association` | `NetworkInterfaceApplicationSecurityGroupAssociation` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_network_interface_backend_address_pool_association` | `NetworkInterfaceBackendAddressPoolAssociation` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_network_interface_nat_rule_association` | `NetworkInterfaceNatRuleAssociation` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_network_interface_security_group_association` | `NetworkInterfaceSecurityGroupAssociation` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_network_manager` | `Manager` | templated | `name` | yes | low | none |
-| `azurerm_network_manager_ipam_pool` | `ManagerIpamPool` | templated | `name` | yes | low | none |
-| `azurerm_network_manager_management_group_connection` | `ManagerManagementGroupConnection` | templated | `name` | yes | low | none |
-| `azurerm_network_manager_network_group` | `ManagerNetworkGroup` | templated | `name` | yes | low | none |
-| `azurerm_network_manager_routing_configuration` | `ManagerRoutingConfiguration` | templated | `name` | yes | low | none |
-| `azurerm_network_manager_static_member` | `ManagerStaticMember` | templated | `name` | yes | low | none |
-| `azurerm_network_manager_subscription_connection` | `ManagerSubscriptionConnection` | templated | `name` | yes | low | none |
-| `azurerm_network_manager_verifier_workspace` | `ManagerVerifierWorkspace` | templated | `name` | yes | low | none |
-| `azurerm_network_profile` | `Profile` | templated | `name` | yes | low | none |
-| `azurerm_network_security_group` | `SecurityGroup` | templated | `name` | yes | low | none |
-| `azurerm_network_security_perimeter` | `SecurityPerimeter` | templated | `name` | yes | low | none |
-| `azurerm_network_security_perimeter_access_rule` | `SecurityPerimeterAccessRule` | templated | `name` | yes | low | none |
-| `azurerm_network_security_perimeter_association` | `SecurityPerimeterAssociation` | custom (base: templated) | - | no | medium | none |
-| `azurerm_network_security_perimeter_profile` | `SecurityPerimeterProfile` | templated | `name` | yes | low | none |
-| `azurerm_network_security_rule` | `SecurityRule` | templated | `name` | yes | low | none |
-| `azurerm_network_watcher` | `Watcher` | templated | `name` | yes | low | none |
-| `azurerm_network_watcher_flow_log` | `WatcherFlowLog` | templated | `name` | yes | low | none |
-| `azurerm_point_to_site_vpn_gateway` | `PointToSiteVPNGateway` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_a_record` | `PrivateDNSARecord` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_aaaa_record` | `PrivateDNSAAAARecord` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_cname_record` | `PrivateDNSCNAMERecord` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_mx_record` | `PrivateDNSMXRecord` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_ptr_record` | `PrivateDNSPTRRecord` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_resolver` | `PrivateDNSResolver` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_resolver_dns_forwarding_ruleset` | `PrivateDNSResolverDNSForwardingRuleset` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_resolver_forwarding_rule` | `PrivateDNSResolverForwardingRule` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_resolver_inbound_endpoint` | `PrivateDNSResolverInboundEndpoint` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_resolver_outbound_endpoint` | `PrivateDNSResolverOutboundEndpoint` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_resolver_virtual_network_link` | `PrivateDNSResolverVirtualNetworkLink` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_srv_record` | `PrivateDNSSRVRecord` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_txt_record` | `PrivateDNSTXTRecord` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_zone` | `PrivateDNSZone` | templated | `name` | yes | low | none |
-| `azurerm_private_dns_zone_virtual_network_link` | `PrivateDNSZoneVirtualNetworkLink` | templated | `name` | yes | low | none |
-| `azurerm_private_endpoint` | `PrivateEndpoint` | templated | `name` | yes | low | none |
-| `azurerm_private_endpoint_application_security_group_association` | `PrivateEndpointApplicationSecurityGroupAssociation` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_private_link_service` | `PrivateLinkService` | templated | `name` | yes | low | none |
-| `azurerm_public_ip` | `PublicIP` | templated | `name` | yes | low | none |
-| `azurerm_public_ip_prefix` | `PublicIPPrefix` | templated | `name` | yes | low | none |
-| `azurerm_route` | `Route` | templated | `name` | yes | low | none |
-| `azurerm_route_filter` | `RouteFilter` | templated | `name` | yes | low | none |
-| `azurerm_route_map` | `RouteMap` | templated | `name` | yes | low | none |
-| `azurerm_route_server` | `RouteServer` | templated | `name` | yes | low | none |
-| `azurerm_route_server_bgp_connection` | `RouteServerBGPConnection` | templated | `name` | yes | low | none |
-| `azurerm_route_table` | `RouteTable` | templated | `name` | yes | low | none |
-| `azurerm_subnet` | `Subnet` | templated | `name` | yes | low | none |
-| `azurerm_subnet_nat_gateway_association` | `SubnetNATGatewayAssociation` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_subnet_network_security_group_association` | `SubnetNetworkSecurityGroupAssociation` | provider-generated | cloud-generated ID | no | high | [azure#1091](https://github.com/crossplane-contrib/provider-upjet-azure/issues/1091) closed |
-| `azurerm_subnet_route_table_association` | `SubnetRouteTableAssociation` | provider-generated | cloud-generated ID | no | high | none |
-| `azurerm_subnet_service_endpoint_storage_policy` | `SubnetServiceEndpointStoragePolicy` | templated | `name` | yes | low | none |
-| `azurerm_traffic_manager_azure_endpoint` | `TrafficManagerAzureEndpoint` | templated | `name` | yes | low | none |
-| `azurerm_traffic_manager_external_endpoint` | `TrafficManagerExternalEndpoint` | templated | `name` | yes | low | none |
-| `azurerm_traffic_manager_nested_endpoint` | `TrafficManagerNestedEndpoint` | templated | `name` | yes | low | none |
-| `azurerm_traffic_manager_profile` | `TrafficManagerProfile` | templated | `name` | yes | low | none |
-| `azurerm_virtual_hub` | `VirtualHub` | templated | `name` | yes | low | none |
-| `azurerm_virtual_hub_connection` | `VirtualHubConnection` | templated | `name` | yes | low | none |
-| `azurerm_virtual_hub_ip` | `VirtualHubIP` | templated | `name` | yes | low | none |
-| `azurerm_virtual_hub_route_table` | `VirtualHubRouteTable` | templated | `name` | yes | low | none |
-| `azurerm_virtual_hub_route_table_route` | `VirtualHubRouteTableRoute` | templated | `name` | yes | low | none |
-| `azurerm_virtual_hub_routing_intent` | `VirtualHubRoutingIntent` | templated | `name` | yes | low | none |
-| `azurerm_virtual_hub_security_partner_provider` | `VirtualHubSecurityPartnerProvider` | templated | `name` | yes | low | none |
-| `azurerm_virtual_network` | `VirtualNetwork` | templated | `name` | yes | low | none |
-| `azurerm_virtual_network_dns_servers` | `VirtualNetworkDNSServers` | templated | - | no | low | none |
-| `azurerm_virtual_network_gateway` | `VirtualNetworkGateway` | templated | `name` | yes | low | none |
-| `azurerm_virtual_network_gateway_connection` | `VirtualNetworkGatewayConnection` | templated | `name` | yes | low | none |
-| `azurerm_virtual_network_peering` | `VirtualNetworkPeering` | templated | `name` | yes | low | none |
-| `azurerm_virtual_wan` | `VirtualWAN` | templated | `name` | yes | low | none |
-| `azurerm_vpn_gateway` | `VPNGateway` | templated | `name` | yes | low | none |
-| `azurerm_vpn_gateway_connection` | `VPNGatewayConnection` | templated | `name` | yes | low | none |
-| `azurerm_vpn_server_configuration` | `VPNServerConfiguration` | templated | `name` | yes | low | none |
-| `azurerm_vpn_server_configuration_policy_group` | `VPNServerConfigurationPolicyGroup` | templated | `name` | yes | low | none |
-| `azurerm_vpn_site` | `VPNSite` | templated | `name` | yes | low | none |
-| `azurerm_web_application_firewall_policy` | `WebApplicationFirewallPolicy` | templated | `name` | yes | low | none |
+| Terraform type | Crossplane kind | Identity | External-name is | ID template | Pinnable | Wedge risk | Known issues |
+|---|---|---|---|---|---|---|---|
+| `azurerm_application_gateway` | `ApplicationGateway` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/applicationGateways/{name}` | yes | low | none |
+| `azurerm_application_security_group` | `ApplicationSecurityGroup` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/applicationSecurityGroups/{name}` | yes | low | none |
+| `azurerm_bastion_host` | `BastionHost` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/bastionHosts/{name}` | yes | low | none |
+| `azurerm_dns_a_record` | `DNSARecord` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{zone_name}/A/{name}` | yes | low | none |
+| `azurerm_dns_aaaa_record` | `DNSAAAARecord` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{zone_name}/AAAA/{name}` | yes | low | none |
+| `azurerm_dns_caa_record` | `DNSCAARecord` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{zone_name}/CAA/{name}` | yes | low | none |
+| `azurerm_dns_cname_record` | `DNSCNAMERecord` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{zone_name}/CNAME/{name}` | yes | low | none |
+| `azurerm_dns_mx_record` | `DNSMXRecord` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{zone_name}/MX/{name}` | yes | low | none |
+| `azurerm_dns_ns_record` | `DNSNSRecord` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{zone_name}/NS/{name}` | yes | low | none |
+| `azurerm_dns_ptr_record` | `DNSPTRRecord` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{zone_name}/PTR/{name}` | yes | low | none |
+| `azurerm_dns_srv_record` | `DNSSRVRecord` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{zone_name}/SRV/{name}` | yes | low | none |
+| `azurerm_dns_txt_record` | `DNSTXTRecord` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{zone_name}/TXT/{name}` | yes | low | none |
+| `azurerm_dns_zone` | `DNSZone` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsZones/{name}` | yes | low | none |
+| `azurerm_express_route_circuit` | `ExpressRouteCircuit` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/expressRouteCircuits/{name}` | yes | low | none |
+| `azurerm_express_route_circuit_authorization` | `ExpressRouteCircuitAuthorization` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/expressRouteCircuits/{express_route_circuit_name}/authorizations/{name}` | yes | low | none |
+| `azurerm_express_route_circuit_connection` | `ExpressRouteCircuitConnection` | templated | `name` | `{peering_id}/connections/{name}` | yes | low | none |
+| `azurerm_express_route_circuit_peering` | `ExpressRouteCircuitPeering` | templated | `peering_type` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/expressRouteCircuits/{express_route_circuit_name}/peerings/{name}` | yes | low | none |
+| `azurerm_express_route_connection` | `ExpressRouteConnection` | templated | `name` | `{express_route_gateway_id}/expressRouteConnections/{name}` | yes | low | none |
+| `azurerm_express_route_gateway` | `ExpressRouteGateway` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/expressRouteGateways/{name}` | yes | low | none |
+| `azurerm_express_route_port` | `ExpressRoutePort` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/expressRoutePorts/{name}` | yes | low | none |
+| `azurerm_firewall` | `Firewall` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/azureFirewalls/{name}` | yes | low | none |
+| `azurerm_firewall_application_rule_collection` | `FirewallApplicationRuleCollection` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/azureFirewalls/{azure_firewall_name}/applicationRuleCollections/{name}` | yes | low | none |
+| `azurerm_firewall_nat_rule_collection` | `FirewallNATRuleCollection` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/azureFirewalls/{azure_firewall_name}/natRuleCollections/{name}` | yes | low | none |
+| `azurerm_firewall_network_rule_collection` | `FirewallNetworkRuleCollection` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/azureFirewalls/{azure_firewall_name}/networkRuleCollections/{name}` | yes | low | none |
+| `azurerm_firewall_policy` | `FirewallPolicy` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/firewallPolicies/{name}` | yes | low | none |
+| `azurerm_firewall_policy_rule_collection_group` | `FirewallPolicyRuleCollectionGroup` | templated | `name` | `{firewall_policy_id}/ruleCollectionGroups/{name}` | yes | low | none |
+| `azurerm_frontdoor` | `FrontDoor` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/frontDoors/{name}` | yes | low | none |
+| `azurerm_frontdoor_custom_https_configuration` | `FrontdoorCustomHTTPSConfiguration` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_frontdoor_firewall_policy` | `FrontdoorFirewallPolicy` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/frontDoorWebApplicationFirewallPolicies/{name}` | yes | low | none |
+| `azurerm_frontdoor_rules_engine` | `FrontdoorRulesEngine` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/frontdoors/{frontdoor_name}/rulesengines/{name}` | yes | low | none |
+| `azurerm_ip_group` | `IPGroup` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/ipGroups/{name}` | yes | low | none |
+| `azurerm_lb` | `LoadBalancer` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/loadBalancers/{name}` | yes | low | none |
+| `azurerm_lb_backend_address_pool` | `LoadBalancerBackendAddressPool` | templated | `name` | `{loadbalancer_id}/backendAddressPools/{name}` | yes | low | none |
+| `azurerm_lb_backend_address_pool_address` | `LoadBalancerBackendAddressPoolAddress` | templated | `name` | `{backend_address_pool_id}/addresses/{name}` | yes | low | none |
+| `azurerm_lb_nat_pool` | `LoadBalancerNatPool` | templated | `name` | `{loadbalancer_id}/inboundNatPools/{name}` | yes | low | none |
+| `azurerm_lb_nat_rule` | `LoadBalancerNatRule` | templated | `name` | `{loadbalancer_id}/inboundNatRules/{name}` | yes | low | none |
+| `azurerm_lb_outbound_rule` | `LoadBalancerOutboundRule` | templated | `name` | `{loadbalancer_id}/outboundRules/{name}` | yes | low | none |
+| `azurerm_lb_probe` | `LoadBalancerProbe` | templated | `name` | `{loadbalancer_id}/probes/{name}` | yes | low | none |
+| `azurerm_lb_rule` | `LoadBalancerRule` | templated | `name` | `{loadbalancer_id}/loadBalancingRules/{name}` | yes | low | none |
+| `azurerm_local_network_gateway` | `LocalNetworkGateway` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/localNetworkGateways/{name}` | yes | low | none |
+| `azurerm_nat_gateway` | `NATGateway` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/natGateways/{name}` | yes | low | none |
+| `azurerm_nat_gateway_public_ip_association` | `NATGatewayPublicIPAssociation` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_nat_gateway_public_ip_prefix_association` | `NATGatewayPublicIPPrefixAssociation` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_network_connection_monitor` | `ConnectionMonitor` | templated | `name` | `{network_watcher_id}/connectionMonitors/{name}` | yes | low | none |
+| `azurerm_network_ddos_protection_plan` | `DDoSProtectionPlan` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/ddosProtectionPlans/{name}` | yes | low | none |
+| `azurerm_network_interface` | `NetworkInterface` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/networkInterfaces/{name}` | yes | low | none |
+| `azurerm_network_interface_application_security_group_association` | `NetworkInterfaceApplicationSecurityGroupAssociation` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_network_interface_backend_address_pool_association` | `NetworkInterfaceBackendAddressPoolAssociation` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_network_interface_nat_rule_association` | `NetworkInterfaceNatRuleAssociation` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_network_interface_security_group_association` | `NetworkInterfaceSecurityGroupAssociation` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_network_manager` | `Manager` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/networkManagers/{name}` | yes | low | none |
+| `azurerm_network_manager_ipam_pool` | `ManagerIpamPool` | templated | `name` | `{network_manager_id}/ipamPools/{name}` | yes | low | none |
+| `azurerm_network_manager_management_group_connection` | `ManagerManagementGroupConnection` | templated | `name` | `{management_group_id}/providers/Microsoft.Network/networkManagerConnections/{name}` | yes | low | none |
+| `azurerm_network_manager_network_group` | `ManagerNetworkGroup` | templated | `name` | `{network_manager_id}/networkGroups/{name}` | yes | low | none |
+| `azurerm_network_manager_routing_configuration` | `ManagerRoutingConfiguration` | templated | `name` | `{network_manager_id}/routingConfigurations/{name}` | yes | low | none |
+| `azurerm_network_manager_static_member` | `ManagerStaticMember` | templated | `name` | `{network_group_id}/staticMembers/{name}` | yes | low | none |
+| `azurerm_network_manager_subscription_connection` | `ManagerSubscriptionConnection` | templated | `name` | `/subscriptions/{subscriptionId}/providers/Microsoft.Network/networkManagerConnections/{name}` | yes | low | none |
+| `azurerm_network_manager_verifier_workspace` | `ManagerVerifierWorkspace` | templated | `name` | `{network_manager_id}/verifierWorkspaces/{name}` | yes | low | none |
+| `azurerm_network_profile` | `Profile` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/networkProfiles/{name}` | yes | low | none |
+| `azurerm_network_security_group` | `SecurityGroup` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/networkSecurityGroups/{name}` | yes | low | none |
+| `azurerm_network_security_perimeter` | `SecurityPerimeter` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/networkSecurityPerimeters/{name}` | yes | low | none |
+| `azurerm_network_security_perimeter_access_rule` | `SecurityPerimeterAccessRule` | templated | `name` | `{network_security_perimeter_profile_id}/accessRules/{name}` | yes | low | none |
+| `azurerm_network_security_perimeter_association` | `SecurityPerimeterAssociation` | custom (base: templated) | - |  | no | medium | none |
+| `azurerm_network_security_perimeter_profile` | `SecurityPerimeterProfile` | templated | `name` | `{network_security_perimeter_id}/profiles/{name}` | yes | low | none |
+| `azurerm_network_security_rule` | `SecurityRule` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/networkSecurityGroups/{network_security_group_name}/securityRules/{name}` | yes | low | none |
+| `azurerm_network_watcher` | `Watcher` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/networkWatchers/{name}` | yes | low | none |
+| `azurerm_network_watcher_flow_log` | `WatcherFlowLog` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/networkWatchers/{network_watcher_name}/flowLogs/{name}` | yes | low | none |
+| `azurerm_point_to_site_vpn_gateway` | `PointToSiteVPNGateway` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/p2sVpnGateways/{name}` | yes | low | none |
+| `azurerm_private_dns_a_record` | `PrivateDNSARecord` | templated | `name` | `{private_dns_zone_id}/A/{name}` | yes | low | none |
+| `azurerm_private_dns_aaaa_record` | `PrivateDNSAAAARecord` | templated | `name` | `{private_dns_zone_id}/AAAA/{name}` | yes | low | none |
+| `azurerm_private_dns_cname_record` | `PrivateDNSCNAMERecord` | templated | `name` | `{private_dns_zone_id}/CNAME/{name}` | yes | low | none |
+| `azurerm_private_dns_mx_record` | `PrivateDNSMXRecord` | templated | `name` | `{private_dns_zone_id}/MX/{name}` | yes | low | none |
+| `azurerm_private_dns_ptr_record` | `PrivateDNSPTRRecord` | templated | `name` | `{private_dns_zone_id}/PTR/{name}` | yes | low | none |
+| `azurerm_private_dns_resolver` | `PrivateDNSResolver` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsResolvers/{name}` | yes | low | none |
+| `azurerm_private_dns_resolver_dns_forwarding_ruleset` | `PrivateDNSResolverDNSForwardingRuleset` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/dnsForwardingRulesets/{name}` | yes | low | none |
+| `azurerm_private_dns_resolver_forwarding_rule` | `PrivateDNSResolverForwardingRule` | templated | `name` | `{dns_forwarding_ruleset_id}/forwardingRules/{name}` | yes | low | none |
+| `azurerm_private_dns_resolver_inbound_endpoint` | `PrivateDNSResolverInboundEndpoint` | templated | `name` | `{private_dns_resolver_id}/inboundEndpoints/{name}` | yes | low | none |
+| `azurerm_private_dns_resolver_outbound_endpoint` | `PrivateDNSResolverOutboundEndpoint` | templated | `name` | `{private_dns_resolver_id}/outboundEndpoints/{name}` | yes | low | none |
+| `azurerm_private_dns_resolver_virtual_network_link` | `PrivateDNSResolverVirtualNetworkLink` | templated | `name` | `{dns_forwarding_ruleset_id}/virtualNetworkLinks/{name}` | yes | low | none |
+| `azurerm_private_dns_srv_record` | `PrivateDNSSRVRecord` | templated | `name` | `{private_dns_zone_id}/SRV/{name}` | yes | low | none |
+| `azurerm_private_dns_txt_record` | `PrivateDNSTXTRecord` | templated | `name` | `{private_dns_zone_id}/TXT/{name}` | yes | low | none |
+| `azurerm_private_dns_zone` | `PrivateDNSZone` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/privateDnsZones/{name}` | yes | low | none |
+| `azurerm_private_dns_zone_virtual_network_link` | `PrivateDNSZoneVirtualNetworkLink` | templated | `name` | `{private_dns_zone_id}/virtualNetworkLinks/{name}` | yes | low | none |
+| `azurerm_private_endpoint` | `PrivateEndpoint` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/privateEndpoints/{name}` | yes | low | none |
+| `azurerm_private_endpoint_application_security_group_association` | `PrivateEndpointApplicationSecurityGroupAssociation` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_private_link_service` | `PrivateLinkService` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/privateLinkServices/{name}` | yes | low | none |
+| `azurerm_public_ip` | `PublicIP` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/publicIPAddresses/{name}` | yes | low | none |
+| `azurerm_public_ip_prefix` | `PublicIPPrefix` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/publicIPPrefixes/{name}` | yes | low | none |
+| `azurerm_route` | `Route` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/routeTables/{route_table_name}/routes/{name}` | yes | low | none |
+| `azurerm_route_filter` | `RouteFilter` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/routeFilters/{name}` | yes | low | none |
+| `azurerm_route_map` | `RouteMap` | templated | `name` | `{virtual_hub_id}/routeMaps/{name}` | yes | low | none |
+| `azurerm_route_server` | `RouteServer` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/virtualHubs/{name}` | yes | low | none |
+| `azurerm_route_server_bgp_connection` | `RouteServerBGPConnection` | templated | `name` | `{route_server_id}/bgpConnections/{name}` | yes | low | none |
+| `azurerm_route_table` | `RouteTable` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/routeTables/{name}` | yes | low | none |
+| `azurerm_subnet` | `Subnet` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/virtualNetworks/{virtual_network_name}/subnets/{name}` | yes | low | none |
+| `azurerm_subnet_nat_gateway_association` | `SubnetNATGatewayAssociation` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_subnet_network_security_group_association` | `SubnetNetworkSecurityGroupAssociation` | provider-generated | cloud-generated ID |  | no | high | [azure#1091](https://github.com/crossplane-contrib/provider-upjet-azure/issues/1091) closed |
+| `azurerm_subnet_route_table_association` | `SubnetRouteTableAssociation` | provider-generated | cloud-generated ID |  | no | high | none |
+| `azurerm_subnet_service_endpoint_storage_policy` | `SubnetServiceEndpointStoragePolicy` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/serviceEndpointPolicies/{name}` | yes | low | none |
+| `azurerm_traffic_manager_azure_endpoint` | `TrafficManagerAzureEndpoint` | templated | `name` | `{profile_id}/AzureEndpoints/{name}` | yes | low | none |
+| `azurerm_traffic_manager_external_endpoint` | `TrafficManagerExternalEndpoint` | templated | `name` | `{profile_id}/ExternalEndpoints/{name}` | yes | low | none |
+| `azurerm_traffic_manager_nested_endpoint` | `TrafficManagerNestedEndpoint` | templated | `name` | `{profile_id}/NestedEndpoints/{name}` | yes | low | none |
+| `azurerm_traffic_manager_profile` | `TrafficManagerProfile` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/trafficManagerProfiles/{name}` | yes | low | none |
+| `azurerm_virtual_hub` | `VirtualHub` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/virtualHubs/{name}` | yes | low | none |
+| `azurerm_virtual_hub_connection` | `VirtualHubConnection` | templated | `name` | `{virtual_hub_id}/hubVirtualNetworkConnections/{name}` | yes | low | none |
+| `azurerm_virtual_hub_ip` | `VirtualHubIP` | templated | `name` | `{virtual_hub_id}/ipConfigurations/{name}` | yes | low | none |
+| `azurerm_virtual_hub_route_table` | `VirtualHubRouteTable` | templated | `name` | `{virtual_hub_id}/hubRouteTables/{name}` | yes | low | none |
+| `azurerm_virtual_hub_route_table_route` | `VirtualHubRouteTableRoute` | templated | `name` | `{route_table_id}/routes/{name}` | yes | low | none |
+| `azurerm_virtual_hub_routing_intent` | `VirtualHubRoutingIntent` | templated | `name` | `{virtual_hub_id}/routingIntent/{name}` | yes | low | none |
+| `azurerm_virtual_hub_security_partner_provider` | `VirtualHubSecurityPartnerProvider` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/securityPartnerProviders/{name}` | yes | low | none |
+| `azurerm_virtual_network` | `VirtualNetwork` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/virtualNetworks/{name}` | yes | low | none |
+| `azurerm_virtual_network_dns_servers` | `VirtualNetworkDNSServers` | templated | - | `{virtual_network_id}/dnsServers/default` | no | low | none |
+| `azurerm_virtual_network_gateway` | `VirtualNetworkGateway` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/virtualNetworkGateways/{name}` | yes | low | none |
+| `azurerm_virtual_network_gateway_connection` | `VirtualNetworkGatewayConnection` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/connections/{name}` | yes | low | none |
+| `azurerm_virtual_network_peering` | `VirtualNetworkPeering` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/virtualNetworks/{virtual_network_name}/virtualNetworkPeerings/{name}` | yes | low | none |
+| `azurerm_virtual_wan` | `VirtualWAN` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/virtualWans/{name}` | yes | low | none |
+| `azurerm_vpn_gateway` | `VPNGateway` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/vpnGateways/{name}` | yes | low | none |
+| `azurerm_vpn_gateway_connection` | `VPNGatewayConnection` | templated | `name` | `{vpn_gateway_id}/vpnConnections/{name}` | yes | low | none |
+| `azurerm_vpn_server_configuration` | `VPNServerConfiguration` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/vpnServerConfigurations/{name}` | yes | low | none |
+| `azurerm_vpn_server_configuration_policy_group` | `VPNServerConfigurationPolicyGroup` | templated | `name` | `{vpn_server_configuration_id}/configurationPolicyGroups/{name}` | yes | low | none |
+| `azurerm_vpn_site` | `VPNSite` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/vpnSites/{name}` | yes | low | none |
+| `azurerm_web_application_firewall_policy` | `WebApplicationFirewallPolicy` | templated | `name` | `/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.Network/applicationGatewayWebApplicationFirewallPolicies/{name}` | yes | low | none |

@@ -490,6 +490,19 @@ func TestMarkdown(t *testing.T) {
 		}
 	}
 
+	// The scope label in each group header matches the group name.
+	scopeRe := regexp.MustCompile("`([^`]+)` \\((namespaced|cluster-scoped)\\)")
+	for name, data := range files {
+		if strings.HasSuffix(name, "README.md") {
+			continue
+		}
+		for _, m := range scopeRe.FindAllStringSubmatch(string(data), -1) {
+			if ns := strings.HasSuffix(m[1], ".m.upbound.io"); ns != (m[2] == "namespaced") {
+				t.Errorf("%s: group %s labelled %s", name, m[1], m[2])
+			}
+		}
+	}
+
 	// Every record appears exactly once as a row in one group file.
 	for _, p := range providers {
 		for _, r := range generated(t, p.short) {

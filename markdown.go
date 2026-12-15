@@ -140,10 +140,17 @@ func writeProviderMarkdown(dir, short, pdir, version string, recs []Record) erro
 		for n := range labels[g] {
 			names = append(names, n)
 		}
-		sort.Strings(names)
+		// Cluster-scoped first; namespaced groups are <label>.<cloud>.m.upbound.io.
+		isNS := func(n string) bool { return strings.HasSuffix(n, ".m.upbound.io") }
+		sort.Slice(names, func(i, j int) bool {
+			if isNS(names[i]) != isNS(names[j]) {
+				return !isNS(names[i])
+			}
+			return names[i] < names[j]
+		})
 		parts := make([]string, 0, len(names))
 		for _, n := range names {
-			if strings.HasSuffix(n, ".m."+short+".upbound.io") {
+			if isNS(n) {
 				parts = append(parts, "`"+n+"` (namespaced)")
 			} else {
 				parts = append(parts, "`"+n+"` (cluster-scoped)")
@@ -152,8 +159,8 @@ func writeProviderMarkdown(dir, short, pdir, version string, recs []Record) erro
 		var b strings.Builder
 		fmt.Fprintf(&b, "# %s (%s)\n\n", g, providerDisplay[short])
 		fmt.Fprintf(&b, "API groups: %s. Source: %s %s.\n\n", strings.Join(parts, ", "), pdir, version)
-		b.WriteString("| Terraform type | Crossplane kind | Identity | External-name is | Pinnable | Wedge risk | Known issues |\n")
-		b.WriteString("|---|---|---|---|---|---|---|\n")
+		b.WriteString("| Terraform type | Crossplane kind | Identity | External-name is | ID template | Pinnable | Wedge risk | Known issues |\n")
+		b.WriteString("|---|---|---|---|---|---|---|---|\n")
 		for _, r := range byGroup[g] {
 			kind := ""
 			if r.Cluster != nil {
@@ -161,9 +168,13 @@ func writeProviderMarkdown(dir, short, pdir, version string, recs []Record) erro
 			} else if r.Namespaced != nil {
 				kind = r.Namespaced.Kind
 			}
-			fmt.Fprintf(&b, "| `%s` | `%s` | %s | %s | %s | %s | %s |\n",
+			tmpl := ""
+			if r.IDTemplate != "" {
+				tmpl = "`" + esc(r.IDTemplate) + "`"
+			}
+			fmt.Fprintf(&b, "| `%s` | `%s` | %s | %s | %s | %s | %s | %s |\n",
 				esc(r.TerraformType), esc(kind), esc(identityCell(r)),
-				externalNameCell(r), yesNo(r.Pinnable), esc(r.WedgeRisk), esc(issuesCell(r)))
+				externalNameCell(r), tmpl, yesNo(r.Pinnable), esc(r.WedgeRisk), esc(issuesCell(r)))
 		}
 		path := filepath.Join(dir, short, g+".md")
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
@@ -181,7 +192,7 @@ func writeProviderMarkdown(dir, short, pdir, version string, recs []Record) erro
 	}
 	classes := sortedKeys(counts)
 	var b strings.Builder
-	fmt.Fprintf(&b, "# %s\n\n", short)
+	fmt.Fprintf(&b, "# %s\n\n", providerDisplay[short])
 	fmt.Fprintf(&b, "%d records, generated from %s %s, one file per API group.\n\n", len(recs), pdir, version)
 	b.WriteString("## Identity\n\n")
 	b.WriteString("| Identity | Records |\n")
@@ -238,10 +249,16 @@ func writeTopMarkdown(dir string, records map[string][]Record, versions map[stri
 	b.WriteString("**Identity** is the class from the list above; `custom` records also\n")
 	b.WriteString("carry the underlying `baseClass`.\n\n")
 	b.WriteString("**External-name is** says what the annotation value is: the resource\n")
-	b.WriteString("name, a parameter, or the cloud-generated ID. A dash means the provider\n")
-	b.WriteString("does not use the external name at all.\n\n")
+	b.WriteString("name, a parameter, or the cloud-generated ID. A dash means no single\n")
+	b.WriteString("field: the provider builds the ID in its own code or from several fields.\n\n")
+	b.WriteString("**ID template** is the cloud ID as the provider builds it. `{name}` is the\n")
+	b.WriteString("external name (see the [open points](../README.md#open-points) for\n")
+	b.WriteString("parameters that are literally called `name`); other `{x}` tokens are\n")
+	b.WriteString("resource parameters, and `{subscriptionId}`, `{project}`, `{region}`,\n")
+	b.WriteString("`{partition}` and `{accountId}` come from the provider configuration.\n")
+	b.WriteString("Empty when the ID is not built from a template.\n\n")
 	b.WriteString("**Pinnable** means the annotation can be set before create and takes\n")
-	b.WriteString("effect as the cloud name.\n\n")
+	b.WriteString("effect as the cloud name. It is always `no` for `custom` records.\n\n")
 	b.WriteString("**Wedge risk** is how badly a lost external-name annotation hurts.\n\n")
 	b.WriteString("**Known issues** links to upstream GitHub issues with their state at\n")
 	b.WriteString("the time of writing.\n\n")

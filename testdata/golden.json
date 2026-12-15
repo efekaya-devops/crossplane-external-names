@@ -822,5 +822,151 @@
       "kind": "User",
       "versions": ["v1beta1"]
     }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_cosmosdb_mongo_user_definition",
+    "upstreamFunc": "mongoDatabaseBasedId",
+    "upstreamArgs": [
+      "username",
+      "mongodbUserDefinitions"
+    ],
+    "identity": "custom",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "OmittedFields",
+      "SetIdentifierArgumentFn"
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "cosmosdb.azure.upbound.io",
+      "kind": "MongoUserDefinition",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "cosmosdb.azure.m.upbound.io",
+      "kind": "MongoUserDefinition",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_securityhub_product_subscription",
+    "upstreamFunc": "(anonymous function)",
+    "upstreamArgs": [],
+    "identity": "custom",
+    "baseClass": "provider-generated",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "securityhub.aws.upbound.io",
+      "kind": "ProductSubscription",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "securityhub.aws.m.upbound.io",
+      "kind": "ProductSubscription",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_ssoadmin_permissions_boundary_attachment",
+    "upstreamFunc": "PermissionSetIdAsExternalName",
+    "upstreamArgs": [],
+    "identity": "custom",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer",
+      "GetExternalNameFn",
+      "GetIDFn",
+      "IdentifierFields",
+      "SetIdentifierArgumentFn"
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "ssoadmin.aws.upbound.io",
+      "kind": "PermissionsBoundaryAttachment",
+      "versions": ["v1beta1", "v1beta2"]
+    },
+    "namespaced": {
+      "group": "ssoadmin.aws.m.upbound.io",
+      "kind": "PermissionsBoundaryAttachment",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_bedrock_custom_model",
+    "upstreamFunc": "FrameworkResourceWithComputedIdentifier",
+    "upstreamArgs": [
+      "job_arn",
+      "xpstub000000"
+    ],
+    "identity": "computed",
+    "externalNameIs": "job_arn",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "bedrock.aws.upbound.io",
+      "kind": "CustomModel",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "bedrock.aws.m.upbound.io",
+      "kind": "CustomModel",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-gcp",
+    "providerVersion": "v3.2.0",
+    "terraformType": "google_storage_notification",
+    "upstreamFunc": "storageNotification",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "overrides": [
+      "IsNotFoundDiagnosticFn"
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "storage.gcp.upbound.io",
+      "kind": "Notification",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "storage.gcp.m.upbound.io",
+      "kind": "Notification",
+      "versions": ["v1beta1"]
+    }
   }
 ]

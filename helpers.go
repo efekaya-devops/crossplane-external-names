@@ -28,6 +28,7 @@ var helperOverrideFields = map[string]bool{
 	"DisableNameInitializer":  true,
 	"IdentifierFields":        true,
 	"OmittedFields":           true,
+	"IsNotFoundDiagnosticFn":  true,
 }
 
 // withCallFields maps config.With* option calls to the field they set.
@@ -47,11 +48,22 @@ func (pp *providerParse) analyseHelper(name string, visited map[string]bool) (st
 		return "", nil, false
 	}
 	visited[name] = true
+	return pp.analyseBody(fd.Body, visited)
+}
+
+// analyseBody is analyseHelper for a function body (a declared helper or an
+// immediately-invoked function literal).
+func (pp *providerParse) analyseBody(body *ast.BlockStmt, visited map[string]bool) (string, []string, bool) {
 	base := ""
 	overrides := map[string]bool{}
 	var recurse []string
-	ast.Inspect(fd.Body, func(n ast.Node) bool {
+	ast.Inspect(body, func(n ast.Node) bool {
 		switch n := n.(type) {
+		case *ast.KeyValueExpr:
+			// config.ExternalName{GetIDFn: ...} struct literal.
+			if id, ok := n.Key.(*ast.Ident); ok && helperOverrideFields[id.Name] {
+				overrides[id.Name] = true
+			}
 		case *ast.SelectorExpr:
 			if base == "" {
 				if pkg, ok := n.X.(*ast.Ident); ok && pkg.Name == "config" && baseClasses[n.Sel.Name] != "" {
@@ -98,7 +110,7 @@ func (pp *providerParse) analyseHelper(name string, visited map[string]bool) (st
 			base = subBase
 		}
 	}
-	if base == "" {
+	if base == "" && len(overrides) == 0 {
 		return "", nil, false
 	}
 	fields := make([]string, 0, len(overrides))
@@ -119,6 +131,19 @@ func (pp *providerParse) resolveHelper(name string, callArgs []ast.Expr) (class,
 	if !ok {
 		return class{}, false
 	}
+	return pp.helperClass(name, callArgs, base, overrides), true
+}
+
+// resolveFuncLit resolves an immediately-invoked func() config.ExternalName {...}().
+func (pp *providerParse) resolveFuncLit(lit *ast.FuncLit) (class, bool) {
+	base, overrides, ok := pp.analyseBody(lit.Body, map[string]bool{})
+	if !ok {
+		return class{}, false
+	}
+	return pp.helperClass("(anonymous function)", nil, base, overrides), true
+}
+
+func (pp *providerParse) helperClass(name string, callArgs []ast.Expr, base string, overrides []string) class {
 	c := class{
 		upstreamFunc: name,
 		upstreamArgs: argTexts(pp.fset, callArgs),
@@ -126,7 +151,7 @@ func (pp *providerParse) resolveHelper(name string, callArgs []ast.Expr) (class,
 		overrides:    overrides,
 	}
 	c.idTemplate, c.externalNameIs = pp.literalTemplate(name, callArgs)
-	if len(overrides) == 0 && (c.baseClass == "name" || c.baseClass == "provider-generated") {
+	if identityPreserved(overrides) && (c.baseClass == "name" || c.baseClass == "provider-generated") {
 		// No overrides: the helper only picks the base class.
 		if c.baseClass == "name" {
 			c.identity, c.externalNameIs = "name", "name"
@@ -137,11 +162,17 @@ func (pp *providerParse) resolveHelper(name string, callArgs []ast.Expr) (class,
 		}
 		c.baseClass = ""
 		c.idTemplate = ""
-		return c, true
+		return c
 	}
 	c.identity = "custom"
 	c.wedgeRisk = "medium"
-	return c, true
+	return c
+}
+
+// identityPreserved reports whether the overrides leave the identity class
+// alone: none at all, or only the not-found diagnostic hook.
+func identityPreserved(overrides []string) bool {
+	return len(overrides) == 0 || (len(overrides) == 1 && overrides[0] == "IsNotFoundDiagnosticFn")
 }
 
 // literalTemplate builds the ID template (and, for

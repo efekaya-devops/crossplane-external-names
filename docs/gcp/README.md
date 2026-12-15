@@ -1,4 +1,4 @@
-# gcp
+# GCP
 
 443 records, generated from provider-upjet-gcp v3.2.0, one file per API group.
 

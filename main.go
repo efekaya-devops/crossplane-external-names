@@ -392,7 +392,10 @@ func (pp *providerParse) classifyCall(call *ast.CallExpr, callArgs []ast.Expr) c
 		return pp.customClass(name, args)
 
 	case *ast.FuncLit:
-		// Immediately-invoked function literal: custom, no args.
+		// Immediately-invoked function literal.
+		if resolved, ok := pp.resolveFuncLit(fn); ok {
+			return resolved
+		}
 		return pp.customClass("(anonymous function)", nil)
 	}
 	return pp.customClass(srcText(pp.fset, call.Fun), argTexts(pp.fset, call.Args))

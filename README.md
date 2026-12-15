@@ -76,10 +76,13 @@ Every record has an `identity` — one of six classes, in plain words:
 
 Other fields worth knowing:
 
-- `pinnable` — true when the external name alone can locate the resource.
-- `overrides` / `overriddenIn` — `ExternalName` fields reassigned in a
-  group configurator (`config/cluster/...`) or a provider-local helper, and
-  where that happens.
+- `pinnable` — true when setting the annotation before create takes effect as
+  the cloud name. Always false for `custom` records (not analysed per record)
+  and for templates that do not use the external name.
+- `overrides` — `ExternalName` fields reassigned by the provider-local helper
+  behind the map entry, or by a group configurator (`config/cluster/...`).
+  `overriddenIn` — set only for the configurator case: file and line of the
+  `AddResourceConfigurator` call, which runs after the map entry.
 - `knownIssues` — links to upstream GitHub issues about the external name,
   with their state at the time of writing.
 - `cluster` / `namespaced` — the generated Crossplane kind for the Terraform
@@ -88,7 +91,20 @@ Other fields worth knowing:
 
 ## Open points
 
-Azure `cloudResourceType` is empty where the ID template starts from a parent ID or the ID is provider-generated; filling it needs an external mapping whose licence (MPL-2.0) is not decided.
+- `{name}` in `idTemplate` is the external name, except in a few templates
+  that use a parameter literally called `name` (e.g. `google_apigee_sync_authorization`,
+  `aws_s3_bucket_inventory`); `upstreamArgs` has the original text.
+- Upstream template typos are rendered as written, not fixed: `aws_lightsail_domain_entry`
+  uses `.parameeters.target` (shown as `{target}`), two GCP templates use the
+  legacy `.terraformProviderConfig.project` (shown as `{project}`); the
+  `ToLower` pipe in `aws_networkfirewall_rule_group` is kept (`{type | ToLower}`).
+- `custom` records only get an `idTemplate` when the helper takes literal
+  arguments (`FormattedIdentifier*`, `TemplatedStringAs*`); for other helpers
+  it is empty even when the base class is `templated`.
+- `baseClass` follows the first `config.*` constructor in the helper, so
+  `frameworkParameterAsIdentifier` reads as `provider-generated` although the
+  external name is a parameter.
+- Azure `cloudResourceType` is empty where the ID template starts from a parent ID or the ID is provider-generated; filling it needs an external mapping whose licence (MPL-2.0) is not decided.
 
 ## Attribution
 

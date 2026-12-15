@@ -60,11 +60,11 @@
         "type": "string"
       },
       "idTemplate": {
-        "description": "The upstream ID template rewritten with {placeholder} tokens, empty unless identity is templated.",
+        "description": "The upstream ID template rewritten with {placeholder} tokens; {name} is the external name. Empty unless identity is templated or the custom helper takes literal template arguments.",
         "type": "string"
       },
       "pinnable": {
-        "description": "True when the external name alone can locate the resource, so the record can be pinned to it.",
+        "description": "True when setting the external-name annotation before create takes effect as the cloud name. Always false for custom and for templates that do not use the external name.",
         "type": "boolean"
       },
       "wedgeRisk": {

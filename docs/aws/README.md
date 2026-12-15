@@ -1,4 +1,4 @@
-# aws
+# AWS
 
 1083 records, generated from provider-upjet-aws v2.10.0, one file per API group.
 

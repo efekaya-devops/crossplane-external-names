@@ -1,4 +1,4 @@
-# azure
+# Azure
 
 766 records, generated from provider-upjet-azure v3.0.0, one file per API group.
 

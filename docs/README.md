@@ -35,11 +35,18 @@ Each provider has a table of every record and its identity class.
 carry the underlying `baseClass`.
 
 **External-name is** says what the annotation value is: the resource
-name, a parameter, or the cloud-generated ID. A dash means the provider
-does not use the external name at all.
+name, a parameter, or the cloud-generated ID. A dash means no single
+field: the provider builds the ID in its own code or from several fields.
+
+**ID template** is the cloud ID as the provider builds it. `{name}` is the
+external name (see the [open points](../README.md#open-points) for
+parameters that are literally called `name`); other `{x}` tokens are
+resource parameters, and `{subscriptionId}`, `{project}`, `{region}`,
+`{partition}` and `{accountId}` come from the provider configuration.
+Empty when the ID is not built from a template.
 
 **Pinnable** means the annotation can be set before create and takes
-effect as the cloud name.
+effect as the cloud name. It is always `no` for `custom` records.
 
 **Wedge risk** is how badly a lost external-name annotation hurts.
 
