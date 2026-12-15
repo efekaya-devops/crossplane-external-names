@@ -52,12 +52,15 @@ func issueShort(url string) string {
 }
 
 func issuesCell(r Record) string {
-	if len(r.KnownIssues) == 0 {
-		return "none"
-	}
-	parts := make([]string, 0, len(r.KnownIssues))
+	parts := make([]string, 0, len(r.KnownIssues)+len(r.TemplateProblems))
 	for _, iss := range r.KnownIssues {
 		parts = append(parts, fmt.Sprintf("[%s](%s) %s", issueShort(iss.URL), iss.URL, iss.State))
+	}
+	for _, prob := range r.TemplateProblems {
+		parts = append(parts, "⚠ template problem: "+prob)
+	}
+	if len(parts) == 0 {
+		return "none"
 	}
 	return strings.Join(parts, "; ")
 }

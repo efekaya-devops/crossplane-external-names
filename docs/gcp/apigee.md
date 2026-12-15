@@ -17,5 +17,5 @@ API groups: `apigee.gcp.upbound.io` (cluster-scoped), `apigee.gcp.m.upbound.io` 
 | `google_apigee_keystores_aliases_key_cert_file` | `KeystoresAliasesKeyCertFile` | custom (base: templated) | - |  | no | medium | none |
 | `google_apigee_nat_address` | `NATAddress` | templated | `name` | `{instance_id}/natAddresses/{name}` | yes | low | none |
 | `google_apigee_organization` | `Organization` | custom (base: provider-generated) | - |  | no | medium | none |
-| `google_apigee_sync_authorization` | `SyncAuthorization` | templated | - | `organizations/{name}/syncAuthorization` | no | low | none |
+| `google_apigee_sync_authorization` | `SyncAuthorization` | templated | - | `organizations/{param.name}/syncAuthorization` | no | low | none |
 | `google_apigee_target_server` | `TargetServer` | templated | `name` | `{env_id}/targetservers/{name}` | yes | low | none |

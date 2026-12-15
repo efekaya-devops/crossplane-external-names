@@ -5,7 +5,7 @@ API groups: `cognitoidp.aws.upbound.io` (cluster-scoped), `cognitoidp.aws.m.upbo
 | Terraform type | Crossplane kind | Identity | External-name is | ID template | Pinnable | Wedge risk | Known issues |
 |---|---|---|---|---|---|---|---|
 | `aws_cognito_identity_provider` | `IdentityProvider` | provider-generated | cloud-generated ID |  | no | high | none |
-| `aws_cognito_log_delivery_configuration` | `LogDeliveryConfiguration` | custom (base: provider-generated) | - |  | no | medium | none |
+| `aws_cognito_log_delivery_configuration` | `LogDeliveryConfiguration` | parameter | `user_pool_id` |  | yes | low | none |
 | `aws_cognito_resource_server` | `ResourceServer` | provider-generated | cloud-generated ID |  | no | high | none |
 | `aws_cognito_risk_configuration` | `RiskConfiguration` | provider-generated | cloud-generated ID |  | no | high | none |
 | `aws_cognito_user` | `User` | templated | `username` | `{user_pool_id}/{name}` | yes | low | none |

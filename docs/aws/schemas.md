@@ -6,4 +6,4 @@ API groups: `schemas.aws.upbound.io` (cluster-scoped), `schemas.aws.m.upbound.io
 |---|---|---|---|---|---|---|---|
 | `aws_schemas_discoverer` | `Discoverer` | provider-generated | cloud-generated ID |  | no | high | none |
 | `aws_schemas_registry` | `Registry` | name | `name` |  | yes | low | none |
-| `aws_schemas_schema` | `Schema` | custom (base: provider-generated) | - | `{name}/{registry_name}` | no | medium | none |
+| `aws_schemas_schema` | `Schema` | custom (base: provider-generated) | - | `{param.name}/{registry_name}` | no | medium | none |

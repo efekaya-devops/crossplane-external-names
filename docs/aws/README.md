@@ -7,9 +7,9 @@
 | Identity | Records |
 |---|---|
 | computed | 23 |
-| custom | 157 |
+| custom | 150 |
 | name | 124 |
-| parameter | 89 |
+| parameter | 96 |
 | provider-generated | 604 |
 | templated | 86 |
 | total | 1083 |

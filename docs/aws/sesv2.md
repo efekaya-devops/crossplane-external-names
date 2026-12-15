@@ -10,5 +10,5 @@ API groups: `sesv2.aws.upbound.io` (cluster-scoped), `sesv2.aws.m.upbound.io` (n
 | `aws_sesv2_email_identity` | `EmailIdentity` | parameter | `email_identity` |  | yes | low | none |
 | `aws_sesv2_email_identity_feedback_attributes` | `EmailIdentityFeedbackAttributes` | parameter | `email_identity` |  | yes | low | none |
 | `aws_sesv2_email_identity_mail_from_attributes` | `EmailIdentityMailFromAttributes` | parameter | `email_identity` |  | yes | low | none |
-| `aws_sesv2_tenant` | `Tenant` | custom (base: provider-generated) | - |  | no | medium | none |
+| `aws_sesv2_tenant` | `Tenant` | parameter | `tenant_name` |  | yes | low | none |
 | `aws_sesv2_tenant_resource_association` | `TenantResourceAssociation` | custom (base: provider-generated) | - |  | no | medium | none |

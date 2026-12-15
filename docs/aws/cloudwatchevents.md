@@ -10,5 +10,5 @@ API groups: `cloudwatchevents.aws.upbound.io` (cluster-scoped), `cloudwatchevent
 | `aws_cloudwatch_event_bus_policy` | `BusPolicy` | provider-generated | cloud-generated ID |  | no | high | none |
 | `aws_cloudwatch_event_connection` | `Connection` | name | `name` |  | yes | low | none |
 | `aws_cloudwatch_event_permission` | `Permission` | custom (base: provider-generated) | - | `{event_bus_name}/{statement_id}` | no | medium | none |
-| `aws_cloudwatch_event_rule` | `Rule` | custom (base: parameter) | `name` | `{event_bus_name}/{name}` | no | medium | none |
+| `aws_cloudwatch_event_rule` | `Rule` | custom (base: parameter) | `name` | `{event_bus_name}/{name}` | yes | medium | none |
 | `aws_cloudwatch_event_target` | `Target` | custom (base: provider-generated) | - | `{event_bus_name}/{rule}/{target_id}` | no | medium | none |

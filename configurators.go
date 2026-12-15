@@ -152,8 +152,10 @@ func externalNameSites(fset *token.FileSet, path, root, dir string, f *ast.File)
 // applyConfigurator merges one configurator site into a record. A wholesale
 // reassignment reclassifies the record via the constructor; identifier- and
 // function-field overrides alone leave the identity class unchanged. Override
-// fields already recorded from a helper are merged, not replaced.
-func (pp *providerParse) applyConfigurator(rec *Record, site configSite) {
+// fields already recorded from a helper are merged, not replaced. A wholesale
+// reassignment also replaces the template check, which belongs to the template
+// it describes.
+func (pp *providerParse) applyConfigurator(rec *Record, site configSite, idx *apiIndex) {
 	fields := make([]string, 0, len(site.fields))
 	for f := range site.fields {
 		fields = append(fields, f)
@@ -173,6 +175,7 @@ func (pp *providerParse) applyConfigurator(rec *Record, site configSite) {
 			rec.BaseClass = base.identity
 			rec.ExternalNameIs = ""
 			rec.IDTemplate = ""
+			rec.TemplateProblems = nil
 			rec.Pinnable = false
 			rec.WedgeRisk = "medium"
 			rec.WedgeReason = ""
@@ -183,6 +186,7 @@ func (pp *providerParse) applyConfigurator(rec *Record, site configSite) {
 	rec.BaseClass = ""
 	rec.ExternalNameIs = base.externalNameIs
 	rec.IDTemplate = base.idTemplate
+	rec.TemplateProblems = templateProblems(base.rawTemplate, idx.paramNames(rec.TerraformType))
 	rec.Pinnable = base.pinnable
 	rec.WedgeRisk = base.wedgeRisk
 	rec.WedgeReason = base.wedgeReason

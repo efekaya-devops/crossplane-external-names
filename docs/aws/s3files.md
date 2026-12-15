@@ -6,6 +6,6 @@ API groups: `s3files.aws.upbound.io` (cluster-scoped), `s3files.aws.m.upbound.io
 |---|---|---|---|---|---|---|---|
 | `aws_s3files_access_point` | `AccessPoint` | custom (base: provider-generated) | - |  | no | medium | none |
 | `aws_s3files_file_system` | `FileSystem` | custom (base: provider-generated) | - |  | no | medium | none |
-| `aws_s3files_file_system_policy` | `FileSystemPolicy` | custom (base: provider-generated) | - |  | no | medium | none |
+| `aws_s3files_file_system_policy` | `FileSystemPolicy` | parameter | `file_system_id` |  | yes | low | none |
 | `aws_s3files_mount_target` | `MountTarget` | custom (base: provider-generated) | - |  | no | medium | none |
 | `aws_s3files_synchronization_configuration` | `SynchronizationConfiguration` | custom (base: provider-generated) | - |  | no | medium | none |

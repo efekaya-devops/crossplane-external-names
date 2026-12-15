@@ -152,6 +152,9 @@ func compareGolden(t *testing.T, want, got Record) {
 	if len(got.KnownIssues) != len(want.KnownIssues) {
 		t.Errorf("%s: knownIssues: got %d, want %d", got.TerraformType, len(got.KnownIssues), len(want.KnownIssues))
 	}
+	if gotTP, wantTP := strings.Join(got.TemplateProblems, " | "), strings.Join(want.TemplateProblems, " | "); gotTP != wantTP {
+		t.Errorf("%s: templateProblems: got %q, want %q", got.TerraformType, gotTP, wantTP)
+	}
 	gotCK, wantCK := kindOf(got.Cluster), kindOf(want.Cluster)
 	if gotCK != wantCK {
 		t.Errorf("%s: cluster: got %q, want %q", got.TerraformType, gotCK, wantCK)
@@ -159,6 +162,46 @@ func compareGolden(t *testing.T, want, got Record) {
 	gotNK, wantNK := kindOf(got.Namespaced), kindOf(want.Namespaced)
 	if gotNK != wantNK {
 		t.Errorf("%s: namespaced: got %q, want %q", got.TerraformType, gotNK, wantNK)
+	}
+}
+
+// TestTemplateProblems checks the raw-template check on records picked from
+// both outcomes: one upstream typo and three clean templates.
+func TestTemplateProblems(t *testing.T) {
+	requireUpstream(t)
+
+	type want struct {
+		problems int
+	}
+	cases := []struct {
+		short, tfType string
+		want          want
+	}{
+		// lightsail: "{{ .parameeters.target }}" is a typo in upstream.
+		{"aws", "aws_lightsail_domain_entry", want{1}},
+		// Clean templates: every root is a known one and every .parameters.X
+		// is a field of the kind's parameter structs.
+		{"aws", "aws_ecs_cluster", want{0}},
+		{"azure", "azurerm_linux_web_app", want{0}},
+		{"gcp", "google_storage_bucket", want{0}},
+	}
+	for _, c := range cases {
+		recs := generated(t, c.short)
+		var found *Record
+		for i := range recs {
+			if recs[i].TerraformType == c.tfType {
+				found = &recs[i]
+				break
+			}
+		}
+		if found == nil {
+			t.Errorf("%s: no record for %s", c.short, c.tfType)
+			continue
+		}
+		if len(found.TemplateProblems) != c.want.problems {
+			t.Errorf("%s: %s: got %d template problems (%v), want %d",
+				c.short, c.tfType, len(found.TemplateProblems), found.TemplateProblems, c.want.problems)
+		}
 	}
 }
 

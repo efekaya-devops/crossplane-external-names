@@ -6,7 +6,7 @@ API groups: `bedrock.aws.upbound.io` (cluster-scoped), `bedrock.aws.m.upbound.io
 |---|---|---|---|---|---|---|---|
 | `aws_bedrock_custom_model` | `CustomModel` | computed | `job_arn` |  | no | medium | none |
 | `aws_bedrock_evaluation_job` | `EvaluationJob` | custom (base: provider-generated) | - |  | no | medium | none |
-| `aws_bedrock_foundation_model_agreement` | `FoundationModelAgreement` | custom (base: provider-generated) | - |  | no | medium | none |
+| `aws_bedrock_foundation_model_agreement` | `FoundationModelAgreement` | parameter | `model_id` |  | yes | low | none |
 | `aws_bedrock_guardrail` | `Guardrail` | custom (base: provider-generated) | - |  | no | medium | none |
 | `aws_bedrock_guardrail_version` | `GuardrailVersion` | computed | `version` |  | no | medium | none |
 | `aws_bedrock_inference_profile` | `InferenceProfile` | custom (base: provider-generated) | - |  | no | medium | none |

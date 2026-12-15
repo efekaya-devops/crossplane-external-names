@@ -8,6 +8,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -47,6 +48,7 @@ type Record struct {
 	Overrides         []string     `json:"overrides,omitempty"`
 	OverriddenIn      string       `json:"overriddenIn,omitempty"`
 	KnownIssues       []KnownIssue `json:"knownIssues,omitempty"`
+	TemplateProblems  []string     `json:"templateProblems,omitempty"`
 	CloudResourceType string       `json:"cloudResourceType"`
 	Cluster           *krRef       `json:"cluster,omitempty"`
 	Namespaced        *krRef       `json:"namespaced,omitempty"`
@@ -275,6 +277,7 @@ type class struct {
 	baseClass      string
 	externalNameIs string
 	idTemplate     string
+	rawTemplate    string // upstream template text behind idTemplate
 	pinnable       bool
 	wedgeRisk      string
 	wedgeReason    string
@@ -448,7 +451,8 @@ func (pp *providerParse) classifyConstructorTmpl(name string, args []string, tmp
 			upstreamFunc: name, upstreamArgs: args,
 			identity: "templated", externalNameIs: field,
 			idTemplate: rewriteTemplate(tmpl), pinnable: pinnable,
-			wedgeRisk: "low", wedgeReason: wedgeReason,
+			rawTemplate: tmpl,
+			wedgeRisk:   "low", wedgeReason: wedgeReason,
 		}
 	case "IdentifierFromProvider":
 		return providerClass()
@@ -579,8 +583,10 @@ func arnTemplate(call *ast.CallExpr) (string, bool) {
 //	{{ .setup.client_metadata.partition }}        -> {partition}
 //	{{ .setup.client_metadata.account_id }}       -> {accountId}
 //	{{ .parameters.X }}                            -> {X}
+//	{{ .parameters.name }}                         -> {param.name}
 //	{{ (index .parameters.X N).field }}            -> {X[N].field}
 //	{{ .a.b }}                                     -> {b}
+//	{{ .<unknown> }}                               -> {<no value>}
 //	{{ if ... }}, {{ else }}, {{ end }} are kept as-is, except the GCP
 //	project-fallback block, which collapses to {{ .setup.configuration.project }}.
 func rewriteTemplate(tmpl string) string {
@@ -641,7 +647,16 @@ func rewriteToken(tok string) string {
 		}
 	}
 	if parts[0] == "parameters" && len(parts) == 2 {
+		if parts[1] == "name" {
+			// A parameter called "name", not the external name.
+			return "{param.name}"
+		}
 		return "{" + parts[1] + "}"
+	}
+	if !templateRoots[parts[0]] {
+		// Upstream reads a key the template data does not have: it renders
+		// <no value>, so the placeholder says the same.
+		return "{<no value>}"
 	}
 	// Other dotted paths: last segment.
 	return "{" + parts[len(parts)-1] + "}"
@@ -674,10 +689,30 @@ func azureCloudResourceType(idTemplate string) string {
 // API kind index
 // ---------------------------------------------------------------------------
 
-// apiIndex maps terraform type -> kind reference, per scope.
+// apiIndex maps terraform type -> kind reference, per scope, and -> the
+// parameter field names of that kind's parameter structs.
 type apiIndex struct {
 	cluster    map[string]krRef
 	namespaced map[string]krRef
+
+	clusterParams    map[string]map[string]bool
+	namespacedParams map[string]map[string]bool
+}
+
+// paramNames returns the union of the parameter field names of every kind of
+// one terraform type, or nil when no kind declares any (nothing to check
+// against).
+func (idx *apiIndex) paramNames(tfType string) map[string]bool {
+	out := map[string]bool{}
+	for _, set := range []map[string]bool{idx.clusterParams[tfType], idx.namespacedParams[tfType]} {
+		for f := range set {
+			out[f] = true
+		}
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
 }
 
 // kindHit pairs a Go kind name with its Terraform resource type.
@@ -689,8 +724,10 @@ type kindHit struct {
 // every zz_*_terraformed.go GetTerraformResourceType receiver.
 func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 	idx := &apiIndex{
-		cluster:    map[string]krRef{},
-		namespaced: map[string]krRef{},
+		cluster:          map[string]krRef{},
+		namespaced:       map[string]krRef{},
+		clusterParams:    map[string]map[string]bool{},
+		namespacedParams: map[string]map[string]bool{},
 	}
 	for _, scope := range []string{"cluster", "namespaced"} {
 		scopeDir := filepath.Join(upstreamRoot, dir, "apis", scope)
@@ -718,16 +755,19 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 				fset := token.NewFileSet()
 				group, version := "", ""
 				var hits []kindHit
+				params := map[string]map[string]bool{}
 				for _, en := range entries {
 					name := en.Name()
 					if !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") {
 						continue
 					}
-					// Decide by file name before parsing: only these two
-					// kinds can carry the group const or a kind hit.
+					// Decide by file name before parsing: only these three
+					// kinds can carry the group const, a kind hit or the
+					// parameter structs.
 					isGV := strings.HasSuffix(name, "_groupversion_info.go")
 					isTZ := strings.Contains(name, "_terraformed.go")
-					if !isGV && !isTZ {
+					isTP := strings.HasPrefix(name, "zz_") && strings.HasSuffix(name, "_types.go")
+					if !isGV && !isTZ && !isTP {
 						continue
 					}
 					f, err := parser.ParseFile(fset, filepath.Join(vDir, name), nil, parser.SkipObjectResolution)
@@ -745,6 +785,11 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 						continue
 					}
 					hits = append(hits, terraformedKinds(f)...)
+					if isTP {
+						for kind, set := range structParams(f) {
+							params[kind] = set
+						}
+					}
 				}
 				if group == "" || version == "" {
 					continue
@@ -767,6 +812,17 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 						continue
 					}
 					target[h.tf] = ref
+				}
+				// Parameter field names per terraform type, for the template
+				// check; a kind without parameter structs is left unchecked.
+				ptarget := idx.clusterParams
+				if scope == "namespaced" {
+					ptarget = idx.namespacedParams
+				}
+				for _, h := range hits {
+					if set, ok := params[h.kind]; ok && len(set) > 0 {
+						ptarget[h.tf] = set
+					}
 				}
 			}
 		}
@@ -915,8 +971,9 @@ func generate(upstreamRoot, dir, provider, version string, known map[string][]Kn
 		if rec.UpstreamArgs == nil {
 			rec.UpstreamArgs = []string{}
 		}
+		rec.TemplateProblems = templateProblems(c.rawTemplate, idx.paramNames(e.tfType))
 		if site, ok := sites[e.tfType]; ok {
-			pp.applyConfigurator(&rec, site)
+			pp.applyConfigurator(&rec, site, idx) // may replace the template
 		}
 		if dir == "provider-upjet-azure" {
 			rec.CloudResourceType = azureCloudResourceType(rec.IDTemplate)
@@ -961,16 +1018,20 @@ func generate(upstreamRoot, dir, provider, version string, known map[string][]Kn
 	return records, nil
 }
 
-// writeJSON writes records as a 2-space-indented JSON array.
+// writeJSON writes records as a 2-space-indented JSON array. HTML escaping is
+// off so {<no value>} reads as itself.
 func writeJSON(path string, records []Record) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
 	}
-	data, err := json.MarshalIndent(records, "", "  ")
-	if err != nil {
+	var b bytes.Buffer
+	enc := json.NewEncoder(&b)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(records); err != nil {
 		return err
 	}
-	return os.WriteFile(path, append(data, '\n'), 0o644)
+	return os.WriteFile(path, b.Bytes(), 0o644)
 }
 
 func main() {
@@ -1028,6 +1089,20 @@ func main() {
 		fmt.Printf("%s (%s %s): %d entries\n", p.short, p.dir, version, len(records))
 		for _, c := range classes {
 			fmt.Printf("  %-20s %d\n", c, counts[c])
+		}
+		problems := 0
+		for _, r := range records {
+			problems += len(r.TemplateProblems)
+		}
+		fmt.Printf("  %-20s %d\n", "templateProblems", problems)
+	}
+
+	// Every record whose upstream template reads a field it cannot resolve.
+	for _, p := range providers {
+		for _, r := range all[p.short] {
+			for _, prob := range r.TemplateProblems {
+				fmt.Printf("template problem: %s/%s: %s\n", p.short, r.TerraformType, prob)
+			}
 		}
 	}
 

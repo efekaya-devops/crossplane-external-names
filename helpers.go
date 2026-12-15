@@ -150,7 +150,22 @@ func (pp *providerParse) helperClass(name string, callArgs []ast.Expr, base stri
 		baseClass:    baseClasses[base],
 		overrides:    overrides,
 	}
-	c.idTemplate, c.externalNameIs = pp.literalTemplate(name, callArgs)
+	c.idTemplate, c.externalNameIs, c.rawTemplate = pp.literalTemplate(name, callArgs)
+	if name == "FormattedIdentifierUserDefinedNameLast" {
+		// GetIDFn puts the external name in the last ID component, so the
+		// annotation does take effect whatever the rest of the ID is.
+		c.pinnable = true
+	}
+	if name == "frameworkParameterAsIdentifier" && len(callArgs) == 1 {
+		// The external name is written into base[param] and read back from
+		// tfState[param]: the parameter is the identity, and pinning it works.
+		if p, ok := literalString(callArgs[0]); ok {
+			c.identity, c.externalNameIs = "parameter", p
+			c.pinnable, c.wedgeRisk = true, "low"
+			c.baseClass = ""
+			return c
+		}
+	}
 	if identityPreserved(overrides) && (c.baseClass == "name" || c.baseClass == "provider-generated") {
 		// No overrides: the helper only picks the base class.
 		if c.baseClass == "name" {
@@ -177,17 +192,24 @@ func identityPreserved(overrides []string) bool {
 
 // literalTemplate builds the ID template (and, for
 // FormattedIdentifierUserDefinedNameLast, the parameter name) for the helpers
-// that assemble one from literal arguments. It returns ("", "") for every
-// other helper or when an argument is not a string literal.
-func (pp *providerParse) literalTemplate(name string, args []ast.Expr) (string, string) {
+// that assemble one from literal arguments, plus the raw template text when
+// there is one. It returns ("", "", "") for every other helper or when an
+// argument is not a string literal.
+func (pp *providerParse) literalTemplate(name string, args []ast.Expr) (string, string, string) {
 	lit := func(i int) (string, bool) {
 		if i < 0 || i >= len(args) {
 			return "", false
 		}
 		return literalString(args[i])
 	}
+	// joinKeys wraps each part in braces. A key literally named "name" is a
+	// parameter here, not the external name, so it is spelled {param.name}.
 	joinKeys := func(parts []string, sep string) string {
 		for i := range parts {
+			if parts[i] == "name" {
+				parts[i] = "{param.name}"
+				continue
+			}
 			parts[i] = "{" + parts[i] + "}"
 		}
 		return strings.Join(parts, sep)
@@ -196,42 +218,47 @@ func (pp *providerParse) literalTemplate(name string, args []ast.Expr) (string, 
 	case "FormattedIdentifierFromProvider":
 		sep, ok := lit(0)
 		if !ok {
-			return "", ""
+			return "", "", ""
 		}
 		keys := make([]string, 0, len(args)-1)
 		for i := 1; i < len(args); i++ {
 			k, ok := lit(i)
 			if !ok {
-				return "", ""
+				return "", "", ""
 			}
 			keys = append(keys, k)
 		}
-		return joinKeys(keys, sep), ""
+		return joinKeys(keys, sep), "", ""
 	case "FormattedIdentifierUserDefinedNameLast":
 		param, ok := lit(0)
 		if !ok {
-			return "", ""
+			return "", "", ""
 		}
 		sep, ok := lit(1)
 		if !ok {
-			return "", ""
+			return "", "", ""
 		}
-		keys := make([]string, 0, len(args)-1)
+		keys := make([]string, 0, len(args)-2)
 		for i := 2; i < len(args); i++ {
 			k, ok := lit(i)
 			if !ok {
-				return "", ""
+				return "", "", ""
 			}
 			keys = append(keys, k)
 		}
-		keys = append(keys, "name")
-		return joinKeys(keys, sep), param
+		// GetIDFn ends the ID with the external name, so the last component is
+		// the annotation and not a parameter that happens to be called "name".
+		tmpl := joinKeys(keys, sep)
+		if tmpl != "" {
+			tmpl += sep
+		}
+		return tmpl + "{name}", param, ""
 	case "TemplatedStringAsProviderDefinedIdentifier", "TemplatedStringAsIdentifierWithNoName":
 		tmpl, ok := lit(0)
 		if !ok {
-			return "", ""
+			return "", "", ""
 		}
-		return rewriteTemplate(tmpl), ""
+		return rewriteTemplate(tmpl), "", tmpl
 	}
-	return "", ""
+	return "", "", ""
 }

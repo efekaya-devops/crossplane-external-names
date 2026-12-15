@@ -17,6 +17,6 @@ API groups: `iot.aws.upbound.io` (cluster-scoped), `iot.aws.m.upbound.io` (names
 | `aws_iot_thing_group` | `ThingGroup` | name | `name` |  | yes | low | none |
 | `aws_iot_thing_group_membership` | `ThingGroupMembership` | custom (base: provider-generated) | - | `{thing_group_name}/{thing_name}` | no | medium | none |
 | `aws_iot_thing_principal_attachment` | `ThingPrincipalAttachment` | provider-generated | cloud-generated ID |  | no | high | none |
-| `aws_iot_thing_type` | `ThingType` | custom (base: provider-generated) | - | `{name}` | no | medium | none |
+| `aws_iot_thing_type` | `ThingType` | custom (base: provider-generated) | - | `{param.name}` | no | medium | none |
 | `aws_iot_topic_rule` | `TopicRule` | name | `name` |  | yes | low | none |
 | `aws_iot_topic_rule_destination` | `TopicRuleDestination` | custom (base: templated) | - |  | no | medium | none |

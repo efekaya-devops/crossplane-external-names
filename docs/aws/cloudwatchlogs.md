@@ -6,9 +6,9 @@ API groups: `cloudwatchlogs.aws.upbound.io` (cluster-scoped), `cloudwatchlogs.aw
 |---|---|---|---|---|---|---|---|
 | `aws_cloudwatch_log_account_policy` | `AccountPolicy` | parameter | `policy_name` |  | yes | low | none |
 | `aws_cloudwatch_log_delivery` | `Delivery` | custom (base: provider-generated) | - |  | no | medium | none |
-| `aws_cloudwatch_log_delivery_destination` | `DeliveryDestination` | custom (base: provider-generated) | - |  | no | medium | none |
-| `aws_cloudwatch_log_delivery_destination_policy` | `DeliveryDestinationPolicy` | custom (base: provider-generated) | - |  | no | medium | none |
-| `aws_cloudwatch_log_delivery_source` | `DeliverySource` | custom (base: provider-generated) | - |  | no | medium | none |
+| `aws_cloudwatch_log_delivery_destination` | `DeliveryDestination` | parameter | `name` |  | yes | low | none |
+| `aws_cloudwatch_log_delivery_destination_policy` | `DeliveryDestinationPolicy` | parameter | `delivery_destination_name` |  | yes | low | none |
+| `aws_cloudwatch_log_delivery_source` | `DeliverySource` | parameter | `name` |  | yes | low | none |
 | `aws_cloudwatch_log_destination` | `Destination` | name | `name` |  | yes | low | none |
 | `aws_cloudwatch_log_destination_policy` | `DestinationPolicy` | parameter | `destination_name` |  | yes | low | none |
 | `aws_cloudwatch_log_group` | `Group` | name | `name` |  | yes | low | none |
