@@ -1,0 +1,22 @@
+# lightsail (AWS)
+
+API groups: `lightsail.aws.m.upbound.io` (cluster-scoped), `lightsail.aws.upbound.io` (cluster-scoped). Source: provider-upjet-aws v2.10.0.
+
+| Terraform type | Crossplane kind | Identity | External-name is | Pinnable | Wedge risk | Known issues |
+|---|---|---|---|---|---|---|
+| `aws_lightsail_bucket` | `Bucket` | name | `name` | yes | low | none |
+| `aws_lightsail_certificate` | `Certificate` | name | `name` | yes | low | none |
+| `aws_lightsail_container_service` | `ContainerService` | name | `name` | yes | low | none |
+| `aws_lightsail_disk` | `Disk` | name | `name` | yes | low | none |
+| `aws_lightsail_disk_attachment` | `DiskAttachment` | provider-generated | cloud-generated ID | no | high | none |
+| `aws_lightsail_domain` | `Domain` | provider-generated | cloud-generated ID | no | high | none |
+| `aws_lightsail_domain_entry` | `DomainEntry` | templated | `name` | yes | low | none |
+| `aws_lightsail_instance` | `Instance` | name | `name` | yes | low | none |
+| `aws_lightsail_instance_public_ports` | `InstancePublicPorts` | provider-generated | cloud-generated ID | no | high | none |
+| `aws_lightsail_key_pair` | `KeyPair` | provider-generated | cloud-generated ID | no | high | none |
+| `aws_lightsail_lb` | `LB` | name | `name` | yes | low | none |
+| `aws_lightsail_lb_attachment` | `LBAttachment` | provider-generated | cloud-generated ID | no | high | none |
+| `aws_lightsail_lb_certificate` | `LBCertificate` | templated | `name` | yes | low | none |
+| `aws_lightsail_lb_stickiness_policy` | `LBStickinessPolicy` | parameter | `lb_name` | yes | low | none |
+| `aws_lightsail_static_ip` | `StaticIP` | provider-generated | cloud-generated ID | no | high | none |
+| `aws_lightsail_static_ip_attachment` | `StaticIPAttachment` | provider-generated | cloud-generated ID | no | high | none |

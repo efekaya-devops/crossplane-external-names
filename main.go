@@ -1,5 +1,6 @@
-// altai generates a dataset of Crossplane identity rules from the upstream
-// upjet provider source trees (.upstream/provider-upjet-<cloud>).
+// crossplane-external-names generates a dataset of Crossplane identity rules
+// from the upstream upjet provider source trees
+// (.upstream/provider-upjet-<cloud>).
 //
 // It parses the config/externalname*.go files of each provider with go/ast,
 // classifies every entry's external-name configuration into an identity class,
@@ -31,23 +32,59 @@ type krRef struct {
 
 // Record is one identity rule, one per Terraform resource type.
 type Record struct {
-	Provider          string   `json:"provider"`
-	ProviderVersion   string   `json:"providerVersion"`
-	TerraformType     string   `json:"terraformType"`
-	UpstreamFunc      string   `json:"upstreamFunc"`
-	UpstreamArgs      []string `json:"upstreamArgs"`
-	Identity          string   `json:"identity"`
-	BaseClass         string   `json:"baseClass,omitempty"`
-	ExternalNameIs    string   `json:"externalNameIs"`
-	IDTemplate        string   `json:"idTemplate"`
-	Pinnable          bool     `json:"pinnable"`
-	WedgeRisk         string   `json:"wedgeRisk"`
-	WedgeReason       string   `json:"wedgeReason"`
-	Overrides         []string `json:"overrides,omitempty"`
-	OverriddenIn      string   `json:"overriddenIn,omitempty"`
-	CloudResourceType string   `json:"cloudResourceType"`
-	Cluster           *krRef   `json:"cluster,omitempty"`
-	Namespaced        *krRef   `json:"namespaced,omitempty"`
+	Provider          string       `json:"provider"`
+	ProviderVersion   string       `json:"providerVersion"`
+	TerraformType     string       `json:"terraformType"`
+	UpstreamFunc      string       `json:"upstreamFunc"`
+	UpstreamArgs      []string     `json:"upstreamArgs"`
+	Identity          string       `json:"identity"`
+	BaseClass         string       `json:"baseClass,omitempty"`
+	ExternalNameIs    string       `json:"externalNameIs"`
+	IDTemplate        string       `json:"idTemplate"`
+	Pinnable          bool         `json:"pinnable"`
+	WedgeRisk         string       `json:"wedgeRisk"`
+	WedgeReason       string       `json:"wedgeReason"`
+	Overrides         []string     `json:"overrides,omitempty"`
+	OverriddenIn      string       `json:"overriddenIn,omitempty"`
+	KnownIssues       []KnownIssue `json:"knownIssues,omitempty"`
+	CloudResourceType string       `json:"cloudResourceType"`
+	Cluster           *krRef       `json:"cluster,omitempty"`
+	Namespaced        *krRef       `json:"namespaced,omitempty"`
+}
+
+// KnownIssue is one upstream GitHub issue linked to a record.
+type KnownIssue struct {
+	URL     string `json:"url"`
+	State   string `json:"state"`
+	FixedIn string `json:"fixedIn,omitempty"`
+	Note    string `json:"note"`
+}
+
+// loadKnownIssues reads a known-issues file keyed by terraform type. A
+// missing file yields an empty map (no known issues).
+func loadKnownIssues(path string) (map[string][]KnownIssue, error) {
+	data, err := os.ReadFile(path)
+	if os.IsNotExist(err) {
+		return map[string][]KnownIssue{}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var known map[string][]KnownIssue
+	if err := json.Unmarshal(data, &known); err != nil {
+		return nil, fmt.Errorf("parse %s: %w", path, err)
+	}
+	return known, nil
+}
+
+// issueProvider returns the provider directory named by an issue URL, or "".
+func issueProvider(url string) string {
+	for _, p := range providers {
+		if strings.Contains(url, "/"+p.dir+"/issues/") {
+			return p.dir
+		}
+	}
+	return ""
 }
 
 // providers in fixed order.
@@ -235,11 +272,13 @@ type class struct {
 	upstreamFunc   string
 	upstreamArgs   []string
 	identity       string
+	baseClass      string
 	externalNameIs string
 	idTemplate     string
 	pinnable       bool
 	wedgeRisk      string
 	wedgeReason    string
+	overrides      []string
 }
 
 // srcText renders an expression back to Go source text.
@@ -357,75 +396,6 @@ func (pp *providerParse) classifyCall(call *ast.CallExpr, callArgs []ast.Expr) c
 		return pp.customClass("(anonymous function)", nil)
 	}
 	return pp.customClass(srcText(pp.fset, call.Fun), argTexts(pp.fset, call.Args))
-}
-
-// resolveHelper tries to resolve a local helper call to a known config.*
-// constructor: this only succeeds when the helper body is a single return of
-// a known constructor call with literal arguments. Helper parameters are
-// substituted with the call-site argument source text.
-func (pp *providerParse) resolveHelper(name string, callArgs []ast.Expr) (class, bool) {
-	fd, ok := pp.helperFns[name]
-	if !ok || fd.Body == nil || len(fd.Body.List) != 1 {
-		return class{}, false
-	}
-	ret, ok := fd.Body.List[0].(*ast.ReturnStmt)
-	if !ok || len(ret.Results) != 1 {
-		return class{}, false
-	}
-	call, ok := ret.Results[0].(*ast.CallExpr)
-	if !ok {
-		return class{}, false
-	}
-	sel, ok := call.Fun.(*ast.SelectorExpr)
-	if !ok {
-		return class{}, false
-	}
-	pkg, ok := sel.X.(*ast.Ident)
-	if !ok || pkg.Name != "config" {
-		return class{}, false
-	}
-	ctor := sel.Sel.Name
-	if !knownConstructor(ctor) {
-		return class{}, false
-	}
-
-	// Helper parameter names, in order.
-	paramNames := map[string]int{}
-	if fd.Type != nil && fd.Type.Params != nil {
-		for i, field := range fd.Type.Params.List {
-			for _, id := range field.Names {
-				paramNames[id.Name] = i
-			}
-		}
-	}
-
-	// Build resolved arguments: an argument that is a bare parameter
-	// identifier takes the call-site argument. Every resolved argument must
-	// be a string literal; otherwise the helper stays custom.
-	resolved := make([]string, 0, len(call.Args))
-	for _, a := range call.Args {
-		expr := a
-		if id, ok := a.(*ast.Ident); ok {
-			if idx, ok := paramNames[id.Name]; ok && idx < len(callArgs) {
-				expr = callArgs[idx]
-			}
-		}
-		s, ok := literalString(expr)
-		if !ok {
-			return class{}, false
-		}
-		resolved = append(resolved, s)
-	}
-	return pp.classifyConstructor(ctor, resolved), true
-}
-
-func knownConstructor(name string) bool {
-	switch name {
-	case "NameAsIdentifier", "ParameterAsIdentifier", "TemplatedStringAsIdentifier",
-		"IdentifierFromProvider", "FrameworkResourceWithComputedIdentifier":
-		return true
-	}
-	return false
 }
 
 // classifyConstructor builds a class from a known constructor name and its
@@ -900,8 +870,10 @@ func terraformedKinds(f *ast.File) []kindHit {
 // generation
 // ---------------------------------------------------------------------------
 
-// generate builds all records for one provider.
-func generate(upstreamRoot, dir, provider, version string) ([]Record, error) {
+// generate builds all records for one provider. known maps terraform types
+// to known issues; issues whose URLs name another provider are ignored, and
+// a key of this provider that matches no record is an error.
+func generate(upstreamRoot, dir, provider, version string, known map[string][]KnownIssue) ([]Record, error) {
 	pp, err := scanProvider(upstreamRoot, dir)
 	if err != nil {
 		return nil, err
@@ -929,11 +901,13 @@ func generate(upstreamRoot, dir, provider, version string) ([]Record, error) {
 			UpstreamFunc:    c.upstreamFunc,
 			UpstreamArgs:    c.upstreamArgs,
 			Identity:        c.identity,
+			BaseClass:       c.baseClass,
 			ExternalNameIs:  c.externalNameIs,
 			IDTemplate:      c.idTemplate,
 			Pinnable:        c.pinnable,
 			WedgeRisk:       c.wedgeRisk,
 			WedgeReason:     c.wedgeReason,
+			Overrides:       c.overrides,
 		}
 		if rec.UpstreamArgs == nil {
 			rec.UpstreamArgs = []string{}
@@ -953,6 +927,33 @@ func generate(upstreamRoot, dir, provider, version string) ([]Record, error) {
 			rec.Namespaced = &r
 		}
 		records = append(records, rec)
+	}
+
+	// Attach known issues; a key naming this provider must match a record.
+	byType := make(map[string]bool, len(records))
+	for _, rec := range records {
+		byType[rec.TerraformType] = true
+	}
+	for tfType, issues := range known {
+		mine := false
+		for _, iss := range issues {
+			if issueProvider(iss.URL) == provider {
+				mine = true
+				break
+			}
+		}
+		if mine && !byType[tfType] {
+			return nil, fmt.Errorf("known-issues: %q matches no %s record", tfType, dir)
+		}
+	}
+	for i := range records {
+		issues, ok := known[records[i].TerraformType]
+		if !ok {
+			continue
+		}
+		sorted := append([]KnownIssue(nil), issues...)
+		sort.Slice(sorted, func(i, j int) bool { return sorted[i].URL < sorted[j].URL })
+		records[i].KnownIssues = sorted
 	}
 	return records, nil
 }
@@ -974,6 +975,9 @@ func main() {
 	out := flag.String("out", "data", "output directory for JSON files")
 	versionsFlag := flag.String("versions", "azure=v3.0.0,aws=v2.10.0,gcp=v3.2.0",
 		"provider versions, comma-separated key=value pairs")
+	knownFlag := flag.String("known-issues", "testdata/known-issues.json",
+		"path to the known-issues JSON file (missing file means no known issues)")
+	markdownDir := flag.String("markdown", "", "output directory for markdown tables (empty disables)")
 	flag.Parse()
 
 	versions, err := parseVersions(*versionsFlag)
@@ -982,13 +986,20 @@ func main() {
 		os.Exit(1)
 	}
 
+	known, err := loadKnownIssues(*knownFlag)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
+	}
+
+	all := map[string][]Record{}
 	for _, p := range providers {
 		version, ok := versions[p.short]
 		if !ok {
 			fmt.Fprintf(os.Stderr, "error: no version for %q in -versions\n", p.short)
 			os.Exit(1)
 		}
-		records, err := generate(*upstream, p.dir, p.dir, version)
+		records, err := generate(*upstream, p.dir, p.dir, version, known)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "error: %s: %v\n", p.short, err)
 			os.Exit(1)
@@ -998,6 +1009,7 @@ func main() {
 			fmt.Fprintf(os.Stderr, "error: write %s: %v\n", path, err)
 			os.Exit(1)
 		}
+		all[p.short] = records
 
 		// Per-class counts.
 		counts := map[string]int{}
@@ -1013,6 +1025,13 @@ func main() {
 		fmt.Printf("%s (%s %s): %d entries\n", p.short, p.dir, version, len(records))
 		for _, c := range classes {
 			fmt.Printf("  %-20s %d\n", c, counts[c])
+		}
+	}
+
+	if *markdownDir != "" {
+		if err := writeMarkdown(*markdownDir, all, versions); err != nil {
+			fmt.Fprintf(os.Stderr, "error: markdown: %v\n", err)
+			os.Exit(1)
 		}
 	}
 }

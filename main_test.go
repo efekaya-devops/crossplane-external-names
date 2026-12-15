@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -41,8 +42,15 @@ func generated(t *testing.T, short string) []Record {
 	genOnce.Do(func() {
 		genRecs = map[string][]Record{}
 		genErr = map[string]error{}
+		known, err := loadKnownIssues(filepath.Join("testdata", "known-issues.json"))
+		if err != nil {
+			for _, p := range providers {
+				genErr[p.short] = err
+			}
+			return
+		}
 		for _, p := range providers {
-			recs, err := generate(upstreamDir, p.dir, p.dir, goldenVersion(p.short))
+			recs, err := generate(upstreamDir, p.dir, p.dir, goldenVersion(p.short), known)
 			genRecs[p.short] = recs
 			genErr[p.short] = err
 		}
@@ -132,6 +140,18 @@ func compareGolden(t *testing.T, want, got Record) {
 	if got.CloudResourceType != want.CloudResourceType {
 		fail("cloudResourceType")
 	}
+	if got.BaseClass != want.BaseClass {
+		fail("baseClass")
+	}
+	if got, want := strings.Join(got.Overrides, ","), strings.Join(want.Overrides, ","); got != want {
+		fail("overrides")
+	}
+	if got.OverriddenIn != want.OverriddenIn {
+		fail("overriddenIn")
+	}
+	if len(got.KnownIssues) != len(want.KnownIssues) {
+		t.Errorf("%s: knownIssues: got %d, want %d", got.TerraformType, len(got.KnownIssues), len(want.KnownIssues))
+	}
 	gotCK, wantCK := kindOf(got.Cluster), kindOf(want.Cluster)
 	if gotCK != wantCK {
 		t.Errorf("%s: cluster: got %q, want %q", got.TerraformType, gotCK, wantCK)
@@ -154,6 +174,12 @@ func fieldOf(r Record, field string) string {
 		return fmt.Sprintf("%t", r.Pinnable)
 	case "cloudResourceType":
 		return r.CloudResourceType
+	case "baseClass":
+		return r.BaseClass
+	case "overrides":
+		return strings.Join(r.Overrides, ",")
+	case "overriddenIn":
+		return r.OverriddenIn
 	}
 	return ""
 }
@@ -251,6 +277,256 @@ func TestOutputSorted(t *testing.T) {
 			if names[i] != sorted[i] {
 				t.Fatalf("%s: output not sorted by terraformType at index %d", p.short, i)
 			}
+		}
+	}
+}
+
+// issueURLRe is the shape of a known-issue URL.
+var issueURLRe = regexp.MustCompile(`^https://github\.com/crossplane-contrib/provider-upjet-(azure|aws|gcp)/issues/[0-9]+$`)
+
+// TestKnownIssues checks the known-issues file: it parses, every key is a
+// real terraform type of its provider, URLs are well formed and belong to
+// the record's provider, and no URL repeats inside one record.
+func TestKnownIssues(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("testdata", "known-issues.json"))
+	if err != nil {
+		t.Fatalf("read known-issues file: %v", err)
+	}
+	var known map[string][]KnownIssue
+	if err := json.Unmarshal(raw, &known); err != nil {
+		t.Fatalf("parse known-issues file: %v", err)
+	}
+	requireUpstream(t)
+
+	byProvider := map[string]map[string]Record{}
+	for _, p := range providers {
+		byProvider[p.dir] = map[string]Record{}
+		for _, r := range generated(t, p.short) {
+			byProvider[p.dir][r.TerraformType] = r
+		}
+	}
+
+	withIssues := map[string]int{}
+	for key, issues := range known {
+		if len(issues) == 0 {
+			t.Errorf("known-issues: %s has an empty issue list", key)
+			continue
+		}
+		pdir := issueProvider(issues[0].URL)
+		rec, ok := byProvider[pdir][key]
+		if !ok {
+			t.Errorf("known-issues: %q matches no %s record", key, pdir)
+			continue
+		}
+		seen := map[string]bool{}
+		for _, iss := range issues {
+			if !issueURLRe.MatchString(iss.URL) {
+				t.Errorf("known-issues: %s: bad URL %q", key, iss.URL)
+			}
+			if iss.URL != "" && issueProvider(iss.URL) != rec.Provider {
+				t.Errorf("known-issues: %s: URL %q does not belong to %s", key, iss.URL, rec.Provider)
+			}
+			if iss.State != "open" && iss.State != "closed" {
+				t.Errorf("known-issues: %s: bad state %q", key, iss.State)
+			}
+			if seen[iss.URL] {
+				t.Errorf("known-issues: %s: %q repeats", key, iss.URL)
+			}
+			seen[iss.URL] = true
+		}
+		withIssues[pdir]++
+	}
+	want := map[string]int{"provider-upjet-azure": 6, "provider-upjet-aws": 8, "provider-upjet-gcp": 4}
+	for _, p := range providers {
+		if withIssues[p.dir] != want[p.dir] {
+			t.Errorf("%s: %d records with known issues, want %d", p.dir, withIssues[p.dir], want[p.dir])
+		}
+	}
+}
+
+// TestNoRawTemplates verifies no idTemplate leaked raw Go template syntax.
+func TestNoRawTemplates(t *testing.T) {
+	requireUpstream(t)
+	for _, p := range providers {
+		for _, r := range generated(t, p.short) {
+			if strings.Contains(r.IDTemplate, "{{") || strings.Contains(r.IDTemplate, "ARNTemplate") {
+				t.Errorf("%s: %s: idTemplate contains raw template syntax: %q", p.short, r.TerraformType, r.IDTemplate)
+			}
+		}
+	}
+}
+
+// TestWiredMaps verifies the record count per provider equals the distinct
+// GetTerraformResourceType literals under apis/cluster (the same file filter
+// buildAPIIndex uses), and equals the shipped rule counts.
+func TestWiredMaps(t *testing.T) {
+	requireUpstream(t)
+
+	wantCounts := map[string]int{"azure": 766, "aws": 1083, "gcp": 443}
+	for _, p := range providers {
+		types := wiredTerraformTypes(t, filepath.Join(upstreamDir, p.dir, "apis", "cluster"))
+		recs := generated(t, p.short)
+		if len(types) != len(recs) {
+			t.Errorf("%s: %d wired Terraform types, %d records", p.short, len(types), len(recs))
+		}
+		if len(recs) != wantCounts[p.short] {
+			t.Errorf("%s: %d records, want %d", p.short, len(recs), wantCounts[p.short])
+		}
+		for tf := range types {
+			found := false
+			for _, r := range recs {
+				if r.TerraformType == tf {
+					found = true
+					break
+				}
+			}
+			if !found {
+				t.Errorf("%s: wired type %s missing from output", p.short, tf)
+			}
+		}
+	}
+}
+
+// wiredTerraformTypes collects the GetTerraformResourceType string literals
+// from _terraformed.go files (non-test) under dir.
+func wiredTerraformTypes(t *testing.T, dir string) map[string]bool {
+	t.Helper()
+	types := map[string]bool{}
+	err := filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() || !strings.HasSuffix(path, "_terraformed.go") || strings.HasSuffix(path, "_test.go") {
+			return nil
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		lines := strings.Split(string(data), "\n")
+		for i, line := range lines {
+			if !strings.Contains(line, "GetTerraformResourceType() string {") || i+1 >= len(lines) {
+				continue
+			}
+			m := regexp.MustCompile(`return "([a-z0-9_]+)"`).FindStringSubmatch(lines[i+1])
+			if m != nil {
+				types[m[1]] = true
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("walk %s: %v", dir, err)
+	}
+	return types
+}
+
+// TestMarkdown verifies the markdown tables: every record appears exactly
+// once as a row, class counts sum to the record count, output is
+// deterministic, and no HTML tags leak in.
+func TestMarkdown(t *testing.T) {
+	requireUpstream(t)
+
+	versions := map[string]string{}
+	for _, p := range providers {
+		versions[p.short] = goldenVersion(p.short)
+		generated(t, p.short) // ensure genRecs is filled
+	}
+
+	write := func(dir string) {
+		t.Helper()
+		if err := writeMarkdown(dir, genRecs, versions); err != nil {
+			t.Fatalf("writeMarkdown: %v", err)
+		}
+	}
+	dir1, dir2 := t.TempDir(), t.TempDir()
+	write(dir1)
+	write(dir2)
+
+	readAll := func(dir string) map[string][]byte {
+		t.Helper()
+		files := map[string][]byte{}
+		err := filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			if d.IsDir() {
+				return nil
+			}
+			data, err := os.ReadFile(path)
+			if err != nil {
+				return err
+			}
+			rel, err := filepath.Rel(dir, path)
+			if err != nil {
+				return err
+			}
+			files[rel] = data
+			return nil
+		})
+		if err != nil {
+			t.Fatalf("walk %s: %v", dir, err)
+		}
+		return files
+	}
+	files := readAll(dir1)
+
+	// Second run must be byte-identical.
+	files2 := readAll(dir2)
+	if len(files) != len(files2) {
+		t.Fatalf("markdown run 1 has %d files, run 2 has %d", len(files), len(files2))
+	}
+	for name, data := range files {
+		if other, ok := files2[name]; !ok || !bytes.Equal(data, other) {
+			t.Errorf("markdown not deterministic: %s", name)
+		}
+		if !strings.Contains(name, ".md") {
+			t.Errorf("unexpected file %s", name)
+		}
+		for _, bad := range []string{"<br", "<details", "<table"} {
+			if strings.Contains(string(data), bad) {
+				t.Errorf("%s contains %q", name, bad)
+			}
+		}
+	}
+
+	// Every record appears exactly once as a row in one group file.
+	for _, p := range providers {
+		for _, r := range generated(t, p.short) {
+			row := "| `" + r.TerraformType + "` |"
+			count := 0
+			for name, data := range files {
+				if strings.HasPrefix(name, p.short+"/") && !strings.HasSuffix(name, "README.md") {
+					count += strings.Count(string(data), row)
+				}
+			}
+			if count != 1 {
+				t.Errorf("%s: %s appears in %d group rows, want 1", p.short, r.TerraformType, count)
+			}
+		}
+
+		// Class counts in the provider README sum to the record count.
+		readme := string(files[p.short+"/README.md"])
+		sum := 0
+		inIdentity := false
+		for _, line := range strings.Split(readme, "\n") {
+			switch {
+			case strings.HasPrefix(line, "## Identity"):
+				inIdentity = true
+			case strings.HasPrefix(line, "## "):
+				inIdentity = false
+			case inIdentity && strings.HasPrefix(line, "| total |"):
+				// Summary row, not a class.
+			case inIdentity:
+				if m := regexp.MustCompile(`^\| [^|]+ \| ([0-9]+) \|$`).FindStringSubmatch(line); m != nil {
+					n := 0
+					fmt.Sscanf(m[1], "%d", &n)
+					sum += n
+				}
+			}
+		}
+		if sum != len(generated(t, p.short)) {
+			t.Errorf("%s: README identity counts sum to %d, want %d", p.short, sum, len(generated(t, p.short)))
 		}
 	}
 }

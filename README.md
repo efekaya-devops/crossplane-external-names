@@ -1,16 +1,20 @@
-# altai
+# crossplane-external-names
 
-altai is an open dataset of Crossplane identity rules, generated from the
-upstream [upjet](https://github.com/crossplane/upjet) provider source trees.
+crossplane-external-names is an open dataset of Crossplane identity rules,
+generated from the upstream [upjet](https://github.com/crossplane/upjet)
+provider source trees.
 
 For every Terraform resource type that an upjet provider knows how to give an
-external name to, altai records *how* the external name relates to the
-resource's cloud ID — so tools (and humans) can tell which resources can be
-pinned to a name alone, and which ones wedge when the name is lost.
+external name to, crossplane-external-names records *how* the external name
+relates to the resource's cloud ID — so tools (and humans) can tell which
+resources can be pinned to a name alone, and which ones wedge when the name
+is lost.
 
 Each provider gets one JSON document (`data/azure.json`, `data/aws.json`,
 `data/gcp.json`): an array of records sorted by Terraform type. The record
 shape is described by [`schema/record.schema.json`](schema/record.schema.json).
+[`docs/README.md`](docs/README.md) renders the same data as markdown tables,
+one file per API group.
 
 ## How to run
 
@@ -28,6 +32,11 @@ Flags:
 - `-out` — output directory (default `data`)
 - `-versions` — provider versions as `key=value` pairs (default
   `azure=v3.0.0,aws=v2.10.0,gcp=v3.2.0`)
+- `-known-issues` — path to a JSON file mapping Terraform types to known
+  upstream issues (default `testdata/known-issues.json`; a missing file means
+  no known issues)
+- `-markdown` — output directory for markdown tables, off by default
+  (e.g. `-markdown docs` writes `docs/<provider>/<group>.md`)
 
 The run prints, per provider, the entry count and the count per identity
 class. Build and test:
@@ -57,20 +66,33 @@ Every record has an `identity` — one of six classes, in plain words:
   wedges and must be looked up in the cloud. High wedge risk.
 - **computed** — the ID is computed by a framework resource hook
   (`FrameworkResourceWithComputedIdentifier`). Medium wedge risk.
-- **custom** — anything else: provider-local helper functions that mutate
-  the config before returning it, anonymous functions, or struct literals.
-  `upstreamFunc` and `upstreamArgs` preserve the original source so the
-  rule can still be inspected. Medium wedge risk.
+- **custom** — the provider wraps one of the above in its own code:
+  provider-local helper functions that mutate the config before returning
+  it, anonymous functions, or struct literals. `baseClass` is the underlying
+  class, `overrides` lists the `ExternalName` fields the provider reassigns,
+  and `upstreamFunc` / `upstreamArgs` preserve the original source so the
+  rule can still be inspected. The ID may be rebuilt from other fields.
+  Medium wedge risk.
 
 Other fields worth knowing:
 
 - `pinnable` — true when the external name alone can locate the resource.
+- `overrides` / `overriddenIn` — `ExternalName` fields reassigned in a
+  group configurator (`config/cluster/...`) or a provider-local helper, and
+  where that happens.
+- `knownIssues` — links to upstream GitHub issues about the external name,
+  with their state at the time of writing.
 - `cluster` / `namespaced` — the generated Crossplane kind for the Terraform
   type, with API group and versions; omitted when the provider has no kind
   for that scope (or no kind at all).
+
+## Open points
+
+Azure `cloudResourceType` is empty where the ID template starts from a parent ID or the ID is provider-generated; filling it needs an external mapping whose licence (MPL-2.0) is not decided.
 
 ## Attribution
 
 Generated from [crossplane-contrib](https://github.com/crossplane-contrib)
 `provider-upjet-azure`, `provider-upjet-aws` and `provider-upjet-gcp`
-(Apache-2.0). altai itself is Apache-2.0 — see [LICENSE](LICENSE).
+(Apache-2.0). crossplane-external-names itself is Apache-2.0 — see
+[LICENSE](LICENSE).

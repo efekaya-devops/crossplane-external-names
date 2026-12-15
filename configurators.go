@@ -151,14 +151,14 @@ func externalNameSites(fset *token.FileSet, path, root, dir string, f *ast.File)
 
 // applyConfigurator merges one configurator site into a record. A wholesale
 // reassignment reclassifies the record via the constructor; identifier- and
-// function-field overrides alone leave the identity class unchanged.
+// function-field overrides alone leave the identity class unchanged. Override
+// fields already recorded from a helper are merged, not replaced.
 func (pp *providerParse) applyConfigurator(rec *Record, site configSite) {
 	fields := make([]string, 0, len(site.fields))
 	for f := range site.fields {
 		fields = append(fields, f)
 	}
-	sort.Strings(fields)
-	rec.Overrides = fields
+	rec.Overrides = mergeFields(rec.Overrides, fields)
 	rec.OverriddenIn = site.location
 	if site.whole == "" {
 		return
@@ -180,9 +180,24 @@ func (pp *providerParse) applyConfigurator(rec *Record, site configSite) {
 		}
 	}
 	rec.Identity = base.identity
+	rec.BaseClass = ""
 	rec.ExternalNameIs = base.externalNameIs
 	rec.IDTemplate = base.idTemplate
 	rec.Pinnable = base.pinnable
 	rec.WedgeRisk = base.wedgeRisk
 	rec.WedgeReason = base.wedgeReason
+}
+
+// mergeFields returns the union of two field lists, sorted and deduplicated.
+func mergeFields(a, b []string) []string {
+	seen := map[string]bool{}
+	out := make([]string, 0, len(a)+len(b))
+	for _, f := range append(append([]string(nil), a...), b...) {
+		if !seen[f] {
+			seen[f] = true
+			out = append(out, f)
+		}
+	}
+	sort.Strings(out)
+	return out
 }

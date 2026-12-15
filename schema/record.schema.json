@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/efekaya-devops/altai/main/schema/record.schema.json",
-  "title": "altai identity record",
+  "$id": "https://raw.githubusercontent.com/efekaya-devops/crossplane-external-names/main/schema/record.schema.json",
+  "title": "crossplane-external-names identity record",
   "description": "One Crossplane identity rule, derived from the upstream upjet provider source. Each file in data/ is a JSON array of these records, sorted by terraformType.",
   "type": "array",
   "items": {
@@ -77,13 +77,42 @@
         "type": "string"
       },
       "overrides": {
-        "description": "ExternalName fields assigned in a config/cluster/ configurator, sorted and deduplicated.",
+        "description": "ExternalName fields reassigned by a provider-local helper or a config/cluster/ configurator, sorted and deduplicated.",
         "type": "array",
         "items": { "type": "string" }
       },
       "overriddenIn": {
         "description": "Provider-relative location (path:line of the AddResourceConfigurator call) of the configurator that assigned the fields in overrides.",
         "type": "string"
+      },
+      "knownIssues": {
+        "description": "Known upstream issues about the external name, sorted by URL.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "state", "note"],
+          "properties": {
+            "url": {
+              "description": "Link to the upstream GitHub issue.",
+              "type": "string",
+              "pattern": "^https://github\\.com/crossplane-contrib/provider-upjet-(azure|aws|gcp)/issues/[0-9]+$"
+            },
+            "state": {
+              "description": "Issue state at the time of writing.",
+              "type": "string",
+              "enum": ["open", "closed"]
+            },
+            "fixedIn": {
+              "description": "Provider version that fixes the issue, when known.",
+              "type": "string"
+            },
+            "note": {
+              "description": "One-line summary of the issue.",
+              "type": "string"
+            }
+          }
+        }
       },
       "cloudResourceType": {
         "description": "Azure ARM resource type parsed from idTemplate; empty for aws and gcp.",

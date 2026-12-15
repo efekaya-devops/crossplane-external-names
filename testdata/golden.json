@@ -41,6 +41,13 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/1202",
+        "state": "closed",
+        "note": "Observe panic, status sync broken"
+      }
+    ],
     "cloudResourceType": "Microsoft.Web/sites",
     "cluster": {
       "group": "web.azure.upbound.io",
@@ -255,6 +262,565 @@
       "group": "storage.gcp.m.upbound.io",
       "kind": "Bucket",
       "versions": ["v1beta1", "v1beta2"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_api_management_api_policy",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "",
+      "/subscriptions/{{ .setup.configuration.subscription_id }}/resourceGroups/{{ .parameters.resource_group_name }}/providers/Microsoft.ApiManagement/service/{{ .parameters.api_management_name }}/apis/{{ .parameters.api_name }}"
+    ],
+    "identity": "templated",
+    "externalNameIs": "",
+    "idTemplate": "/subscriptions/{subscriptionId}/resourceGroups/{resource_group_name}/providers/Microsoft.ApiManagement/service/{api_management_name}/apis/{api_name}",
+    "pinnable": false,
+    "wedgeRisk": "low",
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
+    "cloudResourceType": "Microsoft.ApiManagement/service/apis",
+    "cluster": {
+      "group": "apimanagement.azure.upbound.io",
+      "kind": "APIPolicy",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "apimanagement.azure.m.upbound.io",
+      "kind": "APIPolicy",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_key_vault_key",
+    "upstreamFunc": "keyVaultURLIDConf",
+    "upstreamArgs": ["keys"],
+    "identity": "custom",
+    "baseClass": "provider-generated",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": ["GetExternalNameFn", "GetIDFn"],
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/1342",
+        "state": "open",
+        "note": "observing an existing key requires its version in the external name"
+      }
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "keyvault.azure.upbound.io",
+      "kind": "Key",
+      "versions": ["v1beta2"]
+    },
+    "namespaced": {
+      "group": "keyvault.azure.m.upbound.io",
+      "kind": "Key",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_linux_function_app",
+    "upstreamFunc": "IdentifierFromProvider",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "web.azure.upbound.io",
+      "kind": "LinuxFunctionApp",
+      "versions": ["v1beta2"]
+    },
+    "namespaced": {
+      "group": "web.azure.m.upbound.io",
+      "kind": "LinuxFunctionApp",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_linux_web_app_slot",
+    "upstreamFunc": "IdentifierFromProvider",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "web.azure.upbound.io",
+      "kind": "LinuxWebAppSlot",
+      "versions": ["v1beta2", "v1beta3"]
+    },
+    "namespaced": {
+      "group": "web.azure.m.upbound.io",
+      "kind": "LinuxWebAppSlot",
+      "versions": ["v1beta1", "v1beta2"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_role_assignment",
+    "upstreamFunc": "IdentifierFromProvider",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/685",
+        "state": "closed",
+        "note": "observe without setting the external-name annotation (closed as not planned)"
+      },
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/943",
+        "state": "closed",
+        "note": "external-name annotation is no longer filled (closed as not planned)"
+      }
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "authorization.azure.upbound.io",
+      "kind": "RoleAssignment",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "authorization.azure.m.upbound.io",
+      "kind": "RoleAssignment",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_storage_blob",
+    "upstreamFunc": "storageBlob",
+    "upstreamArgs": [],
+    "identity": "custom",
+    "baseClass": "name",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": ["GetExternalNameFn", "GetIDFn"],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "storage.azure.upbound.io",
+      "kind": "Blob",
+      "versions": ["v1beta1", "v1beta2"]
+    },
+    "namespaced": {
+      "group": "storage.azure.m.upbound.io",
+      "kind": "Blob",
+      "versions": ["v1beta1", "v1beta2"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_storage_management_policy",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "",
+      "{{ .parameters.storage_account_id }}/managementPolicies/default"
+    ],
+    "identity": "templated",
+    "externalNameIs": "",
+    "idTemplate": "{storage_account_id}/managementPolicies/default",
+    "pinnable": false,
+    "wedgeRisk": "low",
+    "wedgeReason": "the ID template does not use the external name; the annotation does not change the ID",
+    "overrides": ["IdentifierFields"],
+    "overriddenIn": "config/cluster/storage/config.go:104",
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "storage.azure.upbound.io",
+      "kind": "ManagementPolicy",
+      "versions": ["v1beta2"]
+    },
+    "namespaced": {
+      "group": "storage.azure.m.upbound.io",
+      "kind": "ManagementPolicy",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-azure",
+    "providerVersion": "v3.0.0",
+    "terraformType": "azurerm_user_assigned_identity",
+    "upstreamFunc": "IdentifierFromProvider",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/571",
+        "state": "closed",
+        "note": "apply failed: a resource with the ID already exists"
+      },
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/650",
+        "state": "closed",
+        "note": "external-name requires resource id (closed as not planned)"
+      }
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "managedidentity.azure.upbound.io",
+      "kind": "UserAssignedIdentity",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "managedidentity.azure.m.upbound.io",
+      "kind": "UserAssignedIdentity",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_db_proxy_endpoint",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "db_proxy_endpoint_name",
+      "{{ .parameters.db_proxy_name }}/{{ .external_name }}"
+    ],
+    "identity": "templated",
+    "externalNameIs": "db_proxy_endpoint_name",
+    "idTemplate": "{db_proxy_name}/{name}",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/2195",
+        "state": "closed",
+        "fixedIn": "v2.10.0",
+        "note": "external-name template was reversed, wedged every ProxyEndpoint after creation"
+      }
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "rds.aws.upbound.io",
+      "kind": "ProxyEndpoint",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "rds.aws.m.upbound.io",
+      "kind": "ProxyEndpoint",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_ecs_cluster",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "name",
+      "fullARNTemplate(\"ecs\", \"cluster/{{ .external_name }}\""
+    ],
+    "identity": "templated",
+    "externalNameIs": "name",
+    "idTemplate": "arn:{partition}:ecs:{region}:{accountId}:cluster/{name}",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "overrides": ["GetExternalNameFn"],
+    "overriddenIn": "config/cluster/ecs/config.go:20",
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "ecs.aws.upbound.io",
+      "kind": "Cluster",
+      "versions": ["v1beta1", "v1beta2"]
+    },
+    "namespaced": {
+      "group": "ecs.aws.m.upbound.io",
+      "kind": "Cluster",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_glacier_vault_lock",
+    "upstreamFunc": "FormattedIdentifierFromProvider",
+    "upstreamArgs": ["", "vault_name"],
+    "identity": "custom",
+    "baseClass": "provider-generated",
+    "externalNameIs": "",
+    "idTemplate": "{vault_name}",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": ["GetIDFn"],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "glacier.aws.upbound.io",
+      "kind": "VaultLock",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "glacier.aws.m.upbound.io",
+      "kind": "VaultLock",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_iam_policy",
+    "upstreamFunc": "iamPolicy",
+    "upstreamArgs": [],
+    "identity": "custom",
+    "baseClass": "name",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": ["GetExternalNameFn", "GetIDFn"],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "iam.aws.upbound.io",
+      "kind": "Policy",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "iam.aws.m.upbound.io",
+      "kind": "Policy",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_lb",
+    "upstreamFunc": "IdentifierFromProvider",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "overrides": ["OmittedFields"],
+    "overriddenIn": "config/cluster/elbv2/config.go:20",
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "elbv2.aws.upbound.io",
+      "kind": "LB",
+      "versions": ["v1beta1", "v1beta2"]
+    },
+    "namespaced": {
+      "group": "elbv2.aws.m.upbound.io",
+      "kind": "LB",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_route",
+    "upstreamFunc": "route",
+    "upstreamArgs": [],
+    "identity": "custom",
+    "baseClass": "provider-generated",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": ["GetIDFn"],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "ec2.aws.upbound.io",
+      "kind": "Route",
+      "versions": ["v1beta1", "v1beta2"]
+    },
+    "namespaced": {
+      "group": "ec2.aws.m.upbound.io",
+      "kind": "Route",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_subnet",
+    "upstreamFunc": "IdentifierFromProvider",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1482",
+        "state": "open",
+        "fixedIn": "v2.10.0 (reported, unconfirmed)",
+        "note": "Crossplane forgets an already created resource (Subnet, SubnetCidrReservation, SecurityGroupRule, NetworkACLRule)"
+      }
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "ec2.aws.upbound.io",
+      "kind": "Subnet",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "ec2.aws.m.upbound.io",
+      "kind": "Subnet",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-aws",
+    "providerVersion": "v2.10.0",
+    "terraformType": "aws_vpc_security_group_ingress_rule",
+    "upstreamFunc": "identifierFromProviderWithDefaultStub",
+    "upstreamArgs": ["sgr-stub"],
+    "identity": "custom",
+    "baseClass": "provider-generated",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": ["GetExternalNameFn", "GetIDFn"],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "ec2.aws.upbound.io",
+      "kind": "SecurityGroupIngressRule",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "ec2.aws.m.upbound.io",
+      "kind": "SecurityGroupIngressRule",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-gcp",
+    "providerVersion": "v3.2.0",
+    "terraformType": "google_backup_dr_backup_plan",
+    "upstreamFunc": "TemplatedStringAsIdentifier",
+    "upstreamArgs": [
+      "backup_plan_id",
+      "projects/{{ if .parameters.project }}{{ .parameters.project }}{{ else }}{{ .setup.configuration.project }}{{ end }}/locations/{{ .parameters.location }}/backupPlans/{{ .external_name }}"
+    ],
+    "identity": "templated",
+    "externalNameIs": "backup_plan_id",
+    "idTemplate": "projects/{project}/locations/{location}/backupPlans/{name}",
+    "pinnable": true,
+    "wedgeRisk": "low",
+    "wedgeReason": "",
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "backupdr.gcp.upbound.io",
+      "kind": "BackupPlan",
+      "versions": ["v1beta1"]
+    },
+    "namespaced": {
+      "group": "backupdr.gcp.m.upbound.io",
+      "kind": "BackupPlan",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-gcp",
+    "providerVersion": "v3.2.0",
+    "terraformType": "google_secret_manager_secret_iam_member",
+    "upstreamFunc": "IdentifierFromProvider",
+    "upstreamArgs": [],
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/934",
+        "state": "closed",
+        "note": "duplicate of gcp#936"
+      },
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/936",
+        "state": "open",
+        "note": "stuck in Terminating for federated principal members, the external-name parser fails on a slash"
+      }
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "secretmanager.gcp.upbound.io",
+      "kind": "SecretIAMMember",
+      "versions": ["v1beta2"]
+    },
+    "namespaced": {
+      "group": "secretmanager.gcp.m.upbound.io",
+      "kind": "SecretIAMMember",
+      "versions": ["v1beta1"]
+    }
+  },
+  {
+    "provider": "provider-upjet-gcp",
+    "providerVersion": "v3.2.0",
+    "terraformType": "google_sql_user",
+    "upstreamFunc": "NameAsIdentifier",
+    "upstreamArgs": [],
+    "identity": "custom",
+    "baseClass": "name",
+    "externalNameIs": "",
+    "idTemplate": "",
+    "pinnable": false,
+    "wedgeRisk": "medium",
+    "wedgeReason": "",
+    "overrides": ["ExternalName", "GetExternalNameFn", "GetIDFn"],
+    "overriddenIn": "config/cluster/sql/config.go:102",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/1073",
+        "state": "closed",
+        "fixedIn": "v3.2.0",
+        "note": "external name was truncated at the first slash"
+      }
+    ],
+    "cloudResourceType": "",
+    "cluster": {
+      "group": "sql.gcp.upbound.io",
+      "kind": "User",
+      "versions": ["v1beta2"]
+    },
+    "namespaced": {
+      "group": "sql.gcp.m.upbound.io",
+      "kind": "User",
+      "versions": ["v1beta1"]
     }
   }
 ]

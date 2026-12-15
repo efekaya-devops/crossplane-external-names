@@ -1,0 +1,159 @@
+{
+  "azurerm_user_assigned_identity": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/650",
+      "state": "closed",
+      "note": "external-name requires resource id (closed as not planned)"
+    },
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/571",
+      "state": "closed",
+      "note": "apply failed: a resource with the ID already exists"
+    }
+  ],
+  "azurerm_role_assignment": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/685",
+      "state": "closed",
+      "note": "observe without setting the external-name annotation (closed as not planned)"
+    },
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/943",
+      "state": "closed",
+      "note": "external-name annotation is no longer filled (closed as not planned)"
+    }
+  ],
+  "azurerm_subnet_network_security_group_association": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/1091",
+      "state": "closed",
+      "note": "fails with resource already exists, cannot reconcile state (closed as not planned)"
+    }
+  ],
+  "azurerm_key_vault_key": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/1342",
+      "state": "open",
+      "note": "observing an existing key requires its version in the external name"
+    }
+  ],
+  "azurerm_redis_linked_server": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/828",
+      "state": "closed",
+      "note": "cannot import existing resource (closed as not planned)"
+    }
+  ],
+  "azurerm_linux_web_app": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/1202",
+      "state": "closed",
+      "note": "Observe panic, status sync broken"
+    }
+  ],
+  "aws_eks_pod_identity_association": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/2199",
+      "state": "open",
+      "note": "infinite 409 retry loop when the external-name is lost after async create"
+    },
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1437",
+      "state": "closed",
+      "note": "ResourceInUseException: association already exists"
+    }
+  ],
+  "aws_db_proxy_endpoint": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/2195",
+      "state": "closed",
+      "fixedIn": "v2.10.0",
+      "note": "external-name template was reversed, wedged every ProxyEndpoint after creation"
+    }
+  ],
+  "aws_db_instance": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1346",
+      "state": "closed",
+      "note": "creation fails, resource already exists"
+    },
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/2232",
+      "state": "closed",
+      "note": "external-name annotation bounces (closed as not planned)"
+    }
+  ],
+  "aws_secretsmanager_secret": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1565",
+      "state": "closed",
+      "note": "existing secret is not imported (closed as not planned)"
+    }
+  ],
+  "aws_subnet": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1482",
+      "state": "open",
+      "fixedIn": "v2.10.0 (reported, unconfirmed)",
+      "note": "Crossplane forgets an already created resource (Subnet, SubnetCidrReservation, SecurityGroupRule, NetworkACLRule)"
+    }
+  ],
+  "aws_ec2_subnet_cidr_reservation": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1482",
+      "state": "open",
+      "fixedIn": "v2.10.0 (reported, unconfirmed)",
+      "note": "Crossplane forgets an already created resource (Subnet, SubnetCidrReservation, SecurityGroupRule, NetworkACLRule)"
+    }
+  ],
+  "aws_security_group_rule": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1482",
+      "state": "open",
+      "fixedIn": "v2.10.0 (reported, unconfirmed)",
+      "note": "Crossplane forgets an already created resource (Subnet, SubnetCidrReservation, SecurityGroupRule, NetworkACLRule)"
+    }
+  ],
+  "aws_network_acl_rule": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1482",
+      "state": "open",
+      "fixedIn": "v2.10.0 (reported, unconfirmed)",
+      "note": "Crossplane forgets an already created resource (Subnet, SubnetCidrReservation, SecurityGroupRule, NetworkACLRule)"
+    }
+  ],
+  "google_folder": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/743",
+      "state": "closed",
+      "note": "inconsistent external-name affects idempotency (closed as not planned)"
+    }
+  ],
+  "google_sql_user": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/1073",
+      "state": "closed",
+      "fixedIn": "v3.2.0",
+      "note": "external name was truncated at the first slash"
+    }
+  ],
+  "google_secret_manager_secret_iam_member": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/936",
+      "state": "open",
+      "note": "stuck in Terminating for federated principal members, the external-name parser fails on a slash"
+    },
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/934",
+      "state": "closed",
+      "note": "duplicate of gcp#936"
+    }
+  ],
+  "google_essential_contacts_contact": [
+    {
+      "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/985",
+      "state": "closed",
+      "note": "existing contacts are not imported, duplicates are created"
+    }
+  ]
+}

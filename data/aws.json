@@ -591,11 +591,15 @@
     "upstreamFunc": "apiGatewayAccount",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -792,11 +796,15 @@
       "version"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{rest_api_id}/{version}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -851,11 +859,16 @@
       "arn:aws:apigateway:us-west-2:123456789012:/domainnameaccessassociations/domainname/12qmzgp2.9m7ilski.test+hykg7a12e7/vpcesource/vpce-05de3f8f82740a748"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -883,11 +896,16 @@
       "response_type"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -916,11 +934,16 @@
       "http_method"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -951,11 +974,16 @@
       "status_code"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -984,11 +1012,16 @@
       "http_method"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -1018,11 +1051,16 @@
       "status_code"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -1051,11 +1089,16 @@
       "method_path"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -1196,11 +1239,15 @@
       "rest_api_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{rest_api_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -1228,11 +1275,16 @@
       "stage_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigateway.aws.upbound.io",
@@ -1948,11 +2000,16 @@
     "upstreamFunc": "appConfigEnvironment",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "appconfig.aws.upbound.io",
@@ -2737,11 +2794,16 @@
       "{{ .parameters.api_id }}:{{ .external_name }}"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{api_id}:{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "appsync.aws.upbound.io",
@@ -3702,11 +3764,16 @@
     "upstreamFunc": "bedrockEvaluationJob",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrock.aws.upbound.io",
@@ -3732,11 +3799,17 @@
       "model_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrock.aws.upbound.io",
@@ -3760,11 +3833,16 @@
     "upstreamFunc": "bedrockGuardrail",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrock.aws.upbound.io",
@@ -3821,11 +3899,16 @@
       "bedrock12345"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrock.aws.upbound.io",
@@ -3910,11 +3993,16 @@
       "xpstub000000"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrock.aws.upbound.io",
@@ -3938,11 +4026,15 @@
     "upstreamFunc": "bedrockUseCaseForModelAccess",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrock.aws.upbound.io",
@@ -3968,11 +4060,16 @@
       "STUB123456"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagent.aws.upbound.io",
@@ -4027,11 +4124,16 @@
     "upstreamFunc": "bedrockAgentDataSource",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "computed",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn",
+      "IdentifierFields"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagent.aws.upbound.io",
@@ -4057,11 +4159,16 @@
       "STUB123456"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagent.aws.upbound.io",
@@ -4087,11 +4194,16 @@
       "STUB123456"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagent.aws.upbound.io",
@@ -4117,11 +4229,16 @@
       "STUB123456"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagent.aws.upbound.io",
@@ -4176,11 +4293,18 @@
     "upstreamFunc": "bedrockAgentCoreAgentRuntimeEndpoint",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "IdentifierFields",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagentcore.aws.upbound.io",
@@ -4204,11 +4328,17 @@
     "upstreamFunc": "frameworkNameAsIdentifier",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "OmittedFields"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagentcore.aws.upbound.io",
@@ -4482,11 +4612,16 @@
       "stub_memory_placeholder_xp-stub123456"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagentcore.aws.upbound.io",
@@ -4541,11 +4676,17 @@
     "upstreamFunc": "frameworkNameAsIdentifier",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "OmittedFields"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagentcore.aws.upbound.io",
@@ -4662,11 +4803,19 @@
     "upstreamFunc": "bedrockAgentCoreResourcePolicy",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "IdentifierFields",
+      "OmittedFields",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagentcore.aws.upbound.io",
@@ -4690,11 +4839,17 @@
     "upstreamFunc": "bedrockAgentCoreTokenVaultCMK",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "IdentifierFields",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagentcore.aws.upbound.io",
@@ -4718,11 +4873,17 @@
     "upstreamFunc": "frameworkNameAsIdentifier",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "OmittedFields"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "bedrockagentcore.aws.upbound.io",
@@ -5121,11 +5282,15 @@
       "fullARNTemplate(\"cloudformation\", \"stack/{{ .parameters.name }}/{{ .external_name }}\")"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudformation.aws.upbound.io",
@@ -5379,11 +5544,17 @@
     "upstreamFunc": "cloudfrontKeyValueStore",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "OmittedFields"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudfront.aws.upbound.io",
@@ -5609,11 +5780,16 @@
       "vo_stub000000000000000000"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudfront.aws.upbound.io",
@@ -5959,11 +6135,15 @@
       "statement_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{event_bus_name}/{statement_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudwatchevents.aws.upbound.io",
@@ -5992,11 +6172,16 @@
       "event_bus_name"
     ],
     "identity": "custom",
-    "externalNameIs": "",
-    "idTemplate": "",
+    "baseClass": "parameter",
+    "externalNameIs": "name",
+    "idTemplate": "{event_bus_name}/{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudwatchevents.aws.upbound.io",
@@ -6025,11 +6210,15 @@
       "target_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{event_bus_name}/{rule}/{target_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudwatchevents.aws.upbound.io",
@@ -6086,11 +6275,16 @@
       "xpstub0000000000"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudwatchlogs.aws.upbound.io",
@@ -6116,11 +6310,17 @@
       "name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudwatchlogs.aws.upbound.io",
@@ -6146,11 +6346,17 @@
       "delivery_destination_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudwatchlogs.aws.upbound.io",
@@ -6176,11 +6382,17 @@
       "name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudwatchlogs.aws.upbound.io",
@@ -6706,11 +6918,15 @@
     "upstreamFunc": "codebuildWebhook",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "codebuild.aws.upbound.io",
@@ -7262,11 +7478,17 @@
       "user_pool_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cognitoidp.aws.upbound.io",
@@ -7463,11 +7685,15 @@
     "upstreamFunc": "cognitoUserPoolClient",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cognitoidp.aws.upbound.io",
@@ -8534,6 +8760,18 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1346",
+        "state": "closed",
+        "note": "creation fails, resource already exists"
+      },
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/2232",
+        "state": "closed",
+        "note": "external-name annotation bounces (closed as not planned)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "rds.aws.upbound.io",
@@ -8736,6 +8974,14 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/2195",
+        "state": "closed",
+        "fixedIn": "v2.10.0",
+        "note": "external-name template was reversed, wedged every ProxyEndpoint after creation"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "rds.aws.upbound.io",
@@ -9916,11 +10162,15 @@
     "upstreamFunc": "dsqlClusterPeering",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "dsql.aws.upbound.io",
@@ -10824,11 +11074,16 @@
       "cr-06f69c6d91ca1d710"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -11024,11 +11279,15 @@
       "cidr"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{prefix_list_id},{cidr}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -11141,6 +11400,14 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1482",
+        "state": "open",
+        "fixedIn": "v2.10.0 (reported, unconfirmed)",
+        "note": "Crossplane forgets an already created resource (Subnet, SubnetCidrReservation, SecurityGroupRule, NetworkACLRule)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -11536,11 +11803,15 @@
       "prefix_list_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{transit_gateway_route_table_id}_{prefix_list_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -11568,11 +11839,15 @@
       "destination_cidr_block"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{transit_gateway_route_table_id}_{destination_cidr_block}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -11628,11 +11903,15 @@
       "transit_gateway_attachment_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{transit_gateway_route_table_id}_{transit_gateway_attachment_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -11660,11 +11939,15 @@
       "transit_gateway_attachment_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{transit_gateway_route_table_id}_{transit_gateway_attachment_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -11914,11 +12197,18 @@
     "upstreamFunc": "ecrRepositoryCreationTemplate",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "IdentifierFields",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ecr.aws.upbound.io",
@@ -12185,11 +12475,15 @@
     "upstreamFunc": "ecsTaskDefinition",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ecs.aws.upbound.io",
@@ -12472,11 +12766,15 @@
       "{{ .parameters.cluster_name }}:{{ .parameters.principal_arn }}"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{cluster_name}:{principal_arn}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "eks.aws.upbound.io",
@@ -12502,11 +12800,15 @@
       "{{ .parameters.cluster_name }}#{{ .parameters.principal_arn }}#{{ .parameters.policy_arn }}"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{cluster_name}#{principal_arn}#{policy_arn}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "eks.aws.upbound.io",
@@ -12534,11 +12836,15 @@
       "addon_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{cluster_name}:{addon_name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "eks.aws.upbound.io",
@@ -12562,11 +12868,16 @@
     "upstreamFunc": "eksCapability",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "eks.aws.upbound.io",
@@ -12623,11 +12934,16 @@
       "cluster_name"
     ],
     "identity": "custom",
-    "externalNameIs": "",
-    "idTemplate": "",
+    "baseClass": "parameter",
+    "externalNameIs": "fargate_profile_name",
+    "idTemplate": "{cluster_name}:{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "eks.aws.upbound.io",
@@ -12712,11 +13028,27 @@
     "upstreamFunc": "eksPodIdentityAssociation",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1437",
+        "state": "closed",
+        "note": "ResourceInUseException: association already exists"
+      },
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/2199",
+        "state": "open",
+        "note": "infinite 409 retry loop when the external-name is lost after async create"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "eks.aws.upbound.io",
@@ -13877,11 +14209,15 @@
       "vault_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{vault_name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "glacier.aws.upbound.io",
@@ -14054,11 +14390,17 @@
     "upstreamFunc": "glueCatalogTableOptimizer",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "IdentifierFields"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "glue.aws.upbound.io",
@@ -14437,11 +14779,15 @@
       "workspace_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{workspace_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "grafana.aws.upbound.io",
@@ -14553,11 +14899,15 @@
       "workspace_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{workspace_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "grafana.aws.upbound.io",
@@ -14581,11 +14931,15 @@
     "upstreamFunc": "grafanaWorkspaceServiceAccount",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "computed",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "grafana.aws.upbound.io",
@@ -14609,11 +14963,15 @@
     "upstreamFunc": "grafanaWorkspaceServiceAccountToken",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "computed",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "grafana.aws.upbound.io",
@@ -14700,11 +15058,16 @@
       "00000000000000000000"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "guardduty.aws.upbound.io",
@@ -14982,11 +15345,16 @@
     "upstreamFunc": "iamPolicy",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.aws.upbound.io",
@@ -15268,11 +15636,15 @@
     "upstreamFunc": "iamUserGroupMembership",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "iam.aws.upbound.io",
@@ -15410,12 +15782,15 @@
       "{{ .parameters.identity_store_id }}/{{ .external_name }}"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{identity_store_id}/{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
     "overrides": [
+      "DisableNameInitializer",
+      "GetIDFn",
       "IdentifierFields"
     ],
     "overriddenIn": "config/cluster/identitystore/config.go:13",
@@ -15444,11 +15819,16 @@
       "{{ .parameters.identity_store_id }}/{{ .external_name }}"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{identity_store_id}/{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "identitystore.aws.upbound.io",
@@ -15474,11 +15854,16 @@
       "{{ .parameters.identity_store_id }}/{{ .external_name }}"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{identity_store_id}/{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "identitystore.aws.upbound.io",
@@ -16189,11 +16574,15 @@
       "thing_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{thing_group_name}/{thing_name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "iot.aws.upbound.io",
@@ -16248,11 +16637,15 @@
       "name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "iot.aws.upbound.io",
@@ -16308,11 +16701,16 @@
       "fullARNTemplate(\"iot\", \"ruledestination/vpc/{{ .external_name }}\")"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "iot.aws.upbound.io",
@@ -16601,11 +16999,15 @@
       "table_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{keyspace_name}/{table_name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyspaces.aws.upbound.io",
@@ -16815,11 +17217,16 @@
       "application_name"
     ],
     "identity": "custom",
-    "externalNameIs": "",
-    "idTemplate": "",
+    "baseClass": "parameter",
+    "externalNameIs": "snapshot_name",
+    "idTemplate": "{application_name}/{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "kinesisanalyticsv2.aws.upbound.io",
@@ -16843,11 +17250,17 @@
     "upstreamFunc": "kmsAlias",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "kms.aws.upbound.io",
@@ -17274,11 +17687,15 @@
     "upstreamFunc": "lambdaFunctionURL",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "lambda.aws.upbound.io",
@@ -17443,11 +17860,16 @@
     "upstreamFunc": "lambdaRuntimeManagementConfig",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "lambda.aws.upbound.io",
@@ -17474,6 +17896,7 @@
       "xp-stub-network-connector"
     ],
     "identity": "custom",
+    "baseClass": "computed",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
@@ -17505,6 +17928,7 @@
       "xp-stub-microvm-image"
     ],
     "identity": "custom",
+    "baseClass": "computed",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
@@ -17919,11 +18343,16 @@
       "bot_name"
     ],
     "identity": "custom",
-    "externalNameIs": "",
-    "idTemplate": "",
+    "baseClass": "parameter",
+    "externalNameIs": "name",
+    "idTemplate": "{bot_name}:{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "lexmodels.aws.upbound.io",
@@ -18009,11 +18438,15 @@
       "license_configuration_arn"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{resource_arn},{license_configuration_arn}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "licensemanager.aws.upbound.io",
@@ -18873,11 +19306,15 @@
       "administrator_account_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{administrator_account_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "macie2.aws.upbound.io",
@@ -18904,11 +19341,15 @@
       "account_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{account_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "macie2.aws.upbound.io",
@@ -19048,11 +19489,15 @@
       "container_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{container_name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "mediastore.aws.upbound.io",
@@ -19450,11 +19895,15 @@
     "upstreamFunc": "mqUser",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "mq.aws.upbound.io",
@@ -19713,11 +20162,16 @@
       "fullARNTemplate(\"kafkaconnect\", \"connector/{{ .parameters.name }}/{{ .external_name }}\")"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "kafkaconnect.aws.upbound.io",
@@ -19744,11 +20198,16 @@
       "fullARNTemplate(\"kafkaconnect\", \"custom-plugin/{{ .parameters.name }}/{{ .external_name }}\")"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "kafkaconnect.aws.upbound.io",
@@ -19775,11 +20234,16 @@
       "fullARNTemplate(\"kafkaconnect\", \"worker-configuration/{{ .parameters.name }}/{{ .external_name }}\")"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "kafkaconnect.aws.upbound.io",
@@ -19894,11 +20358,16 @@
       "cluster_identifier"
     ],
     "identity": "custom",
-    "externalNameIs": "",
-    "idTemplate": "",
+    "baseClass": "parameter",
+    "externalNameIs": "cluster_endpoint_identifier",
+    "idTemplate": "{cluster_identifier}:{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "neptune.aws.upbound.io",
@@ -20157,6 +20626,14 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1482",
+        "state": "open",
+        "fixedIn": "v2.10.0 (reported, unconfirmed)",
+        "note": "Crossplane forgets an already created resource (Subnet, SubnetCidrReservation, SecurityGroupRule, NetworkACLRule)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -20264,11 +20741,16 @@
     "upstreamFunc": "networkFirewallContainerAssociation",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "networkfirewall.aws.upbound.io",
@@ -20825,11 +21307,17 @@
     "upstreamFunc": "networkmonitorProbe",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "IdentifierFields"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "networkmonitor.aws.upbound.io",
@@ -20937,11 +21425,16 @@
     "upstreamFunc": "opensearchAuthorizeVPCEndpointAccess",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "opensearch.aws.upbound.io",
@@ -21109,11 +21602,16 @@
       "stubcollection9999"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "opensearchserverless.aws.upbound.io",
@@ -21139,11 +21637,16 @@
       "stubcollectiongroup99"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "opensearchserverless.aws.upbound.io",
@@ -21256,11 +21759,16 @@
       "vpce-stubvpcendpoint999999"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "opensearchserverless.aws.upbound.io",
@@ -21316,11 +21824,15 @@
       "service_principal"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{account_id}/{service_principal}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "organizations.aws.upbound.io",
@@ -21432,11 +21944,15 @@
       "policy_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{target_id}:{policy_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "organizations.aws.upbound.io",
@@ -21522,11 +22038,15 @@
       "application_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{application_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "pinpoint.aws.upbound.io",
@@ -21667,11 +22187,16 @@
       "scraper12345"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "amp.aws.upbound.io",
@@ -21814,11 +22339,15 @@
       "group_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{aws_account_id}/{namespace}/{group_name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "quicksight.aws.upbound.io",
@@ -21874,11 +22403,15 @@
       "principal"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{resource_share_arn},{principal}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ram.aws.upbound.io",
@@ -21906,11 +22439,15 @@
       "resource_arn"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{resource_share_arn},{resource_arn}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ram.aws.upbound.io",
@@ -22141,11 +22678,15 @@
       "role_arn"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{db_cluster_identifier},{role_arn}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "rds.aws.upbound.io",
@@ -22199,11 +22740,15 @@
     "upstreamFunc": "rdsInstanceState",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "rds.aws.upbound.io",
@@ -22838,11 +23383,15 @@
     "upstreamFunc": "route",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -23264,11 +23813,15 @@
       "vpc_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{zone_id}:{vpc_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "route53.aws.upbound.io",
@@ -23324,11 +23877,15 @@
       "vpc_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{zone_id}:{vpc_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "route53.aws.upbound.io",
@@ -23354,11 +23911,16 @@
       "rpassoc-stub123456"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "route53profiles.aws.upbound.io",
@@ -23384,11 +23946,16 @@
       "rp-stub123456"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "route53profiles.aws.upbound.io",
@@ -23414,11 +23981,16 @@
       "rpr-001s0000tu00000001b"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "route53profiles.aws.upbound.io",
@@ -23877,11 +24449,15 @@
     "upstreamFunc": "s3BucketIdentifier",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3.aws.upbound.io",
@@ -23966,11 +24542,15 @@
       "name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{bucket}:{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3.aws.upbound.io",
@@ -24027,11 +24607,15 @@
       "name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{bucket}:{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3.aws.upbound.io",
@@ -24060,11 +24644,15 @@
       "name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{bucket}:{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3.aws.upbound.io",
@@ -24089,11 +24677,15 @@
     "upstreamFunc": "s3BucketIdentifier",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3.aws.upbound.io",
@@ -24151,11 +24743,15 @@
       "name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{bucket}:{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3.aws.upbound.io",
@@ -24528,11 +25124,15 @@
       "key"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{bucket}/{key}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3.aws.upbound.io",
@@ -24759,11 +25359,16 @@
       "fsap-0123456789abcdef0"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3files.aws.upbound.io",
@@ -24789,11 +25394,16 @@
       "fs-0123456789abcdef0"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3files.aws.upbound.io",
@@ -24819,11 +25429,17 @@
       "file_system_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3files.aws.upbound.io",
@@ -24849,11 +25465,16 @@
       "fsmt-0123456789abcdef0"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3files.aws.upbound.io",
@@ -24879,11 +25500,17 @@
       "file_system_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3files.aws.upbound.io",
@@ -24907,11 +25534,16 @@
     "upstreamFunc": "s3tablesNamespace",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3tables.aws.upbound.io",
@@ -24935,11 +25567,16 @@
     "upstreamFunc": "s3tablesTable",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3tables.aws.upbound.io",
@@ -24965,11 +25602,16 @@
       "arn"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3tables.aws.upbound.io",
@@ -24995,11 +25637,16 @@
       "table_bucket_arn"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3tables.aws.upbound.io",
@@ -25025,11 +25672,16 @@
       "table_bucket_arn"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3tables.aws.upbound.io",
@@ -25053,11 +25705,16 @@
     "upstreamFunc": "s3tablesTable",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3tables.aws.upbound.io",
@@ -25083,11 +25740,16 @@
       "table_arn"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "s3tables.aws.upbound.io",
@@ -25114,13 +25776,16 @@
       "bucket/xpstub/index/xpstub"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
     "overrides": [
-      "IsNotFoundDiagnosticFn"
+      "GetExternalNameFn",
+      "IsNotFoundDiagnosticFn",
+      "SetIdentifierArgumentFn"
     ],
     "overriddenIn": "config/cluster/s3vectors/config.go:40",
     "cloudResourceType": "",
@@ -25149,13 +25814,16 @@
       "bucket/xpstub"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
     "overrides": [
-      "IsNotFoundDiagnosticFn"
+      "GetExternalNameFn",
+      "IsNotFoundDiagnosticFn",
+      "SetIdentifierArgumentFn"
     ],
     "overriddenIn": "config/cluster/s3vectors/config.go:36",
     "cloudResourceType": "",
@@ -25181,13 +25849,16 @@
     "upstreamFunc": "s3vectorsPolicyIdentifier",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
     "overrides": [
-      "IsNotFoundDiagnosticFn"
+      "GetExternalNameFn",
+      "IsNotFoundDiagnosticFn",
+      "SetIdentifierArgumentFn"
     ],
     "overriddenIn": "config/cluster/s3vectors/config.go:49",
     "cloudResourceType": "",
@@ -26009,11 +26680,15 @@
       "registry_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{name}/{registry_name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "schemas.aws.upbound.io",
@@ -26042,6 +26717,13 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1565",
+        "state": "closed",
+        "note": "existing secret is not imported (closed as not planned)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "secretsmanager.aws.upbound.io",
@@ -26183,6 +26865,14 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1482",
+        "state": "open",
+        "fixedIn": "v2.10.0 (reported, unconfirmed)",
+        "note": "Crossplane forgets an already created resource (Subnet, SubnetCidrReservation, SecurityGroupRule, NetworkACLRule)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -26353,11 +27043,15 @@
       "account_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{account_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "securityhub.aws.upbound.io",
@@ -26412,11 +27106,15 @@
       "standards_arn"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{standards_arn}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "securityhub.aws.upbound.io",
@@ -26867,11 +27565,15 @@
       "resource_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{tag_option_id}:{resource_id}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "servicecatalog.aws.upbound.io",
@@ -26899,11 +27601,15 @@
       "quota_code"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{service_code}/{quota_code}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "servicequotas.aws.upbound.io",
@@ -27480,11 +28186,17 @@
       "tenant_name"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "sesv2.aws.upbound.io",
@@ -27508,11 +28220,16 @@
     "upstreamFunc": "sesv2TenantResourceAssociation",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "sesv2.aws.upbound.io",
@@ -27775,11 +28492,16 @@
     "upstreamFunc": "snsPlatformApplicationExternalName",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn",
+      "IdentifierFields"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "sns.aws.upbound.io",
@@ -27865,11 +28587,15 @@
       "arn"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "{arn}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "sns.aws.upbound.io",
@@ -28676,6 +29402,14 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-aws/issues/1482",
+        "state": "open",
+        "fixedIn": "v2.10.0 (reported, unconfirmed)",
+        "note": "Crossplane forgets an already created resource (Subnet, SubnetCidrReservation, SecurityGroupRule, NetworkACLRule)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -28729,11 +29463,16 @@
       "xpstub000000"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "timestreaminfluxdb.aws.upbound.io",
@@ -28759,11 +29498,16 @@
       "xpstub000000"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "timestreaminfluxdb.aws.upbound.io",
@@ -29058,11 +29802,16 @@
       "server_id"
     ],
     "identity": "custom",
-    "externalNameIs": "",
-    "idTemplate": "",
+    "baseClass": "parameter",
+    "externalNameIs": "user_name",
+    "idTemplate": "{server_id}/{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "transfer.aws.upbound.io",
@@ -29486,11 +30235,16 @@
       "route_table_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -29600,11 +30354,16 @@
       "subnet_id"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -29942,11 +30701,16 @@
       "sgr-stub"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -29972,11 +30736,16 @@
       "sgr-stub"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "ec2.aws.upbound.io",
@@ -30114,11 +30883,16 @@
       "rcfg-1234567890abcdef1"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "vpclattice.aws.upbound.io",
@@ -30144,11 +30918,16 @@
       "rgw-055b56956a39439ba"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "vpclattice.aws.upbound.io",
@@ -30258,11 +31037,16 @@
       "snra-1234567890abcef12"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "vpclattice.aws.upbound.io",
@@ -31341,11 +32125,15 @@
     "upstreamFunc": "wafv2WebACLRuleGroupAssociation",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "wafv2.aws.upbound.io",

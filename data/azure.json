@@ -65,11 +65,16 @@
     "upstreamFunc": "aiFoundryProjectExternalName",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "machinelearningservices.azure.upbound.io",
@@ -1348,11 +1353,17 @@
     "upstreamFunc": "apiManagementSubscription",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer",
+      "GetIDFn",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apimanagement.azure.upbound.io",
@@ -10528,11 +10539,16 @@
     "upstreamFunc": "keyVaultAccessPolicy",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -10558,11 +10574,16 @@
       "certificates"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -10618,11 +10639,16 @@
       "certificates/issuers"
     ],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -10648,11 +10674,23 @@
       "keys"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/1342",
+        "state": "open",
+        "note": "observing an existing key requires its version in the external name"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -10707,11 +10745,16 @@
     "upstreamFunc": "managedHSMKeyExternalName",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -10769,11 +10812,16 @@
       "scope"
     ],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -10800,11 +10848,16 @@
       ""
     ],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -10830,11 +10883,16 @@
       "storage"
     ],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -10891,11 +10949,16 @@
       "secrets"
     ],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "keyvault.azure.upbound.io",
@@ -11746,6 +11809,13 @@
     "pinnable": true,
     "wedgeRisk": "low",
     "wedgeReason": "",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/1202",
+        "state": "closed",
+        "note": "Observe panic, status sync broken"
+      }
+    ],
     "cloudResourceType": "Microsoft.Web/sites",
     "cluster": {
       "group": "web.azure.upbound.io",
@@ -13238,11 +13308,16 @@
     "upstreamFunc": "managementGroupSubscriptionAssociation",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "management.azure.upbound.io",
@@ -14267,11 +14342,16 @@
     "upstreamFunc": "mssqlManagedInstanceFailoverGroupExternalName",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "sql.azure.upbound.io",
@@ -15586,11 +15666,15 @@
     "upstreamFunc": "networkSecurityPerimeterAssociation",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "network.azure.upbound.io",
@@ -17291,11 +17375,23 @@
     "upstreamFunc": "redisLinkedServer",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn",
+      "IdentifierFields"
+    ],
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/828",
+        "state": "closed",
+        "note": "cannot import existing resource (closed as not planned)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cache.azure.upbound.io",
@@ -17772,6 +17868,18 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/685",
+        "state": "closed",
+        "note": "observe without setting the external-name annotation (closed as not planned)"
+      },
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/943",
+        "state": "closed",
+        "note": "external-name annotation is no longer filled (closed as not planned)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "authorization.azure.upbound.io",
@@ -20203,11 +20311,16 @@
     "upstreamFunc": "storageBlob",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.azure.upbound.io",
@@ -20325,11 +20438,16 @@
     "upstreamFunc": "storageDataLakeGen2Filesystem",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "name",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.azure.upbound.io",
@@ -20606,11 +20724,15 @@
     "upstreamFunc": "storageTable",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.azure.upbound.io",
@@ -21267,6 +21389,13 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/1091",
+        "state": "closed",
+        "note": "fails with resource already exists, cannot reconcile state (closed as not planned)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "network.azure.upbound.io",
@@ -22238,6 +22367,18 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/571",
+        "state": "closed",
+        "note": "apply failed: a resource with the ID already exists"
+      },
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-azure/issues/650",
+        "state": "closed",
+        "note": "external-name requires resource id (closed as not planned)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "managedidentity.azure.upbound.io",

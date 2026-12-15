@@ -478,11 +478,15 @@
     "upstreamFunc": "apigeeEnvgroupAttachment",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -596,11 +600,15 @@
     "upstreamFunc": "apigeeInstanceAttachment",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -624,6 +632,7 @@
     "upstreamFunc": "apigeeKeystoresAliasesKeyCertFile",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
@@ -683,11 +692,15 @@
     "upstreamFunc": "apigeeOrganization",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "apigee.gcp.upbound.io",
@@ -2253,11 +2266,15 @@
     "upstreamFunc": "identifierFromProviderWithComputedName",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudidentity.gcp.upbound.io",
@@ -2281,11 +2298,15 @@
     "upstreamFunc": "identifierFromProviderWithComputedName",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudidentity.gcp.upbound.io",
@@ -3228,11 +3249,15 @@
     "upstreamFunc": "firewallPolicy",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "compute.gcp.upbound.io",
@@ -7356,11 +7381,22 @@
     "upstreamFunc": "identifierFromProviderWithComputedName",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "SetIdentifierArgumentFn"
+    ],
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/985",
+        "state": "closed",
+        "note": "existing contacts are not imported, duplicates are created"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "essentialcontacts.gcp.upbound.io",
@@ -7724,6 +7760,13 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/743",
+        "state": "closed",
+        "note": "inconsistent external-name affects idempotency (closed as not planned)"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -9321,11 +9364,15 @@
     "upstreamFunc": "managedKafkaACL",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "managedkafka.gcp.upbound.io",
@@ -11145,11 +11192,15 @@
       "projects/{{ .external_name }}"
     ],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
-    "idTemplate": "",
+    "idTemplate": "projects/{name}",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "DisableNameInitializer"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -11687,6 +11738,18 @@
     "pinnable": false,
     "wedgeRisk": "high",
     "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/934",
+        "state": "closed",
+        "note": "duplicate of gcp#936"
+      },
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/936",
+        "state": "open",
+        "note": "stuck in Terminating for federated principal members, the external-name parser fails on a slash"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "secretmanager.gcp.upbound.io",
@@ -11738,11 +11801,15 @@
     "upstreamFunc": "serviceAccount",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "templated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetIDFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "cloudplatform.gcp.upbound.io",
@@ -12222,6 +12289,14 @@
       "GetIDFn"
     ],
     "overriddenIn": "config/cluster/sql/config.go:102",
+    "knownIssues": [
+      {
+        "url": "https://github.com/crossplane-contrib/provider-upjet-gcp/issues/1073",
+        "state": "closed",
+        "fixedIn": "v3.2.0",
+        "note": "external name was truncated at the first slash"
+      }
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "sql.gcp.upbound.io",
@@ -12502,11 +12577,18 @@
     "upstreamFunc": "storageInsightsReportConfig",
     "upstreamArgs": [],
     "identity": "custom",
+    "baseClass": "provider-generated",
     "externalNameIs": "",
     "idTemplate": "",
     "pinnable": false,
     "wedgeRisk": "medium",
     "wedgeReason": "",
+    "overrides": [
+      "GetExternalNameFn",
+      "GetIDFn",
+      "IdentifierFields",
+      "SetIdentifierArgumentFn"
+    ],
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
@@ -12585,12 +12667,12 @@
     "terraformType": "google_storage_notification",
     "upstreamFunc": "storageNotification",
     "upstreamArgs": [],
-    "identity": "custom",
-    "externalNameIs": "",
+    "identity": "provider-generated",
+    "externalNameIs": "cloud-generated ID",
     "idTemplate": "",
     "pinnable": false,
-    "wedgeRisk": "medium",
-    "wedgeReason": "",
+    "wedgeRisk": "high",
+    "wedgeReason": "the cloud assigns the ID; if the provider loses it the resource wedges and must be looked up in the cloud",
     "cloudResourceType": "",
     "cluster": {
       "group": "storage.gcp.upbound.io",
