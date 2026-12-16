@@ -226,7 +226,7 @@ func writeTopMarkdown(dir string, records map[string][]Record, versions map[stri
 	b.WriteString("Each provider has a table of every record and its identity class.\n\n")
 	for _, p := range providers {
 		recs := records[p.short]
-		fmt.Fprintf(&b, "- [%s](%s/README.md) — %s %s, %d records\n",
+		fmt.Fprintf(&b, "- [%s](%s/README.md), %s %s, %d records\n",
 			providerDisplay[p.short], p.short, p.dir, versions[p.short], len(recs))
 	}
 	b.WriteString("\n## Identity classes\n\n")
@@ -268,7 +268,7 @@ func writeTopMarkdown(dir string, records map[string][]Record, versions map[stri
 	b.WriteString("## Source\n\n")
 	fmt.Fprintf(&b, "Generated from crossplane-contrib provider-upjet-azure %s,\n", versions["azure"])
 	fmt.Fprintf(&b, "provider-upjet-aws %s and provider-upjet-gcp %s (Apache-2.0). The\n", versions["aws"], versions["gcp"])
-	b.WriteString("dataset itself is Apache-2.0 — see [LICENSE](../LICENSE).\n")
+	b.WriteString("dataset itself is Apache-2.0. See [LICENSE](../LICENSE).\n")
 	return os.WriteFile(filepath.Join(dir, "README.md"), []byte(b.String()), 0o644)
 }
 

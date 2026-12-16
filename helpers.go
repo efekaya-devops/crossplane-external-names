@@ -2,8 +2,8 @@ package main
 
 // Static resolution of provider-local helper functions called from a
 // config.ExternalName map: which config.* base constructor the helper wraps,
-// which ExternalName fields it overrides, and — for the few helpers that
-// assemble an ID from literal arguments — the resulting ID template.
+// which ExternalName fields it overrides, and, for the few helpers that
+// assemble an ID from literal arguments, the resulting ID template.
 
 import (
 	"go/ast"
@@ -122,8 +122,8 @@ func (pp *providerParse) analyseBody(body *ast.BlockStmt, visited map[string]boo
 }
 
 // resolveHelper statically resolves a local helper call: the base constructor,
-// the overridden ExternalName fields, and — for the four helpers that build a
-// literal ID template — the rewritten template and parameter name. A helper
+// the overridden ExternalName fields, and, for the four helpers that build a
+// literal ID template, the rewritten template and parameter name. A helper
 // with no overrides whose base is name or provider-generated is promoted to
 // that class; everything else stays custom with a baseClass.
 func (pp *providerParse) resolveHelper(name string, callArgs []ast.Expr) (class, bool) {

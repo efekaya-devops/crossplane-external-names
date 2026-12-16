@@ -6,7 +6,7 @@ provider source trees.
 
 For every Terraform resource type that an upjet provider knows how to give an
 external name to, crossplane-external-names records *how* the external name
-relates to the resource's cloud ID — so tools (and humans) can tell which
+relates to the resource's cloud ID, so tools (and humans) can tell which
 resources can be pinned to a name alone, and which ones wedge when the name
 is lost.
 
@@ -15,6 +15,28 @@ Each provider gets one JSON document (`data/azure.json`, `data/aws.json`,
 shape is described by [`schema/record.schema.json`](schema/record.schema.json).
 [`docs/README.md`](docs/README.md) renders the same data as markdown tables,
 one file per API group.
+
+## Use the data
+
+The JSON files are plain data. Fetch one directly, for example:
+
+```sh
+curl -sO https://raw.githubusercontent.com/efekaya-devops/crossplane-external-names/main/data/azure.json
+```
+
+or clone the repository and read `data/`. The MCP server
+[crossplane-identity-mcp](https://github.com/efekaya-devops/crossplane-identity-mcp)
+embeds a copy of this data.
+
+## Data source and version
+
+Read statically from the Go source of three upstream providers, with no cloud
+or cluster access: provider-upjet-azure v3.0.0 (766 records), provider-upjet-aws
+v2.10.0 (1083 records) and provider-upjet-gcp v3.2.0 (443 records). The
+`knownIssues` links come from a hand-maintained file,
+`testdata/known-issues.json`. Expect gaps and some wrong rows: the generator
+reads source code and does not run the providers, and the open points below
+list the known cases. Please open an issue for any record you find wrong.
 
 ## How to run
 
@@ -28,14 +50,14 @@ go run -ldflags=-linkmode=external . -upstream .upstream -out data
 
 Flags:
 
-- `-upstream` — directory containing the `provider-upjet-*` trees (default `.upstream`)
-- `-out` — output directory (default `data`)
-- `-versions` — provider versions as `key=value` pairs (default
+- `-upstream`: directory containing the `provider-upjet-*` trees (default `.upstream`)
+- `-out`: output directory (default `data`)
+- `-versions`: provider versions as `key=value` pairs (default
   `azure=v3.0.0,aws=v2.10.0,gcp=v3.2.0`)
-- `-known-issues` — path to a JSON file mapping Terraform types to known
+- `-known-issues`: path to a JSON file mapping Terraform types to known
   upstream issues (default `testdata/known-issues.json`; a missing file means
   no known issues)
-- `-markdown` — output directory for markdown tables, off by default
+- `-markdown`: output directory for markdown tables, off by default
   (e.g. `-markdown docs` writes `docs/<provider>/<group>.md`)
 
 The run prints, per provider, the entry count and the count per identity
@@ -49,24 +71,24 @@ Tests skip automatically when `.upstream` is absent.
 
 ## Identity classes
 
-Every record has an `identity` — one of six classes, in plain words:
+Every record has an `identity`: one of six classes, in plain words:
 
-- **name** — the external name *is* the resource's name in the cloud
+- **name**: the external name *is* the resource's name in the cloud
   (e.g. `aws_iam_role`). Losing the name loses the resource reference, but
   names are usually unique enough to find it again. Low wedge risk.
-- **templated** — the cloud ID is a template over the name plus a few
+- **templated**: the cloud ID is a template over the name plus a few
   configuration values (subscription, resource group, project, parameters).
   The template is recorded in `idTemplate` with `{placeholder}` tokens, and
   the Azure ARM type in `cloudResourceType`. Low wedge risk.
-- **parameter** — the external name is a Terraform *parameter* value (e.g.
+- **parameter**: the external name is a Terraform *parameter* value (e.g.
   the S3 bucket name passed as `forProvider.bucket`). Recoverable from the
   manifest. Low wedge risk.
-- **provider-generated** — the cloud assigns the ID; the provider just
+- **provider-generated**: the cloud assigns the ID; the provider just
   records it (e.g. `aws_instance`). If the provider loses it, the resource
   wedges and must be looked up in the cloud. High wedge risk.
-- **computed** — the ID is computed by a framework resource hook
+- **computed**: the ID is computed by a framework resource hook
   (`FrameworkResourceWithComputedIdentifier`). Medium wedge risk.
-- **custom** — the provider wraps one of the above in its own code:
+- **custom**: the provider wraps one of the above in its own code:
   provider-local helper functions that mutate the config before returning
   it, anonymous functions, or struct literals. `baseClass` is the underlying
   class, `overrides` lists the `ExternalName` fields the provider reassigns,
@@ -76,16 +98,16 @@ Every record has an `identity` — one of six classes, in plain words:
 
 Other fields worth knowing:
 
-- `pinnable` — true when setting the annotation before create takes effect as
+- `pinnable`: true when setting the annotation before create takes effect as
   the cloud name. Always false for `custom` records (not analysed per record)
   and for templates that do not use the external name.
-- `overrides` — `ExternalName` fields reassigned by the provider-local helper
+- `overrides`: `ExternalName` fields reassigned by the provider-local helper
   behind the map entry, or by a group configurator (`config/cluster/...`).
-  `overriddenIn` — set only for the configurator case: file and line of the
+  `overriddenIn` is set only for the configurator case: file and line of the
   `AddResourceConfigurator` call, which runs after the map entry.
-- `knownIssues` — links to upstream GitHub issues about the external name,
+- `knownIssues`: links to upstream GitHub issues about the external name,
   with their state at the time of writing.
-- `cluster` / `namespaced` — the generated Crossplane kind for the Terraform
+- `cluster` / `namespaced`: the generated Crossplane kind for the Terraform
   type, with API group and versions; omitted when the provider has no kind
   for that scope (or no kind at all).
 
@@ -104,11 +126,11 @@ Other fields worth knowing:
 - `baseClass` follows the first `config.*` constructor in the helper, so
   `frameworkParameterAsIdentifier` reads as `provider-generated` although the
   external name is a parameter.
-- Azure `cloudResourceType` is empty where the ID template starts from a parent ID or the ID is provider-generated; filling it needs an external mapping whose licence (MPL-2.0) is not decided.
+- Azure `cloudResourceType` is empty where the ID template starts from a parent ID or the ID is provider-generated; filling it would need an external mapping, which this dataset does not use.
 
 ## Attribution
 
 Generated from [crossplane-contrib](https://github.com/crossplane-contrib)
 `provider-upjet-azure`, `provider-upjet-aws` and `provider-upjet-gcp`
-(Apache-2.0). crossplane-external-names itself is Apache-2.0 — see
-[LICENSE](LICENSE).
+(Apache-2.0). crossplane-external-names itself is Apache-2.0. See
+[LICENSE](LICENSE) and [NOTICE](NOTICE).
