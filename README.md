@@ -5,7 +5,7 @@ generated from the upstream [upjet](https://github.com/crossplane/upjet)
 provider source trees.
 
 For every Terraform resource type that an upjet provider knows how to give an
-external name to, crossplane-external-names records *how* the external name
+external name to, crossplane-external-names records how the external name
 relates to the resource's cloud ID, so tools (and humans) can tell which
 resources can be pinned to a name alone, and which ones wedge when the name
 is lost.
@@ -71,19 +71,19 @@ Tests skip automatically when `.upstream` is absent.
 
 ## Identity classes
 
-Every record has an `identity`: one of six classes, in plain words:
+Every record has an `identity`, one of six classes:
 
-- **name**: the external name *is* the resource's name in the cloud
+- **name**: the external name is the resource's name in the cloud
   (e.g. `aws_iam_role`). Losing the name loses the resource reference, but
   names are usually unique enough to find it again. Low wedge risk.
 - **templated**: the cloud ID is a template over the name plus a few
   configuration values (subscription, resource group, project, parameters).
   The template is recorded in `idTemplate` with `{placeholder}` tokens, and
   the Azure ARM type in `cloudResourceType`. Low wedge risk.
-- **parameter**: the external name is a Terraform *parameter* value (e.g.
+- **parameter**: the external name is a Terraform parameter value (e.g.
   the S3 bucket name passed as `forProvider.bucket`). Recoverable from the
   manifest. Low wedge risk.
-- **provider-generated**: the cloud assigns the ID; the provider just
+- **provider-generated**: the cloud assigns the ID; the provider
   records it (e.g. `aws_instance`). If the provider loses it, the resource
   wedges and must be looked up in the cloud. High wedge risk.
 - **computed**: the ID is computed by a framework resource hook
@@ -96,7 +96,7 @@ Every record has an `identity`: one of six classes, in plain words:
   rule can still be inspected. The ID may be rebuilt from other fields.
   Medium wedge risk.
 
-Other fields worth knowing:
+Other fields:
 
 - `pinnable`: true when setting the annotation before create takes effect as
   the cloud name. Always false for `custom` records (not analysed per record)

@@ -10,7 +10,7 @@ Each provider has a table of every record and its identity class.
 
 ## Identity classes
 
-- **name**: the external name *is* the resource's name in the cloud.
+- **name**: the external name is the resource's name in the cloud.
   Losing the name loses the resource reference, but names are usually
   unique enough to find it again. Low wedge risk.
 - **templated**: the cloud ID is a template over the name plus a few
@@ -18,9 +18,9 @@ Each provider has a table of every record and its identity class.
   parameters). The template is recorded in `idTemplate` with
   `{placeholder}` tokens, and the Azure ARM type in
   `cloudResourceType`. Low wedge risk.
-- **parameter**: the external name is a Terraform *parameter* value.
+- **parameter**: the external name is a Terraform parameter value.
   Recoverable from the manifest. Low wedge risk.
-- **provider-generated**: the cloud assigns the ID; the provider just
+- **provider-generated**: the cloud assigns the ID; the provider
   records it. If the provider loses it, the resource wedges and must be
   looked up in the cloud. High wedge risk.
 - **computed**: the ID is computed by a framework resource hook.
