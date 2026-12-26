@@ -9,6 +9,7 @@ package main
 
 import (
 	"bytes"
+	_ "embed"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -23,6 +24,12 @@ import (
 	"strconv"
 	"strings"
 )
+
+// defaultVersions is the VERSIONS file: the provider tags the shipped data was
+// generated from, one key=value pair per line. update.sh reads the same file.
+//
+//go:embed VERSIONS
+var defaultVersions string
 
 // krRef is a Kubernetes reference to a generated resource kind.
 type krRef struct {
@@ -514,6 +521,9 @@ var projectFallbackRe = regexp.MustCompile(`(?s)\{\{ if \.parameters\.project \}
 // field, as used in connect/ssoadmin templates.
 var indexExprRe = regexp.MustCompile(`^\(index\s+\.parameters\.(\w+)\s+(\d+)\)(\.\w+)?$`)
 
+// orDefaultRe matches a value with a literal fallback: or <X> "default".
+var orDefaultRe = regexp.MustCompile(`^or (.+) "[^"]*"$`)
+
 // templateArg returns the raw Go template text for an external-name template
 // argument: a string literal as-is, or an ARN-helper call evaluated the way
 // upstream evaluates it. It reports false for anything else.
@@ -585,6 +595,7 @@ func arnTemplate(call *ast.CallExpr) (string, bool) {
 //	{{ .parameters.X }}                            -> {X}
 //	{{ .parameters.name }}                         -> {param.name}
 //	{{ (index .parameters.X N).field }}            -> {X[N].field}
+//	{{ or <X> "default" }}                         -> placeholder of X
 //	{{ .a.b }}                                     -> {b}
 //	{{ .<unknown> }}                               -> {<no value>}
 //	{{ if ... }}, {{ else }}, {{ end }} are kept as-is, except the GCP
@@ -626,6 +637,9 @@ func rewriteToken(tok string) string {
 			out += m[3]
 		}
 		return out + "}"
+	}
+	if m := orDefaultRe.FindStringSubmatch(inner); m != nil {
+		return rewriteToken("{{ " + m[1] + " }}")
 	}
 	if !strings.HasPrefix(inner, ".") {
 		// if/else/end and anything else: keep verbatim.
@@ -1037,7 +1051,7 @@ func writeJSON(path string, records []Record) error {
 func main() {
 	upstream := flag.String("upstream", ".upstream", "directory containing provider-upjet-* trees")
 	out := flag.String("out", "data", "output directory for JSON files")
-	versionsFlag := flag.String("versions", "azure=v3.0.0,aws=v2.10.0,gcp=v3.2.0",
+	versionsFlag := flag.String("versions", strings.Join(strings.Fields(defaultVersions), ","),
 		"provider versions, comma-separated key=value pairs")
 	knownFlag := flag.String("known-issues", "testdata/known-issues.json",
 		"path to the known-issues JSON file (missing file means no known issues)")

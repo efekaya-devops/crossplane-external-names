@@ -1,6 +1,6 @@
 # lightsail (AWS)
 
-API groups: `lightsail.aws.upbound.io` (cluster-scoped), `lightsail.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.10.0.
+API groups: `lightsail.aws.upbound.io` (cluster-scoped), `lightsail.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.11.0.
 
 | Terraform type | Crossplane kind | Identity | External-name is | ID template | Pinnable | Wedge risk | Known issues |
 |---|---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ API groups: `lightsail.aws.upbound.io` (cluster-scoped), `lightsail.aws.m.upboun
 | `aws_lightsail_disk` | `Disk` | name | `name` |  | yes | low | none |
 | `aws_lightsail_disk_attachment` | `DiskAttachment` | provider-generated | cloud-generated ID |  | no | high | none |
 | `aws_lightsail_domain` | `Domain` | provider-generated | cloud-generated ID |  | no | high | none |
-| `aws_lightsail_domain_entry` | `DomainEntry` | templated | `name` | `{name}_{domain_name}_{type}_{<no value>}` | yes | low | none |
+| `aws_lightsail_domain_entry` | `DomainEntry` | templated | `name` | `{name},{domain_name},{type},{target}` | yes | low | none |
 | `aws_lightsail_instance` | `Instance` | name | `name` |  | yes | low | none |
 | `aws_lightsail_instance_public_ports` | `InstancePublicPorts` | provider-generated | cloud-generated ID |  | no | high | none |
 | `aws_lightsail_key_pair` | `KeyPair` | provider-generated | cloud-generated ID |  | no | high | none |

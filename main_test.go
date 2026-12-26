@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"sort"
 	"strings"
@@ -50,7 +51,7 @@ func generated(t *testing.T, short string) []Record {
 			return
 		}
 		for _, p := range providers {
-			recs, err := generate(upstreamDir, p.dir, p.dir, goldenVersion(p.short), known)
+			recs, err := generate(upstreamDir, p.dir, p.dir, shippedVersion(p.short), known)
 			genRecs[p.short] = recs
 			genErr[p.short] = err
 		}
@@ -106,17 +107,13 @@ func TestGolden(t *testing.T) {
 	}
 }
 
-// goldenVersion maps a provider short name to its golden providerVersion.
-func goldenVersion(short string) string {
-	switch short {
-	case "azure":
-		return "v3.0.0"
-	case "aws":
-		return "v2.10.0"
-	case "gcp":
-		return "v3.2.0"
+// shippedVersion returns the provider version named in VERSIONS.
+func shippedVersion(short string) string {
+	versions, err := parseVersions(strings.Join(strings.Fields(defaultVersions), ","))
+	if err != nil {
+		panic(err)
 	}
-	return ""
+	return versions[short]
 }
 
 // compareGolden checks the fields the golden test cares about.
@@ -166,7 +163,7 @@ func compareGolden(t *testing.T, want, got Record) {
 }
 
 // TestTemplateProblems checks the raw-template check on records picked from
-// both outcomes: one upstream typo and three clean templates.
+// both outcomes: one template with an unknown root and four clean templates.
 func TestTemplateProblems(t *testing.T) {
 	requireUpstream(t)
 
@@ -177,8 +174,10 @@ func TestTemplateProblems(t *testing.T) {
 		short, tfType string
 		want          want
 	}{
-		// lightsail: "{{ .parameeters.target }}" is a typo in upstream.
-		{"aws", "aws_lightsail_domain_entry", want{1}},
+		// "{{ .terraformProviderConfig.project }}" is not a root upstream provides.
+		{"gcp", "google_spanner_instance", want{1}},
+		// The typo in this one was fixed in provider-upjet-aws v2.11.0.
+		{"aws", "aws_lightsail_domain_entry", want{0}},
 		// Clean templates: every root is a known one and every .parameters.X
 		// is a field of the kind's parameter structs.
 		{"aws", "aws_ecs_cluster", want{0}},
@@ -401,19 +400,15 @@ func TestNoRawTemplates(t *testing.T) {
 
 // TestWiredMaps verifies the record count per provider equals the distinct
 // GetTerraformResourceType literals under apis/cluster (the same file filter
-// buildAPIIndex uses), and equals the shipped rule counts.
+// buildAPIIndex uses).
 func TestWiredMaps(t *testing.T) {
 	requireUpstream(t)
 
-	wantCounts := map[string]int{"azure": 766, "aws": 1083, "gcp": 443}
 	for _, p := range providers {
 		types := wiredTerraformTypes(t, filepath.Join(upstreamDir, p.dir, "apis", "cluster"))
 		recs := generated(t, p.short)
 		if len(types) != len(recs) {
 			t.Errorf("%s: %d wired Terraform types, %d records", p.short, len(types), len(recs))
-		}
-		if len(recs) != wantCounts[p.short] {
-			t.Errorf("%s: %d records, want %d", p.short, len(recs), wantCounts[p.short])
 		}
 		for tf := range types {
 			found := false
@@ -472,7 +467,7 @@ func TestMarkdown(t *testing.T) {
 
 	versions := map[string]string{}
 	for _, p := range providers {
-		versions[p.short] = goldenVersion(p.short)
+		versions[p.short] = shippedVersion(p.short)
 		generated(t, p.short) // ensure genRecs is filled
 	}
 
@@ -584,5 +579,43 @@ func TestMarkdown(t *testing.T) {
 		if sum != len(generated(t, p.short)) {
 			t.Errorf("%s: README identity counts sum to %d, want %d", p.short, sum, len(generated(t, p.short)))
 		}
+	}
+}
+
+// TestSchemaFields verifies the schema describes exactly the fields a record
+// can have. The schema forbids other fields, so a missing one makes data invalid.
+func TestSchemaFields(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("schema", "record.schema.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var schema struct {
+		Items struct {
+			Properties map[string]any `json:"properties"`
+		} `json:"items"`
+	}
+	if err := json.Unmarshal(raw, &schema); err != nil {
+		t.Fatal(err)
+	}
+	fields := map[string]bool{}
+	rt := reflect.TypeOf(Record{})
+	for i := 0; i < rt.NumField(); i++ {
+		name, _, _ := strings.Cut(rt.Field(i).Tag.Get("json"), ",")
+		fields[name] = true
+		if _, ok := schema.Items.Properties[name]; !ok {
+			t.Errorf("schema has no field %q", name)
+		}
+	}
+	for name := range schema.Items.Properties {
+		if !fields[name] {
+			t.Errorf("schema field %q is not in Record", name)
+		}
+	}
+}
+
+func TestRewriteOrDefault(t *testing.T) {
+	got := rewriteTemplate(`{{ or (index .parameters.ref 0).path "/" }},{{ or .parameters.kind "x" }}`)
+	if want := "{ref[0].path},{kind}"; got != want {
+		t.Errorf("got %q, want %q", got, want)
 	}
 }

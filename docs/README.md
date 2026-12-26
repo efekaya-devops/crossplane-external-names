@@ -5,7 +5,7 @@ cloud identity, read statically from the upstream upjet provider source.
 Each provider has a table of every record and its identity class.
 
 - [Azure](azure/README.md), provider-upjet-azure v3.0.0, 766 records
-- [AWS](aws/README.md), provider-upjet-aws v2.10.0, 1083 records
+- [AWS](aws/README.md), provider-upjet-aws v2.11.0, 1093 records
 - [GCP](gcp/README.md), provider-upjet-gcp v3.2.0, 443 records
 
 ## Identity classes
@@ -56,5 +56,5 @@ the time of writing.
 ## Source
 
 Generated from crossplane-contrib provider-upjet-azure v3.0.0,
-provider-upjet-aws v2.10.0 and provider-upjet-gcp v3.2.0 (Apache-2.0). The
+provider-upjet-aws v2.11.0 and provider-upjet-gcp v3.2.0 (Apache-2.0). The
 dataset itself is Apache-2.0. See [LICENSE](../LICENSE).

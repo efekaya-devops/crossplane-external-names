@@ -30,9 +30,11 @@ embeds a copy of this data.
 
 ## Data source and version
 
-Read statically from the Go source of three upstream providers, with no cloud
-or cluster access: provider-upjet-azure v3.0.0 (766 records), provider-upjet-aws
-v2.10.0 (1083 records) and provider-upjet-gcp v3.2.0 (443 records). The
+Read statically from the Go source of provider-upjet-azure, provider-upjet-aws
+and provider-upjet-gcp, with no cloud or cluster access. The provider versions
+are in [`VERSIONS`](VERSIONS), the record counts in
+[`docs/README.md`](docs/README.md). A weekly check opens a pull request when a
+provider has a new release. The
 `knownIssues` links come from a hand-maintained file,
 `testdata/known-issues.json`. Expect gaps and some wrong rows: the generator
 reads source code and does not run the providers, and the open points below
@@ -40,20 +42,24 @@ list the known cases. Please open an issue for any record you find wrong.
 
 ## How to run
 
-The generator needs the upstream provider trees in `.upstream/` (read-only;
-git-ignored). Put `provider-upjet-azure`, `provider-upjet-aws` and
-`provider-upjet-gcp` there, then:
+```sh
+./update.sh          # regenerate for the versions in VERSIONS
+./update.sh latest   # move VERSIONS to the newest releases first
+```
+
+The script fetches the provider sources into `.upstream/` (git-ignored) and
+runs the generator:
 
 ```sh
-go run -ldflags=-linkmode=external . -upstream .upstream -out data
+go run . -upstream .upstream -out data -markdown docs
 ```
 
 Flags:
 
 - `-upstream`: directory containing the `provider-upjet-*` trees (default `.upstream`)
 - `-out`: output directory (default `data`)
-- `-versions`: provider versions as `key=value` pairs (default
-  `azure=v3.0.0,aws=v2.10.0,gcp=v3.2.0`)
+- `-versions`: provider versions as comma-separated `key=value` pairs (default:
+  the `VERSIONS` file)
 - `-known-issues`: path to a JSON file mapping Terraform types to known
   upstream issues (default `testdata/known-issues.json`; a missing file means
   no known issues)
@@ -64,7 +70,7 @@ The run prints, per provider, the entry count and the count per identity
 class. Build and test:
 
 ```sh
-go vet ./... && go test -ldflags=-linkmode=external ./...
+go vet ./... && go test ./...
 ```
 
 Tests skip automatically when `.upstream` is absent.
@@ -105,6 +111,7 @@ Other fields:
   behind the map entry, or by a group configurator (`config/cluster/...`).
   `overriddenIn` is set only for the configurator case: file and line of the
   `AddResourceConfigurator` call, which runs after the map entry.
+- `templateProblems`: fields the ID template reads but upstream cannot resolve.
 - `knownIssues`: links to upstream GitHub issues about the external name,
   with their state at the time of writing.
 - `cluster` / `namespaced`: the generated Crossplane kind for the Terraform
@@ -116,10 +123,12 @@ Other fields:
 - `{name}` in `idTemplate` is the external name, except in a few templates
   that use a parameter literally called `name` (e.g. `google_apigee_sync_authorization`,
   `aws_s3_bucket_inventory`); `upstreamArgs` has the original text.
-- Upstream template typos are rendered as written, not fixed: `aws_lightsail_domain_entry`
-  uses `.parameeters.target` (shown as `{target}`), two GCP templates use the
-  legacy `.terraformProviderConfig.project` (shown as `{project}`); the
-  `ToLower` pipe in `aws_networkfirewall_rule_group` is kept (`{type | ToLower}`).
+- Upstream template mistakes are rendered as written, not fixed: two GCP templates
+  read the legacy `.terraformProviderConfig.project`, which upstream renders as
+  `<no value>`. Such records have `templateProblems`.
+- A literal fallback in a template (`or <field> "/"`) is not shown in
+  `idTemplate`; `upstreamArgs` has it. The `ToLower` pipe in
+  `aws_networkfirewall_rule_group` is kept (`{type | ToLower}`).
 - `custom` records only get an `idTemplate` when the helper takes literal
   arguments (`FormattedIdentifier*`, `TemplatedStringAs*`); for other helpers
   it is empty even when the base class is `templated`.
