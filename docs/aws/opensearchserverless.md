@@ -1,6 +1,6 @@
 # opensearchserverless (AWS)
 
-API groups: `opensearchserverless.aws.upbound.io` (cluster-scoped), `opensearchserverless.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.10.0.
+API groups: `opensearchserverless.aws.upbound.io` (cluster-scoped), `opensearchserverless.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.11.0.
 
 | Terraform type | Crossplane kind | Identity | External-name is | ID template | Pinnable | Wedge risk | Known issues |
 |---|---|---|---|---|---|---|---|

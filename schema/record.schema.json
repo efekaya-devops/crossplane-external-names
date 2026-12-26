@@ -114,6 +114,12 @@
           }
         }
       },
+      "templateProblems": {
+        "description": "Fields the upstream ID template reads but upstream cannot resolve; omitted when there are none.",
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string" }
+      },
       "cloudResourceType": {
         "description": "Azure ARM resource type parsed from idTemplate; empty for aws and gcp.",
         "type": "string"

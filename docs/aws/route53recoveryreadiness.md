@@ -1,6 +1,6 @@
 # route53recoveryreadiness (AWS)
 
-API groups: `route53recoveryreadiness.aws.upbound.io` (cluster-scoped), `route53recoveryreadiness.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.10.0.
+API groups: `route53recoveryreadiness.aws.upbound.io` (cluster-scoped), `route53recoveryreadiness.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.11.0.
 
 | Terraform type | Crossplane kind | Identity | External-name is | ID template | Pinnable | Wedge risk | Known issues |
 |---|---|---|---|---|---|---|---|

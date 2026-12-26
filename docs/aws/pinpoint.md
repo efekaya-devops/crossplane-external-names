@@ -1,6 +1,6 @@
 # pinpoint (AWS)
 
-API groups: `pinpoint.aws.upbound.io` (cluster-scoped), `pinpoint.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.10.0.
+API groups: `pinpoint.aws.upbound.io` (cluster-scoped), `pinpoint.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.11.0.
 
 | Terraform type | Crossplane kind | Identity | External-name is | ID template | Pinnable | Wedge risk | Known issues |
 |---|---|---|---|---|---|---|---|

@@ -1,18 +1,18 @@
 # AWS
 
-1083 records, generated from provider-upjet-aws v2.10.0, one file per API group.
+1093 records, generated from provider-upjet-aws v2.11.0, one file per API group.
 
 ## Identity
 
 | Identity | Records |
 |---|---|
-| computed | 23 |
-| custom | 150 |
+| computed | 24 |
+| custom | 155 |
 | name | 124 |
-| parameter | 96 |
-| provider-generated | 604 |
-| templated | 86 |
-| total | 1083 |
+| parameter | 97 |
+| provider-generated | 606 |
+| templated | 87 |
+| total | 1093 |
 
 ## API groups
 
@@ -75,7 +75,7 @@
 | [deploy](deploy.md) | 3 |
 | [detective](detective.md) | 3 |
 | [devicefarm](devicefarm.md) | 6 |
-| [devopsagent](devopsagent.md) | 2 |
+| [devopsagent](devopsagent.md) | 3 |
 | [directconnect](directconnect.md) | 16 |
 | [dlm](dlm.md) | 1 |
 | [dms](dms.md) | 7 |
@@ -124,7 +124,7 @@
 | [kinesisanalyticsv2](kinesisanalyticsv2.md) | 2 |
 | [kinesisvideo](kinesisvideo.md) | 1 |
 | [kms](kms.md) | 7 |
-| [lakeformation](lakeformation.md) | 3 |
+| [lakeformation](lakeformation.md) | 10 |
 | [lambda](lambda.md) | 12 |
 | [lambdacore](lambdacore.md) | 1 |
 | [lambdamicrovms](lambdamicrovms.md) | 2 |
@@ -154,8 +154,8 @@
 | [qldb](qldb.md) | 2 |
 | [quicksight](quicksight.md) | 2 |
 | [ram](ram.md) | 4 |
-| [rds](rds.md) | 22 |
-| [redshift](redshift.md) | 13 |
+| [rds](rds.md) | 23 |
+| [redshift](redshift.md) | 14 |
 | [redshiftserverless](redshiftserverless.md) | 6 |
 | [resourcegroups](resourcegroups.md) | 1 |
 | [rolesanywhere](rolesanywhere.md) | 1 |

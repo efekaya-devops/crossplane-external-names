@@ -1,6 +1,6 @@
 # s3vectors (AWS)
 
-API groups: `s3vectors.aws.upbound.io` (cluster-scoped), `s3vectors.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.10.0.
+API groups: `s3vectors.aws.upbound.io` (cluster-scoped), `s3vectors.aws.m.upbound.io` (namespaced). Source: provider-upjet-aws v2.11.0.
 
 | Terraform type | Crossplane kind | Identity | External-name is | ID template | Pinnable | Wedge risk | Known issues |
 |---|---|---|---|---|---|---|---|
