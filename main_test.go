@@ -619,3 +619,41 @@ func TestRewriteOrDefault(t *testing.T) {
 		t.Errorf("got %q, want %q", got, want)
 	}
 }
+
+// TestObserveFields pins one example of every way to read the external name,
+// and the fields an Observe-only resource needs with it.
+func TestObserveFields(t *testing.T) {
+	requireUpstream(t)
+	want := map[string]struct{ from, fields string }{
+		"azurerm_storage_account":                {"template", "resourceGroupName"},
+		"azurerm_linux_function_app":             {"id", ""},
+		"azurerm_key_vault_secret":               {"id:last:2", "keyVaultId"},
+		"azurerm_api_management_certificate":     {"template", "apiManagementName resourceGroupName"},
+		"azurerm_cosmosdb_mongo_user_definition": {"", "cosmosMongoDatabaseId"},
+		"aws_vpc":                                {"id", "region"},
+		"aws_iam_role":                           {"id", ""},
+		"aws_kms_alias":                          {"id:trim:alias/", "region"},
+		"aws_vpc_endpoint_subnet_association":    {"attributes:vpc_endpoint_id,subnet_id", "region subnetId vpcEndpointId"},
+		"google_container_cluster":               {"template", "location project"},
+		"google_sql_user":                        {"attributes:name", "host instance"},
+	}
+	for _, p := range providers {
+		for _, r := range generated(t, p.short) {
+			w, ok := want[r.TerraformType]
+			if !ok {
+				continue
+			}
+			delete(want, r.TerraformType)
+			var fields []string
+			for _, f := range r.ObserveFields {
+				fields = append(fields, f.Field)
+			}
+			if got := strings.Join(fields, " "); r.ExternalNameFrom != w.from || got != w.fields {
+				t.Errorf("%s: from %q fields %q, want %q %q", r.TerraformType, r.ExternalNameFrom, got, w.from, w.fields)
+			}
+		}
+	}
+	for tf := range want {
+		t.Errorf("%s: no record", tf)
+	}
+}

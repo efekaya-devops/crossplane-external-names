@@ -104,6 +104,14 @@ Every record has an `identity`, one of six classes:
 
 Other fields:
 
+- `externalNameFrom`: how the provider reads the external name from a Terraform
+  state. `id` is the `id` attribute; `template` is the `{name}` part of
+  `idTemplate`; `id:last:N` the last N `/`-separated parts of the ID;
+  `id:trim:P` the ID without prefix P; `attributes:a,b` those attributes joined
+  with `/`, empty ones left out. Empty when this dataset does not know.
+- `observeFields`: the `spec.forProvider` fields that identify an existing
+  resource next to its external name, with the Terraform attribute behind each.
+  This is what an `Observe`-only resource needs.
 - `pinnable`: true when setting the annotation before create takes effect as
   the cloud name. Always false for `custom` records (not analysed per record)
   and for templates that do not use the external name.
