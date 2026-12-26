@@ -40,25 +40,27 @@ type krRef struct {
 
 // Record is one identity rule, one per Terraform resource type.
 type Record struct {
-	Provider          string       `json:"provider"`
-	ProviderVersion   string       `json:"providerVersion"`
-	TerraformType     string       `json:"terraformType"`
-	UpstreamFunc      string       `json:"upstreamFunc"`
-	UpstreamArgs      []string     `json:"upstreamArgs"`
-	Identity          string       `json:"identity"`
-	BaseClass         string       `json:"baseClass,omitempty"`
-	ExternalNameIs    string       `json:"externalNameIs"`
-	IDTemplate        string       `json:"idTemplate"`
-	Pinnable          bool         `json:"pinnable"`
-	WedgeRisk         string       `json:"wedgeRisk"`
-	WedgeReason       string       `json:"wedgeReason"`
-	Overrides         []string     `json:"overrides,omitempty"`
-	OverriddenIn      string       `json:"overriddenIn,omitempty"`
-	KnownIssues       []KnownIssue `json:"knownIssues,omitempty"`
-	TemplateProblems  []string     `json:"templateProblems,omitempty"`
-	CloudResourceType string       `json:"cloudResourceType"`
-	Cluster           *krRef       `json:"cluster,omitempty"`
-	Namespaced        *krRef       `json:"namespaced,omitempty"`
+	Provider          string         `json:"provider"`
+	ProviderVersion   string         `json:"providerVersion"`
+	TerraformType     string         `json:"terraformType"`
+	UpstreamFunc      string         `json:"upstreamFunc"`
+	UpstreamArgs      []string       `json:"upstreamArgs"`
+	Identity          string         `json:"identity"`
+	BaseClass         string         `json:"baseClass,omitempty"`
+	ExternalNameIs    string         `json:"externalNameIs"`
+	IDTemplate        string         `json:"idTemplate"`
+	ExternalNameFrom  string         `json:"externalNameFrom"`
+	ObserveFields     []ObserveField `json:"observeFields,omitempty"`
+	Pinnable          bool           `json:"pinnable"`
+	WedgeRisk         string         `json:"wedgeRisk"`
+	WedgeReason       string         `json:"wedgeReason"`
+	Overrides         []string       `json:"overrides,omitempty"`
+	OverriddenIn      string         `json:"overriddenIn,omitempty"`
+	KnownIssues       []KnownIssue   `json:"knownIssues,omitempty"`
+	TemplateProblems  []string       `json:"templateProblems,omitempty"`
+	CloudResourceType string         `json:"cloudResourceType"`
+	Cluster           *krRef         `json:"cluster,omitempty"`
+	Namespaced        *krRef         `json:"namespaced,omitempty"`
 }
 
 // KnownIssue is one upstream GitHub issue linked to a record.
@@ -711,6 +713,9 @@ type apiIndex struct {
 
 	clusterParams    map[string]map[string]bool
 	namespacedParams map[string]map[string]bool
+
+	// fields holds the newest version's spec.forProvider fields.
+	fields map[string][]paramField
 }
 
 // paramNames returns the union of the parameter field names of every kind of
@@ -742,6 +747,7 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 		namespaced:       map[string]krRef{},
 		clusterParams:    map[string]map[string]bool{},
 		namespacedParams: map[string]map[string]bool{},
+		fields:           map[string][]paramField{},
 	}
 	for _, scope := range []string{"cluster", "namespaced"} {
 		scopeDir := filepath.Join(upstreamRoot, dir, "apis", scope)
@@ -770,6 +776,7 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 				group, version := "", ""
 				var hits []kindHit
 				params := map[string]map[string]bool{}
+				fields := map[string][]paramField{}
 				for _, en := range entries {
 					name := en.Name()
 					if !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") {
@@ -784,7 +791,7 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 					if !isGV && !isTZ && !isTP {
 						continue
 					}
-					f, err := parser.ParseFile(fset, filepath.Join(vDir, name), nil, parser.SkipObjectResolution)
+					f, err := parser.ParseFile(fset, filepath.Join(vDir, name), nil, parser.SkipObjectResolution|parser.ParseComments)
 					if err != nil {
 						continue
 					}
@@ -802,6 +809,9 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 					if isTP {
 						for kind, set := range structParams(f) {
 							params[kind] = set
+						}
+						for kind, fl := range parameterFields(f) {
+							fields[kind] = fl
 						}
 					}
 				}
@@ -836,6 +846,9 @@ func buildAPIIndex(upstreamRoot, dir string) (*apiIndex, error) {
 				for _, h := range hits {
 					if set, ok := params[h.kind]; ok && len(set) > 0 {
 						ptarget[h.tf] = set
+					}
+					if fl := fields[h.kind]; len(fl) > 0 {
+						idx.fields[h.tf] = fl
 					}
 				}
 			}
@@ -989,6 +1002,8 @@ func generate(upstreamRoot, dir, provider, version string, known map[string][]Kn
 		if site, ok := sites[e.tfType]; ok {
 			pp.applyConfigurator(&rec, site, idx) // may replace the template
 		}
+		rec.ExternalNameFrom = externalNameFrom(&rec)
+		rec.ObserveFields = pp.observeFields(&rec, idx.fields[e.tfType])
 		if dir == "provider-upjet-azure" {
 			rec.CloudResourceType = azureCloudResourceType(rec.IDTemplate)
 		}

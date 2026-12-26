@@ -16,6 +16,7 @@
       "identity",
       "externalNameIs",
       "idTemplate",
+      "externalNameFrom",
       "pinnable",
       "wedgeRisk",
       "wedgeReason",
@@ -62,6 +63,25 @@
       "idTemplate": {
         "description": "The upstream ID template rewritten with {placeholder} tokens; {name} is the external name. Empty unless identity is templated or the custom helper takes literal template arguments.",
         "type": "string"
+      },
+      "externalNameFrom": {
+        "description": "How the provider reads the external name from a Terraform state. id: the id attribute. template: the {name} part of idTemplate, matched against the id. id:last:N: the last N /-separated parts of the id. id:trim:P: the id without the prefix P. attributes:a,b: these attributes joined with /, empty ones left out. Empty: not known here.",
+        "type": "string",
+        "pattern": "^(|id|template|id:last:[0-9]+|id:trim:.+|attributes:[a-z0-9_]+(,[a-z0-9_]+)*)$"
+      },
+      "observeFields": {
+        "description": "The spec.forProvider fields that identify an existing resource, next to the external name: what the API requires and what the provider reads to build the cloud ID. Omitted when there are none.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "terraform"],
+          "properties": {
+            "field": { "description": "Field name in spec.forProvider.", "type": "string" },
+            "terraform": { "description": "The Terraform attribute behind it.", "type": "string" }
+          }
+        }
       },
       "pinnable": {
         "description": "True when setting the external-name annotation before create takes effect as the cloud name. Always false for custom and for templates that do not use the external name.",
