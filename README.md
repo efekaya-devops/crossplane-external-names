@@ -16,7 +16,7 @@ shape is described by [`schema/record.schema.json`](schema/record.schema.json).
 [`docs/README.md`](docs/README.md) renders the same data as markdown tables,
 one file per API group.
 
-![Terminal demo: look up the identity rule of a storage account and of a function app in the Altai dataset, then count the records by wedge risk.](docs/img/altai.gif)
+![Terminal demo: look up the identity rule of a storage account and of a function app in the Altai dataset, then count the records by wedge risk.](assets/altai.gif)
 
 ## Use the data
 
